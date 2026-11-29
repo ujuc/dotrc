@@ -1,7 +1,7 @@
 ---
 name: skill-improver
 description: "스킬 정의를 구조·의미 점검과 최근 세션 기록에서 관찰된 실패로 감사해 안전한 기계적 결함은 자동 수정하고 행동 변경은 근거 있는 제안으로 남긴다. /ujuc:skill-improver, skill-improver, 스킬 개선해줘, 스킬 점검해줘, 스킬 감사해줘, 스킬 최적화, improve skill, audit skill 요청 시 사용한다. 스킬 테스트·eval 실행·점수 비교는 waza, 반복 변이 루프는 autoresearch, 스킬 다이어트는 generate-skills 다이어트 모드가 맡는다."
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(bash:*), Bash(git:*), Bash(date:*), Bash(mktemp:*), Bash(diff:*), Agent, advisor
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(bash:*), Bash(git:*), Bash(date:*), Bash(mktemp:*), Bash(diff:*), Bash(printenv DOTRCDIR), Bash(printenv XDG_CONFIG_HOME), Bash(printenv HOME), Agent, advisor
 argument-hint: "[skill-name ...]"
 ---
 
