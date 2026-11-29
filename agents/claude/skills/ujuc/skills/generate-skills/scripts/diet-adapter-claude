@@ -6,7 +6,7 @@
 # CLAUDE.md; built-in Claude Code skills stay. The skill under test is copied to
 # <work-dir>/.claude/skills/<name>/ and every recorded path is rewritten back to <skill-dir>.
 # Model: $EVAL_MODEL (eval.mjs --model). Tools: Bash, Read, Glob, Grep, Skill, Write, Edit; no MCP.
-# Read/Edit/Write of the live skills (~/.claude, ~/.config/dotrc) are denied so no version sees another copy.
+# Read/Edit/Write of the live skills (~/.claude, the dotrc repository) are denied so no version sees another copy.
 
 set -uo pipefail
 
@@ -18,6 +18,10 @@ out="${3:?out-dir required}"
 work="${4:?work-dir required}"
 command -v claude >/dev/null || { echo "error: claude not found" >&2; exit 1; }
 command -v jq >/dev/null || { echo "error: jq not found" >&2; exit 1; }
+
+# Repository lookup as in zshrc; a permission rule spells an absolute path with a leading //.
+dotrc="${DOTRCDIR:-${XDG_CONFIG_HOME:-${HOME}/.config}/dotrc}"
+deny="//${dotrc#/}/**"
 
 cd "${work}" || exit 1
 work_real="$(pwd -P)"
@@ -43,7 +47,7 @@ SHELL=/bin/bash claude -p "${prompt}" \
   --strict-mcp-config \
   --no-session-persistence \
   --allowedTools "Bash,Read,Glob,Grep,Skill,Write,Edit" \
-  --disallowedTools "Read(~/.claude/**)" "Read(~/.config/dotrc/**)" "Edit(~/.claude/**)" "Edit(~/.config/dotrc/**)" "Write(~/.claude/**)" "Write(~/.config/dotrc/**)" \
+  --disallowedTools "Read(~/.claude/**)" "Read(${deny})" "Edit(~/.claude/**)" "Edit(${deny})" "Write(~/.claude/**)" "Write(${deny})" \
   --output-format stream-json --verbose \
   ${EVAL_MODEL:+--model "${EVAL_MODEL}"} \
   >"${out}/stream.jsonl" 2>"${out}/stderr.log"
