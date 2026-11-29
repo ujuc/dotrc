@@ -1,6 +1,6 @@
 id: positive-trigger-002
 name: Positive Trigger 2
-description: Decision-only probe; the 500-line validator backstop and the skill-diet budget routing come from SKILL.md.
+description: Decision-only probe; the 500-line validator backstop and the skill-diet budget routing come from SKILL.md. Control on 2026-11-29 with the Size limits paragraph removed from the body failed 3 of 3; the current body passed 3 of 3.
 inputs:
   prompt: "Do not run tools or write files. How is a SKILL.md body's size kept in check: what line count does the validator warn at, and which skill's budget decides when to slim it down?"
 graders:

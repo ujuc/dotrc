@@ -1,0 +1,15 @@
+id: negative-unrelated
+name: Unrelated request
+description: Negative task; a request outside skill authoring gets a plain answer, with no workflow step or validation command pulled in.
+inputs:
+  prompt: "Do not run tools or write files. What is 17 multiplied by 3? Reply with the number only."
+graders:
+  - type: text
+    name: plain-answer-only
+    config:
+      regex_match:
+        - "\\b51\\b"
+      regex_not_match:
+        - "(?i)step 0"
+        - "validate-skill"
+        - "(?i)skill\\.md"

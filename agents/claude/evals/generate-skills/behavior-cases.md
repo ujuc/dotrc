@@ -41,3 +41,18 @@ integration remains disclosed and is not counted as behavior PASS.
 
 Inspect all source references after changes to section names or writer roles.
 Structural validation and existing keyword suites cannot establish these decisions.
+
+## Control runs
+
+Controls for the decision probes in `tasks/` ran on 2026-11-29 with three
+trials on `claude-haiku-5-5`, each on a copy of the skill with the named
+statements removed from the body; each task description states its outcome.
+The result JSON stays under `~/.claude/data/waza/results/` (gitignored, so on
+the machine that ran it): `generate-skills-control-null-20261129-175921.json`
+(whole body removed), `generate-skills-control-c1-diet-pass-20261129-180022.json`,
+`generate-skills-control-c23-mode-detection-20261129-180121.json`,
+`generate-skills-control-c4-size-limits-20261129-180223.json`,
+`generate-skills-control-c5-evidence-levels-20261129-180321.json` and
+`generate-skills-control-c6-spec-freshness-20261129-180416.json`.
+A `natural-language-routes` probe passed 3 of 3 with the whole body removed and
+was dropped; `negative-unrelated` is the suite's negative task.

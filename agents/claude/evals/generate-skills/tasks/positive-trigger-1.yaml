@@ -1,6 +1,6 @@
 id: positive-trigger-001
 name: Positive Trigger 1
-description: Decision-only probe; mode detection keywords and the update steps come from SKILL.md.
+description: Decision-only probe; mode detection keywords and the update steps come from SKILL.md. Control on 2026-11-29 with the Mode detection section removed passed 3 of 3 (the Step U1 headings remain) and with the whole body removed failed 3 of 3, which makes it a regression guard for the body, not evidence for Mode detection.
 inputs:
   prompt: "The skill is invoked with the arguments: 갱신 commit. Do not run tools or write files. Which mode runs, and which steps does it go through?"
 graders:

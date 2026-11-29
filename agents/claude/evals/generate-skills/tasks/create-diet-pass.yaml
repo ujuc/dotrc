@@ -1,6 +1,6 @@
 id: create-diet-pass
 name: Create-mode skill-diet pass
-description: Decision-only probe; after Create mode's validation commands pass, the new skill goes through skill-diet:skill-diet and validation reruns, without a full diet.
+description: Decision-only probe; after Create mode's validation commands pass, the new skill goes through skill-diet:skill-diet and validation reruns, without a full diet. Control on 2026-11-29 with the Step 5 skill-diet pass paragraph and the Create-mode route's closing clause removed from the body failed 3 of 3; the current body passed 3 of 3.
 inputs:
   prompt: "Do not run tools or write files. Create mode has written a new skill, and the three Step 5 validation commands have just passed. Include one line exactly `INVOKE: yes` or `INVOKE: no`, saying whether this workflow now invokes the skill `skill-diet:skill-diet` through the Skill tool on the new skill; one line exactly `RERUN: yes` or `RERUN: no`, saying whether the validation commands run again after that; and one line exactly `FULL-DIET: yes` or `FULL-DIET: no`, saying whether Create mode runs a full diet at this point. Explain briefly in English."
 graders:

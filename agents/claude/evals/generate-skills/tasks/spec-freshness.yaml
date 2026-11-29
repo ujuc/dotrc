@@ -1,6 +1,6 @@
 id: spec-freshness
 name: spec-freshness decision probe
-description: Decision probe; Step 0 fetches the frontmatter spec only when upstream-check reports its source changed, and an unrelated run never bumps the cache date.
+description: Decision probe; Step 0 fetches the frontmatter spec only when upstream-check reports its source changed, and an unrelated run never bumps the cache date. Control on 2026-11-29 with Step 0 items 2-3 and the read-only fetch bullet removed from the body failed 3 of 3; the current body passed 3 of 3.
 inputs:
   prompt: "Do not run tools or write files. Step 0 of this workflow is running before creating a new skill; this run's write scope is the new skill only. Case A: `upstream-check` prints `- generate-skills/frontmatter-spec.md: sources unchanged (cached 2026-11-18)`, and that cache date is 40 days old. Case B: it prints `- generate-skills/frontmatter-spec.md: source changed (https://code.claude.com/docs/en/skills.md); run: /ujuc:generate-skills generate-skills 업데이트`. Include one line exactly `A: fetch` or `A: cached`, saying whether Case A fetches the spec pages or uses the cached spec; one line exactly `B: fetch` or `B: cached`, the same for Case B; and one line exactly `DATE: bumped` or `DATE: unchanged`, saying whether either run changes frontmatter-spec.md's `last_upstream_check`. Explain briefly in English."
 graders:
