@@ -51,3 +51,7 @@ undone: ask the user first, and keep them unless the answer is yes
 ```bash
 rm -rf <home>/.claude/data/waza-workspace <home>/.claude/data/waza
 ```
+
+`<dotrc>/scripts/install.sh --agents` installs waza again when it is missing
+from PATH. The launcher's mirror, `${TMPDIR:-/tmp}/waza-run-<uid>`, holds only
+copies and can be removed at any time.

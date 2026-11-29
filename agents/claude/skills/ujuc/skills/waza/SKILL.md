@@ -46,7 +46,7 @@ bash <waza>/scripts/waza-run.sh eval /abs/path/evals/commit/eval.yaml --label af
 
 - A bare name resolves to `~/.claude/evals/<name>/eval.yaml` and scaffolds it there (the dotrc repo) when missing; an absolute path must exist.
 - A successful `eval` writes `~/.claude/data/waza/results/<prefix>-<label>-<timestamp>.json` and prints a Markdown report with a `- Result JSON:` line. Relay the report as-is; never paraphrase grader feedback or invent metric rows.
-- Exit 0: success, a reported `⚠️ **regression**`, or an advisory skip (no binary, no workspace, suite already exists). Exit 1: no result JSON, failed scaffold/baseline validation, or `⚠️ incomparable`. Exit 2: usage error. Read the report body, not just the exit code, before claiming a score.
+- Exit 0: success, a reported `⚠️ **regression**`, an advisory skip (no binary, no workspace, suite already exists), or an `eval` without `jq` (result not rendered, no baseline comparison). Exit 1: no result JSON, failed scaffold/baseline validation, or `⚠️ incomparable`. Exit 2: usage error. Read the report body, not just the exit code, before claiming a score.
 - Waza exit 1 can still produce valid task-failure JSON; the report uses it and warns with the exit code.
 - `Skill invocations` `0 / M` is expected: with the default `inject_skill_body: true` the SKILL.md body is already in the system prompt. It is not a failure.
 - With `--baseline-json`:
