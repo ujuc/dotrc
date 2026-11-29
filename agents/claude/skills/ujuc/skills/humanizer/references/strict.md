@@ -34,7 +34,7 @@ Two `Agent` calls in parallel with this round's paths:
 ## Phase D — Final output
 
 1. Copy the latest `03_rewrite*.md` to `final.md`.
-2. Measure `final.md` per the [change-rate guard](../SKILL.md#safety-net); over 50%, follow that guard and skip the rest of this step. Otherwise write `summary.md` in the fast format, with the measured rate, the grade from the final `quality_level` (or A when the Verdict override for an unchanged clean baseline applied) and the 6-item self-check scored from the final fidelity, naturalness and diff JSONs, adding any `unclassified_candidates` from the final naturalness JSON and any `over_polish_aborted` from the latest diff JSON.
+2. Measure `final.md` per the [change-rate guard](../SKILL.md#safety-net); over 50%, follow that guard and skip the rest of this step. Otherwise write `summary.md` in the fast format, with the measured rate, the grade from the final `quality_level` (or A when the Verdict override for an unchanged clean baseline applied) and the 6-item self-check scored from the final fidelity, naturalness and diff JSONs, adding any `unclassified_candidates` from the final naturalness JSON and any `over_polish_aborted` from the latest diff JSON (the rewriter's own fallback to its last safe version, on its estimate).
 3. Return the four-part response.
 
 ## Redo

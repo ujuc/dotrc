@@ -164,6 +164,13 @@ check("change-rate-script", SKILL,
 for p in (MONOLITH, REWRITER, PLAYBOOK):
     check("change-rate-estimate", p, has(FILES[p], r"스크립트로 측정"))
 
+# 19. Two outcomes, two flags: a worker's safe-version fallback and the caller's returned original.
+check("original-returned-flag", SKILL,
+      has(FILES[SKILL], r"original_returned") and not has(FILES[SKILL], r"over_polish_aborted"))
+for p in (MONOLITH, REWRITER):
+    check("worker-fallback-flag", p,
+          has(FILES[p], r"over_polish_aborted") and not has(FILES[p], r"original_returned"))
+
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:
     mark = "✓" if ok else "✗"
