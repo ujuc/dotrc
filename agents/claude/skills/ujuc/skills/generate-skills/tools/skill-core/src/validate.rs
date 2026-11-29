@@ -267,7 +267,7 @@ fn validate_description(fm: &Frontmatter, findings: &mut Vec<Finding>) {
         findings.push(Finding::warn(
             "Frontmatter",
             format!(
-                "description + when_to_use is {combined_len} chars; Claude Code truncates the listing entry at {} unless skillListingMaxDescChars raises it, so put the key use case first",
+                "description + when_to_use is {combined_len} chars; Claude Code truncates the listing entry at {} (this repository's skillListingMaxDescChars; 1,536 without it), so put the key use case first",
                 rules::DESCRIPTION_COMBINED_MAX
             ),
         ));
@@ -697,8 +697,8 @@ mod tests {
 
     #[test]
     fn description_length_combined() {
-        let long_desc = "x".repeat(1000);
-        let long_wtu = "y".repeat(600);
+        let long_desc = "x".repeat(2000);
+        let long_wtu = "y".repeat(1200);
         let src = format!(
             "---\nname: t\ndescription: {}\nwhen_to_use: {}\n---\n",
             long_desc, long_wtu

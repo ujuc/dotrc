@@ -72,9 +72,10 @@ pub const NON_SKILL_PATH_VARS: &[&str] = &[
 
 pub const NAME_MAX_LEN: usize = 64;
 
-/// Default listing cap for `description` + `when_to_use` (`skillListingMaxDescChars`). Claude Code
-/// truncates the entry there, so the validator warns above it.
-pub const DESCRIPTION_COMBINED_MAX: usize = 1536;
+/// Listing cap for `description` + `when_to_use`: this repository's `skillListingMaxDescChars`
+/// (the README `settings.json` block); Claude Code's default is 1,536. The entry is truncated
+/// there, so the validator warns above it.
+pub const DESCRIPTION_COMBINED_MAX: usize = 3072;
 
 /// Agent Skills spec cap for `description` alone; Claude Code accepts more.
 pub const DESCRIPTION_SPEC_MAX: usize = 1024;

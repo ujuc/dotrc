@@ -62,7 +62,7 @@ What the skill does and when to use it; the primary trigger-matching field.
 | Rule | Origin | Description |
 |------|--------|-------------|
 | Spec max length | **[SPEC]** | **1,024 characters** for `description` alone; `validate-skill` warns above it |
-| Listing cap | **[CC]** | **1,536 characters** for `description` + `when_to_use`, truncated in the listing by default (`skillListingMaxDescChars` changes the cap); `validate-skill` warns above it, since a truncated entry loses its trailing trigger phrases |
+| Listing cap | **[CC]** | `description` + `when_to_use` is truncated in the listing at **1,536 characters** by default; `skillListingMaxDescChars` changes the cap. **[LOCAL]** This repository sets it to **3,072** (the README `settings.json` block), and `validate-skill` warns above that, since a truncated entry loses its trailing trigger phrases |
 | XML tags | **[LOCAL]** | Tag-shaped tokens (`<name ...>`) in `description` or `when_to_use` fail; upstream displays `<`/`>` in `description` and `when_to_use` as `&lt;`/`&gt;`, and escapes them in text that reaches Claude for skills synced from claude.ai (v2.1.228+) |
 
 Two truncations apply:
@@ -78,7 +78,7 @@ Two truncations apply:
 ### `when_to_use`
 
 Extra trigger context (phrases, example requests, when not to use), appended to
-`description` in the listing and sharing its 1,536-character cap. Use it to keep
+`description` in the listing and sharing its listing cap. Use it to keep
 noisy trigger keywords out of a concise WHAT; keep Korean phrases verbatim.
 Claude Code-only: an upload-destined skill folds it into `description`.
 
@@ -341,7 +341,7 @@ variable from substituting. An argument value is inserted literally: a `$1` or
 `hooks`, `license`, `argument-hint` or the `agent` value), a non-map `metadata`
 and a `compatibility` outside 1–500 characters fail; non-string `metadata` keys
 or values, a `metadata` key that reuses a field name, a `description` over
-1,024 characters, a listing entry over 1,536 characters, `background` or `agent`
+1,024 characters, a listing entry over the listing cap, `background` or `agent`
 without `context: fork` and a bundled `/ship` name only warn, and a warning does not fail the run. **[LOCAL]** It also fails a `README.md` in a
 skill folder (vendored subtree skills in `SUBTREE_SKILLS` excepted), which the
 standard allows. Check these by hand:
