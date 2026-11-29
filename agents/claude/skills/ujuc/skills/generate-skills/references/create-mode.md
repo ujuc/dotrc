@@ -50,7 +50,8 @@ Structure rules the validator does not cover:
 - Link a sibling skill's shared reference (such as `model-selection.md`) instead of copying it.
 - `scripts/`: Rust in a Cargo workspace under `tools/` behind thin, executable
   bash launchers (this skill's layout); Python only via `uv` with PEP 723
-  metadata. Show the full invocation of each script the skill uses.
+  metadata. Show the full invocation of each script the skill uses. Each script
+  answers `--help` with exit 0; `skill-improver` runs that check.
 - `assets/`: media referenced from the skill; prefer text when text works.
 
 ## Step 3: Write the frontmatter
