@@ -264,6 +264,7 @@ ln -sf ${DOTRC_AGENTS_DIR}/claude ${HOME}/.claude
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "respectGitignore": true,
   "skillListingBudgetFraction": 0.05,
+  "skillListingMaxDescChars": 3072,
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDISH_MD_MODE": "sibling",
