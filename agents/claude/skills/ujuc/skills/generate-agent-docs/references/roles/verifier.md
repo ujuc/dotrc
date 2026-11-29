@@ -9,7 +9,7 @@ Model guidance: see [dispatch routing](../../../generate-skills/references/model
 
 ```text
 Selected files and authorized changes: {targets_and_scope}
-Original contents and final diff: {baseline_and_diff}
+Original contents and final diff (final contents for an untracked file): {baseline_and_diff}
 Confirmed facts with source locations: {facts}
 User decisions and preserved team exceptions: {decisions}
 Effective guidance, local policy, and source status: {guidance}
