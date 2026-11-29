@@ -1,4 +1,4 @@
-<!-- Adapted from epoko77-ai/im-not-ai (MIT). See LICENSE-THIRD-PARTY. -->
+<!-- Adapted from epoko77-ai/im-not-ai (MIT). See ../LICENSE-THIRD-PARTY. -->
 
 # 한국어 윤문 처방집 (Rewriting Playbook)
 

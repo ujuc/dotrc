@@ -1,4 +1,4 @@
-<!-- Adapted from epoko77-ai/im-not-ai (MIT). See LICENSE-THIRD-PARTY. -->
+<!-- Adapted from epoko77-ai/im-not-ai (MIT). See ../LICENSE-THIRD-PARTY. -->
 
 # AI 한글 티 분류 체계 v1.6 (Korean AI-Tell Taxonomy)
 

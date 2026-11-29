@@ -1,4 +1,4 @@
-<!-- Adapted from epoko77-ai/im-not-ai (MIT). See LICENSE-THIRD-PARTY. -->
+<!-- Adapted from epoko77-ai/im-not-ai (MIT). See ../LICENSE-THIRD-PARTY. -->
 
 # Quick Rules — Monolith Fast Path 전용 (v1.6)
 
