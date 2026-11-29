@@ -51,6 +51,9 @@ pub const RESERVED_NAME_PREFIXES: &[&str] = &["claude", "anthropic"];
 /// Folder names Claude Code skips outside plugins (compared lowercase).
 pub const RESERVED_NAMES: &[&str] = &["synced"];
 
+/// Names Claude Code does not load for your own skill or command where the bundled /ship is available.
+pub const BUNDLED_SHIP_NAMES: &[&str] = &["ship", "ship-local", "steward"];
+
 pub const BOOLEAN_KEYS: &[&str] = &["disable-model-invocation", "user-invocable", "background"];
 
 /// Other spellings Claude Code also reads as booleans (compared lowercase).
@@ -69,7 +72,8 @@ pub const NON_SKILL_PATH_VARS: &[&str] = &[
 
 pub const NAME_MAX_LEN: usize = 64;
 
-/// Combined `description` + `when_to_use` character cap.
+/// Combined `description` + `when_to_use` character cap. Claude Code truncates the listing
+/// entry there; failing above it is a local rule, since truncation drops trailing triggers.
 pub const DESCRIPTION_COMBINED_MAX: usize = 1536;
 
 /// Agent Skills spec cap for `description` alone; Claude Code accepts more.

@@ -1,10 +1,10 @@
 ---
 source_url: https://code.claude.com/docs/en/skills.md
 spec_url: https://agentskills.io/specification
-last_upstream_check: 2026-11-24
+last_upstream_check: 2026-11-29
 source_sha256:
-  https://code.claude.com/docs/en/skills.md: 78e1b49913a55380e65a9293bed3a0ae67b3c90ee43d5eef2a1b55a4c4f72de5
-  https://agentskills.io/specification: 1c788199fbdd73b0ead350e10d5dbe421582a47c3214634f5d43c7f7b8db3529
+  https://code.claude.com/docs/en/skills.md: 1397959cc8633f421c4ca9054848653c203c3fbcb771335ff84d865eefcc9f83
+  https://agentskills.io/specification: a6df78f1bb6222bd10ae5f45735bf5a8334b8d40efd4a5dff187449d41cc03de
 ---
 
 # YAML Frontmatter Field Specification
@@ -46,13 +46,13 @@ Only `name`, `description`, `license`, `compatibility`, `metadata` and
 | Folder match | **[SPEC]** | Must match the parent directory name |
 | Reserved prefixes | **[LOCAL]** | No name starting with `claude` or `anthropic` (no hyphen required); `RESERVED_NAME_PREFIXES` only |
 | Refused characters | **[CC]** | Characters such as zero-width, control, private-use, unassigned or direction-changing ones, a blank other than one plain space between words, `<`/`>`. A refused folder name stops the skill loading, except in a plugin's `skills/`, where the characters become hyphens in the command; a refused `name` leaves the skill loaded, but the `/` menu does not show that value and typing it does not invoke the skill (`claude --debug`, search `[names]`) |
-| Reserved names | **[CC]** | Outside plugins, `anthropic-skills` and names inside it (`anthropic-skills:*`) do not load, and a folder named `synced` (any case) is skipped (for `synced`, `validate-skill` warns and `init-skill` refuses; `anthropic-skills` fails the reserved-prefix rule above) |
+| Reserved names | **[CC]** | Outside plugins, `anthropic-skills` and names inside it (`anthropic-skills:*`) do not load, and a folder named `synced` (any case) is skipped (for `synced`, `validate-skill` warns and `init-skill` refuses; `anthropic-skills` fails the reserved-prefix rule above). Where the bundled `/ship` is available, a skill or command of yours named `ship`, `ship-local` or `steward` does not load (`validate-skill` warns) |
 
 **[CC]** For personal and project skills `name` sets the `/command` unless another
 command uses that name, and the directory name also invokes the skill. Under a
 plugin's `skills/` subdirectory
 `name` replaces the directory name in the command's last segment (`name: fancy`
-→ `/my-plugin:fancy`, and bare `/fancy` unless another command uses it); for a plugin-root `SKILL.md` it supplies the whole final
+→ `/my-plugin:fancy`, and bare `/fancy` unless another command uses it; a `name` that already starts with the plugin prefix gets no second prefix on v2.1.246+, though its colon fails the Format rule above); for a plugin-root `SKILL.md` it supplies the whole final
 segment, falling back to the plugin directory name.
 
 ### `description`
@@ -62,7 +62,7 @@ What the skill does and when to use it; the primary trigger-matching field.
 | Rule | Origin | Description |
 |------|--------|-------------|
 | Spec max length | **[SPEC]** | **1,024 characters** for `description` alone; `validate-skill` warns above it |
-| Listing cap | **[CC]** | **1,536 characters** for `description` + `when_to_use`, truncated in the listing (`skillListingMaxDescChars`); `validate-skill` fails above it |
+| Listing cap | **[CC]** | **1,536 characters** for `description` + `when_to_use`, truncated in the listing (`skillListingMaxDescChars`); **[LOCAL]** `validate-skill` fails above it, because a truncated entry loses its trailing trigger phrases |
 | XML tags | **[LOCAL]** | Tag-shaped tokens (`<name ...>`) in `description` or `when_to_use` fail; upstream displays `<`/`>` in `description` and `when_to_use` as `&lt;`/`&gt;`, and escapes them in text that reaches Claude for skills synced from claude.ai (v2.1.228+) |
 
 Two truncations apply:
@@ -157,15 +157,14 @@ model: opus
 - Takes the same values as `/model`, or `inherit`; unset inherits the session
   model. Aliases (`opus`, `sonnet`, `fable`) move to newer versions; pin a
   measured model by its full name ([model-config](https://code.claude.com/docs/en/model-config)).
-- Applies for the rest of the current turn only; the session model resumes on
-  the next prompt.
-- Silently ignored when the organization's `availableModels` excludes it, and in
-  auto mode (or plan mode under the auto-mode classifier) when auto mode does
-  not support it. **[LOCAL]** This repository runs auto mode: confirm an
-  explicit override took effect.
-- With `context: fork` it sets the forked subagent's model instead, overriding
-  the `agent` type's; an excluded value then follows the subagent
-  model-override rules.
+- Applies only to a turn the user starts with `/name`, for the rest of that
+  turn; when Claude runs the skill, the session keeps its model.
+- The session can also keep its model in plan mode, in auto mode, or under model
+  restrictions ([model-config](https://code.claude.com/docs/en/model-config.md#restrict-model-selection)).
+  **[LOCAL]** This repository runs auto mode: confirm an explicit override took
+  effect.
+- With `context: fork` the value is the forked subagent's per-invocation model
+  ([sub-agents](https://code.claude.com/docs/en/sub-agents.md#choose-a-model)).
 - **[LOCAL]** Omit fixed `model` assignments; state a workload profile and
   escalation condition in the body ([model-selection.md](model-selection.md)).
   Omission inherits the session but does not pick a task-appropriate model. An
@@ -196,7 +195,7 @@ task instructions, not pure guidelines.
 
 ### `agent`
 
-Subagent type for `context: fork` (`validate-skill` fails `agent` without it): `Explore`, `Plan`,
+Subagent type for `context: fork` (Claude Code uses `agent` only then; `validate-skill` warns without it): `Explore`, `Plan`,
 `general-purpose` (default) or a custom subagent. Local policy: no
 `.claude/agents/` definitions; dispatch roles from `references/roles/`.
 
@@ -292,6 +291,11 @@ claude.ai, `!` never runs on your machine and the others work only in Cowork or
 cloud sessions (v2.1.228+); six-field
 frontmatter still loads unchanged in Claude Code.
 
+A skill an MCP server provides (v2.1.331+) loads in Claude Code, but Claude
+Code ignores its `allowed-tools`, `disallowed-tools`, `hooks`, `model`,
+`effort`, `context`, `agent`, `background`, `shell`, `paths` and `metadata`,
+and runs none of the Claude Code-only body features listed above.
+
 ## Invocation Control Matrix
 
 | Frontmatter | User can invoke | Claude can invoke | Context loading |
@@ -337,8 +341,8 @@ variable from substituting. An argument value is inserted literally: a `$1` or
 `hooks`, `license`, `argument-hint` or the `agent` value), a non-map `metadata`
 and a `compatibility` outside 1–500 characters fail; non-string `metadata` keys
 or values, a `metadata` key that reuses a field name, a `description` over
-1,024 characters and `background` without `context: fork` only warn, and a
-warning does not fail the run. **[LOCAL]** It also fails a `README.md` in a
+1,024 characters, `background` or `agent` without `context: fork` and a bundled
+`/ship` name only warn, and a warning does not fail the run. **[LOCAL]** It also fails a `README.md` in a
 skill folder (vendored subtree skills in `SUBTREE_SKILLS` excepted), which the
 standard allows. Check these by hand:
 

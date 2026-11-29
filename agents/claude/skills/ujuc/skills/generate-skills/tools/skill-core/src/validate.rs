@@ -161,6 +161,17 @@ fn validate_name(fm: &Frontmatter, folder_name: &str, findings: &mut Vec<Finding
             ),
         ));
     }
+    let folder_lower = folder_name.to_ascii_lowercase();
+    if [Some(folder_lower.as_str()), frontmatter::get_str(fm, "name")]
+        .iter()
+        .flatten()
+        .any(|n| rules::BUNDLED_SHIP_NAMES.contains(n))
+    {
+        findings.push(Finding::warn(
+            "Frontmatter",
+            "the names ship, ship-local and steward belong to the bundled /ship and /steward; Claude Code does not load your skill under them where /ship is available",
+        ));
+    }
     match frontmatter::get_str(fm, "name") {
         None => findings.push(Finding::fail(
             "Frontmatter",
@@ -253,7 +264,7 @@ fn validate_description(fm: &Frontmatter, findings: &mut Vec<Finding>) {
         findings.push(Finding::fail(
             "Frontmatter",
             format!(
-                "description + when_to_use exceeds {} chars ({combined_len} chars)",
+                "description + when_to_use exceeds {} chars ({combined_len} chars); Claude Code truncates the listing entry there (local rule)",
                 rules::DESCRIPTION_COMBINED_MAX
             ),
         ));
@@ -448,13 +459,9 @@ fn validate_agent_context(fm: &Frontmatter, findings: &mut Vec<Finding>) {
                 "agent is paired with context: fork",
             ));
         }
-        Some(other) => findings.push(Finding::fail(
+        _ => findings.push(Finding::warn(
             "Values",
-            format!("agent is set but context is '{other}' (must be 'fork')"),
-        )),
-        None => findings.push(Finding::fail(
-            "Values",
-            "agent is set but context is missing (must be 'fork')",
+            "agent is set but context is not 'fork'; Claude Code uses agent only with context: fork",
         )),
     }
 }
@@ -714,11 +721,24 @@ mod tests {
     }
 
     #[test]
-    fn agent_without_fork_fails() {
+    fn agent_without_fork_warns() {
         let fm = fm_from("---\nname: t\nagent: Explore\n---\n");
         let mut findings = Vec::new();
         validate_agent_context(&fm, &mut findings);
-        assert!(findings.iter().any(|f| f.severity == Severity::Fail));
+        assert!(findings.iter().any(|f| f.severity == Severity::Warn));
+        assert!(!findings.iter().any(|f| f.severity == Severity::Fail));
+    }
+
+    #[test]
+    fn bundled_ship_name_warns() {
+        for (folder, src) in [("steward", "---\nname: steward\n---\n"), ("x", "---\nname: ship\n---\n")] {
+            let mut findings = Vec::new();
+            validate_name(&fm_from(src), folder, &mut findings);
+            assert!(findings.iter().any(|f| f.severity == Severity::Warn && f.message.contains("/ship")));
+        }
+        let mut findings = Vec::new();
+        validate_name(&fm_from("---\nname: commit\n---\n"), "commit", &mut findings);
+        assert!(!findings.iter().any(|f| f.message.contains("/ship")));
     }
 
     #[test]

@@ -60,8 +60,10 @@ Use [frontmatter-spec.md](frontmatter-spec.md) and [description-examples.md](des
 1. Set non-empty `name` (matching the folder) and `description`. A name that
    matches a bundled skill or built-in command you can see in the session is a
    conflict too: a personal or project skill replaces that command (not its
-   aliases; a built-in command only in a local terminal session), and a plugin
-   skill keeps `/plugin:name` but loses the bare `/name`.
+   aliases; a built-in command only in a local terminal session), except that
+   one named `ship`, `ship-local` or `steward` does not load where the bundled
+   `/ship` is available, and a plugin skill keeps `/plugin:name` but loses the
+   bare `/name`.
 2. Write a concise WHAT + WHEN `description` from the selected trigger phrases;
    workflow detail belongs in the body.
 3. Pick optional fields for the intended host and distribution path. Use manual

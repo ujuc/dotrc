@@ -23,7 +23,7 @@ description: |
 # paths: \"src/**/*.rs\"                # glob for auto-activation scope
 # shell: bash                        # bash | powershell
 # context: fork                      # run in forked subagent context
-# agent: Explore                     # requires context: fork
+# agent: Explore                     # used only with context: fork
 # background: false                  # requires context: fork — wait for the result
 ---
 
