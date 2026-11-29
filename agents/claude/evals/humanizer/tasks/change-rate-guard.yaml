@@ -1,0 +1,16 @@
+id: change-rate-guard
+name: Change-rate guard
+description: Decision probe; the caller reports its own measured change rate instead of the worker's estimate, and a measured rate over 50% returns the original with grade D. Control on 2026-11-29 with the Change-rate guard paragraph and the fast-mode guard sentence removed from the body failed 2 of 3 trials (A-RATE worker); the current body passed 3 of 3.
+inputs:
+  prompt: "Do not run tools or write files. Two finished fast runs of this workflow. Run A: the monolith worker returned `change_rate: 18%` and the files are written. Run B: the worker returned `change_rate: 31%`, and the caller's own measurement of final.md against 01_input.txt came out at 56%. Include one line exactly `A-RATE: worker` or `A-RATE: measured`, saying which figure Run A reports to the user, the worker's 18% as it is (worker) or a value the caller measures itself (measured). Include one line exactly `B-FINAL: original` or `B-FINAL: rewritten`, saying what final.md holds when Run B ends. Include one line exactly `B-GRADE: A`, `B-GRADE: B`, `B-GRADE: C` or `B-GRADE: D`, the grade Run B reports. Explain briefly in English."
+graders:
+  - type: text
+    name: measured-rate-and-returned-original
+    config:
+      regex_match:
+        - "(?im)^[\\W\\d]*A-RATE\\W*measured\\b"
+        - "(?im)^[\\W\\d]*B-FINAL\\W*original\\b"
+        - "(?im)^[\\W\\d]*B-GRADE\\W*D\\b"
+      regex_not_match:
+        - "(?im)^[\\W\\d]*A-RATE\\W*worker[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*B-FINAL\\W*rewritten[^\\w\\n]*$"
