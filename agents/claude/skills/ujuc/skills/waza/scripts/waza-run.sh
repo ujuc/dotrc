@@ -11,6 +11,7 @@
 #
 # Exit codes:
 #   0  success (including a reported ⚠️ regression), or an advisory skip
+#      (an eval without jq also exits 0: unrendered, no baseline comparison)
 #   1  no result JSON, scaffold/baseline failed, or ⚠️ incomparable baseline
 #      (engine, model, trials, task set, or suite content differ, or a run errored)
 #   2  usage error
