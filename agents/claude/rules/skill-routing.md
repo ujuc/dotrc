@@ -3,4 +3,6 @@
 Boundaries for requests that more than one skill could claim. Invoke the skill the matching line names.
 
 - Checking an existing skill for defects (점검, 감사, 개선, 최적화) goes to `ujuc:skill-improver`, which also applies the mechanical fixes it finds. A change the request already names (생성, 수정, 업데이트, 최신화, 다이어트) goes to `ujuc:generate-skills`.
+- A skill diet (다이어트, diet) goes to `ujuc:generate-skills` Diet mode, which applies the skill-diet procedure itself; invoke `skill-diet:skill-diet` directly only for a one- or two-line edit to an existing skill or when the user types it.
+- Running, scoring or comparing a skill eval suite (스킬 테스트, eval, baseline) goes to `ujuc:waza`. Creating, editing or verifying a skill goes to the `ujuc` skills above, never to `superpowers:writing-skills`.
 - A request to create or change AGENTS.md or CLAUDE.md goes to `ujuc:generate-agent-docs`, which runs the built-in `/init` itself when both are missing; invoke `init` directly only when the user types `/init`.
