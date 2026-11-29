@@ -37,12 +37,17 @@ shells skip `~/.zshrc`. Put `export PATH="$HOME/bin:$PATH"` in `~/.zshenv`
 
 ## Uninstall
 
-Run `command -v waza`, then remove what it printed and the two data directories,
-writing the absolute paths (`<home>` from `printenv HOME`):
+Run `command -v waza`, then remove what it printed, writing the absolute path:
 
 ```bash
 rm -f <path printed by command -v waza>
-rm -rf <home>/.claude/data/waza-workspace <home>/.claude/data/waza
 ```
 
-Both directories are gitignored, so this cannot be undone: it deletes every baseline JSON, the judge log and the hand-written `.waza.yaml`.
+The two data directories hold every baseline JSON, the judge log and the
+hand-written `.waza.yaml`. Both are gitignored, so removing them cannot be
+undone: ask the user first, and keep them unless the answer is yes
+(`<home>` from `printenv HOME`):
+
+```bash
+rm -rf <home>/.claude/data/waza-workspace <home>/.claude/data/waza
+```
