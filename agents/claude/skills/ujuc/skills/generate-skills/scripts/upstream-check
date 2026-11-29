@@ -46,7 +46,7 @@ update_hint() { # <name> <url> <kind> <tag>
   case "$1|$3" in
     skill-diet\|*) echo "notes: ${2%.git}/blob/$4/CHANGELOG.md; run: skill-diet-upstream pull $4" ;;
     *\|subtree) echo "notes: ${2%.git}/blob/$4/CHANGELOG.md; run: git subtree pull --prefix=${SKILLS}/$1 $2 $4 --squash" ;;
-    *) echo "notes: ${2%.git}/releases/tag/$4; run: the README.md release-plugin steps" ;;
+    *) echo "notes: ${2%.git}/releases/tag/$4; run: replace ${SKILLS}/$1 with the checksum-verified release zip (${SKILLS}/AGENTS.md)" ;;
   esac
 }
 
@@ -131,7 +131,7 @@ self_test() {
   check subtree-behind "- s: update available v1.0.0 -> v1.1.0; notes: u/blob/v1.1.0/CHANGELOG.md; run: git subtree pull --prefix=${SKILLS}/s u.git v1.1.0 --squash" "${got}"
   got="$(report r u.git release v1.1.0 "${tags}")"; check release-current "- r: up to date (v1.1.0)" "${got}"
   got="$(report r u.git release v1.0.0 "${tags}")"
-  check release-behind "- r: update available v1.0.0 -> v1.1.0; notes: u/releases/tag/v1.1.0; run: the README.md release-plugin steps" "${got}"
+  check release-behind "- r: update available v1.0.0 -> v1.1.0; notes: u/releases/tag/v1.1.0; run: replace ${SKILLS}/r with the checksum-verified release zip (${SKILLS}/AGENTS.md)" "${got}"
   got="$(report r u.git release v1.0.0 "")";      check unreachable "- r: upstream unreachable; pinned v1.0.0" "${got}"
   got="$(doc_report g/a.md g 2026-11-01 "" "" no)"; check doc-current "- g/a.md: sources unchanged (cached 2026-11-01)" "${got}"
   got="$(doc_report g/a.md g 2026-11-01 "https://x" "" no)"
