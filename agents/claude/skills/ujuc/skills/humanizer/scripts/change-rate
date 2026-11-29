@@ -1,0 +1,102 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""humanizer change rate: Levenshtein distance(original, candidate) / original length.
+
+    change-rate <original> <candidate>     e.g. 01_input.txt final.md
+    change-rate --self-test                no files touched
+
+Both files are read as UTF-8 and compared by Unicode code point, the unit the
+scanner offsets and `char_count_before` already use; bytes would count one
+Hangul syllable as up to three edits. Nothing is normalized or stripped: line
+endings are kept as written and a trailing newline counts on both sides.
+
+Prints one line: `change_rate: 15.4% (distance 40 / original 260 chars)`.
+The percentage is rounded up to 0.1, so a printed 25.0% or 50.0% never hides
+a value above that threshold.
+Exit 0 = measured. Exit 2 = usage error, unreadable file or empty original.
+"""
+
+from __future__ import annotations
+
+import random
+import sys
+
+
+def levenshtein(a: str, b: str) -> int:
+    """Myers bit-parallel edit distance: the plain DP below takes minutes on strict-size input."""
+    if not a:
+        return len(b)
+    peq: dict[str, int] = {}
+    for i, ch in enumerate(a):
+        peq[ch] = peq.get(ch, 0) | (1 << i)
+    mask = (1 << len(a)) - 1
+    top = 1 << (len(a) - 1)
+    vp, vn, dist = mask, 0, len(a)
+    for ch in b:
+        x = peq.get(ch, 0)
+        d0 = (((x & vp) + vp) ^ vp) | x | vn
+        hp = vn | ~(d0 | vp)
+        hn = d0 & vp
+        if hp & top:
+            dist += 1
+        if hn & top:
+            dist -= 1
+        hp = (hp << 1) | 1
+        hn <<= 1
+        vp = (hn | ~(d0 | hp)) & mask
+        vn = hp & d0 & mask
+    return dist
+
+
+def _reference(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def self_test() -> None:
+    assert levenshtein("kitten", "sitting") == 3
+    assert levenshtein("", "abc") == 3 and levenshtein("abc", "") == 3
+    assert levenshtein("같은 글", "같은 글") == 0
+    # One Hangul syllable is one edit, not three bytes.
+    assert levenshtein("가나다", "가다") == 1
+    rng = random.Random(63)
+    for _ in range(500):
+        a = "".join(rng.choice("가나다ab \n") for _ in range(rng.randint(0, 80)))
+        b = "".join(rng.choice("가나다ab \n") for _ in range(rng.randint(0, 80)))
+        assert levenshtein(a, b) == _reference(a, b), (a, b)
+
+
+def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        self_test()
+        print("change-rate self-test passed")
+        return 0
+    if len(argv) != 2 or argv[0].startswith("-"):
+        print("usage: change-rate <original> <candidate> | --self-test", file=sys.stderr)
+        return 2
+    try:
+        # newline="" keeps CRLF as written; universal newlines would hide line-ending edits.
+        original, candidate = (open(p, encoding="utf-8", newline="").read() for p in argv)
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f"change-rate: cannot read input: {exc}", file=sys.stderr)
+        return 2
+    if not original:
+        print("change-rate: original is empty, so the rate is undefined", file=sys.stderr)
+        return 2
+    distance = levenshtein(original, candidate)
+    tenths = -(-1000 * distance // len(original))  # ceiling, in 0.1% units
+    print(f"change_rate: {tenths / 10:.1f}% "
+          f"(distance {distance} / original {len(original)} chars)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

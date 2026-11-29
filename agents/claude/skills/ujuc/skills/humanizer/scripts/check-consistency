@@ -158,6 +158,12 @@ check("register-mixing", SKILL, has(FILES[SKILL], r"speech-level mixing"))
 for p in (QUICK, TAXONOMY, PLAYBOOK, SCANNER, MONOLITH, PATTERNS_KO):
     check("register-mixing", p, has(FILES[p], r"합쇼체.{0,3}해요체"))
 
+# 18. The change rate is measured by one script that SKILL.md names; workers only estimate.
+check("change-rate-script", SKILL,
+      has(FILES[SKILL], r"scripts/change-rate") and (ROOT / "scripts" / "change-rate").is_file())
+for p in (MONOLITH, REWRITER, PLAYBOOK):
+    check("change-rate-estimate", p, has(FILES[p], r"스크립트로 측정"))
+
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:
     mark = "✓" if ok else "✗"

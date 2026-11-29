@@ -35,7 +35,7 @@
 3. 의미가 변하지 않는 최소 edit만 적용한다. 여러 finding을 한 edit로 고칠 수 있다.
 4. 다음 6항을 검사하고 위반 edit만 한 번 재시도한다.
    1. 고유명사·수치·날짜·인용·보호 문자열(코드·경로·식별자·오류 메시지) 보존, 시제 주입 없음
-   2. 변경률 기록; 30% 초과 경고, 50% 초과 중단
+   2. 변경률 추정치 기록(확정값은 호출자가 스크립트로 측정한다); 30% 초과 경고, 50% 초과 중단
    3. 장르 유지
    4. register 유지, 없던 합쇼체·해요체 혼용 없음
    5. S1 잔존 0
@@ -65,6 +65,6 @@ status: COMPLETE|HOLD
 final: <absolute path>
 summary: <absolute path>
 grade: A|B|C|D
-change_rate: <percent>
+change_rate: <percent, 추정치>
 self_check: <N>/6
 ```

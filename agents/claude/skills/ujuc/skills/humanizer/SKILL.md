@@ -72,15 +72,15 @@ output_dir: <run dir>
 genre_hint: 칼럼 | 리포트 | 블로그 | 공적 | 기술 문서 | null
 ```
 
-It writes `final.md` and `summary.md` and returns only metadata.
+It writes `final.md` and `summary.md` and returns only metadata. Then apply the change-rate guard to `final.md`.
 
 **English or mixed:** handle the whole text inline; the monolith is Korean-only, so never split Korean spans out to it.
 
 1. Load [patterns-en.md](references/patterns-en.md) (E1–E20) and [patterns-common.md](references/patterns-common.md) (C1–C6); for mixed, also [patterns-ko.md](references/patterns-ko.md) (K1–K19) for the Korean sentences.
 2. Set the bar with the content-type matrix.
 3. Scan and assign P1/P2/P3. Fix P1 always, P2 by context, P3 optionally.
-4. Apply the change-rate guard and the 6-item self-check below.
-5. Write `final.md` (body only) and `summary.md`: metrics, category counts before/after, self-check results, grade, main edits, residual findings.
+4. Write the candidate to `final.md` (body only), then apply the change-rate guard and the 6-item self-check below to that file.
+5. Write `summary.md` (cut down as the guard says when it returned the original): metrics, category counts before/after, self-check results, grade, main edits, residual findings.
 
 **Response** — after writing the files, return briefly:
 
@@ -105,7 +105,7 @@ Strict and redo rewrite at most 3 rounds; unresolved after round 3 → `hold_and
 | "강도 낮춰" / "보수적으로" | `min_severity = S1` (English or mixed: also P1) |
 | "강도 높여" | `min_severity = S3` (English or mixed: also P3) |
 | "장르 바꿔서 X" | new run_id with the new genre_hint, restart from Phase A |
-| "이 변경 되돌려줘" | apply the matching fidelity-auditor rollback directive |
+| "이 변경 되돌려줘" | no rewrite, no worker: compare `final.md` with `01_input.txt` (both exist in every track), put the source text back over the span the user means, then re-measure the change rate and update summary.md: the residual findings the restore brings back, the self-check scored from them without a retry, and the grade by the fast rule in every track. Ask which edit when the request fits none or several |
 
 
 ## Safety net
@@ -123,18 +123,18 @@ Applies inline and to strict verdicts. Workers keep their own copies; after chan
 
 **Protected** (never detected or edited): proper nouns and product/model/org names; numbers, dates, units, percentages; direct quotes in double quotes; legal text; math/chemistry/statistics notation; standard acronyms (LLM, GPU, MCP, API, SDK); code, identifiers, commands, paths, API fields, logs, error messages and commit messages (`retry_count`, `/etc/app.yaml`), byte-identical; UI placeholders, variables and i18n keys (`{name}`, `%s`), byte-identical and never added, including a particle whose form depends on the placeholder's final sound (`{name}과`).
 
-**Change-rate guard:** Levenshtein distance(final candidate, `01_input.txt`) / original length, across all rounds. Over 30% → warning in summary.md; over 50% → roll back to the last safe version and set `over_polish_aborted: true`.
+**Change-rate guard:** Levenshtein distance(final candidate, `01_input.txt`) / original length in characters, across all rounds. Measure it yourself in every track once the candidate is a file: `uv run --script <abs skill dir>/scripts/change-rate <run dir>/01_input.txt <candidate path>`. The measured value replaces any worker figure, which is an estimate, in summary.md, the response, the grade and both thresholds. If the script cannot run, write `약 X%(추정)` and state in summary.md that the grade and the rollback decision rest on an estimate. Over 30% → warning in summary.md; over 50% → return the original: write `01_input.txt` to `final.md`, set `over_polish_aborted: true`, grade D, and make summary.md only the metrics, the measured rate and a note that the original was returned (response line: `자체검증 -`). Inline, the self-check's one retry comes first.
 
 **6-item self-check** after each rewrite:
 
 1. Proper nouns, numbers, dates, quotes and protected tokens unchanged.
-2. Change rate recorded (over 30% warns, over 50% stops).
+2. Change rate measured, or marked as an estimate (over 30% warns, over 50% stops).
 3. No genre drift (a column does not become an essay).
 4. Register kept (formal stays formal; no speech-level mixing the source lacks).
 5. Zero residual S1 (Korean) or P1 (English) patterns.
 6. Every source claim kept at its strength; no fact, claim, metaphor or rhetoric absent from the source; no cause, contrast or sequence link added or dropped; merged clauses keep each fact's own state, condition and time qualifier.
 
-On a violation, roll back that edit and retry once. If a meaning or protected-token violation or the 50% ceiling remains, output the last safe version (or the original). Only unresolved style checks may ship, as "자가검증 미통과 N건" in summary.md.
+On a violation, roll back that edit and retry once. If a meaning or protected-token violation remains, output the last safe version (or the original); if the 50% ceiling remains, the guard returns the original. Only unresolved style checks may ship, as "자가검증 미통과 N건" in summary.md.
 
 **Grade** (strict takes the final `quality_level` instead):
 
