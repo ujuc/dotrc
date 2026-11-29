@@ -13,7 +13,7 @@ Rules for SKILL.md frontmatter. Origins: **[CC]** Claude Code docs (`source_url`
 **[SPEC]** the Agent Skills standard (`spec_url`; these rules are not on the
 Claude Code page), **[LOCAL]** this repository's `validate-skill` only. Step 0
 uses this file as cached and fetches both URLs only when `upstream-check`
-reports a changed `source_sha256` for it.
+reports a changed `source_sha256` for it or the user asks.
 
 ## Delimiter Rules
 
