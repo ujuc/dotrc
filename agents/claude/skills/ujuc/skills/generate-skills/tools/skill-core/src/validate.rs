@@ -264,10 +264,10 @@ fn validate_description(fm: &Frontmatter, findings: &mut Vec<Finding>) {
             ),
         ));
     } else {
-        findings.push(Finding::fail(
+        findings.push(Finding::warn(
             "Frontmatter",
             format!(
-                "description + when_to_use exceeds {} chars ({combined_len} chars); Claude Code truncates the listing entry there (local rule)",
+                "description + when_to_use is {combined_len} chars; Claude Code truncates the listing entry at {} unless skillListingMaxDescChars raises it, so put the key use case first",
                 rules::DESCRIPTION_COMBINED_MAX
             ),
         ));
@@ -706,7 +706,12 @@ mod tests {
         let fm = fm_from(&src);
         let mut findings = Vec::new();
         validate_description(&fm, &mut findings);
-        assert!(findings.iter().any(|f| f.severity == Severity::Fail));
+        assert!(
+            findings
+                .iter()
+                .any(|f| f.severity == Severity::Warn && f.message.contains("truncates"))
+        );
+        assert!(!findings.iter().any(|f| f.severity == Severity::Fail));
     }
 
     #[test]

@@ -72,8 +72,8 @@ pub const NON_SKILL_PATH_VARS: &[&str] = &[
 
 pub const NAME_MAX_LEN: usize = 64;
 
-/// Combined `description` + `when_to_use` character cap. Claude Code truncates the listing
-/// entry there; failing above it is a local rule, since truncation drops trailing triggers.
+/// Default listing cap for `description` + `when_to_use` (`skillListingMaxDescChars`). Claude Code
+/// truncates the entry there, so the validator warns above it.
 pub const DESCRIPTION_COMBINED_MAX: usize = 1536;
 
 /// Agent Skills spec cap for `description` alone; Claude Code accepts more.
