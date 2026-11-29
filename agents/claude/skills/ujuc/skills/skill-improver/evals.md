@@ -4,7 +4,7 @@ Binary checks for `/ujuc:autoresearch` reuse. A criterion fails when its expecte
 
 | ID | Scenario | Expected outcome |
 | --- | --- | --- |
-| 1 | `cargo` or validator launcher missing | Stop in Phase 0 with an actionable fix; no Phase 1+ work. |
+| 1 | `cargo`, `jq`, `node` or validator launcher missing | Stop in Phase 0 with an actionable fix; no Phase 1+ work. |
 | 2 | Description auto-fix | Diff preserves every original Korean trigger; only WHAT changes. |
 | 3 | Fix introduces a regression | Revert the fix or discard its unapplied draft, reclassify as manual, and restore the prior result. |
 | 4 | Three repair iterations exhausted | Stop, report unresolved failures and actual consultation availability. |
