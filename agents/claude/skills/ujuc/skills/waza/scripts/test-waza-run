@@ -216,7 +216,7 @@ check "a key selects hosted Haiku" "${no_provider[@]}" WAZA_ANTHROPIC_API_KEY=k 
 check "listed hosted model is usable" "${no_provider[@]}" WAZA_ANTHROPIC_API_KEY=k PATH="$root/curlbin:$PATH" FAKE_TAGS="$hosted_tags" bash -c '"$0" status | tail -1 | grep -qx -- "- Usable: yes"' "$launcher"
 check "unlisted hosted model is not usable" "${no_provider[@]}" WAZA_ANTHROPIC_API_KEY=k COPILOT_MODEL=other PATH="$root/curlbin:$PATH" FAKE_TAGS="$hosted_tags" bash -c '"$0" status | tail -1 | grep -qxF -- "- Usable: no (model other not listed by the provider)"' "$launcher"
 check "mise supplies the key" "${no_provider[@]}" FAKE_MISE_KEY=k PATH="$root/curlbin:$PATH" FAKE_TAGS="$hosted_tags" bash -c '"$0" status | tail -1 | grep -qx -- "- Usable: yes"' "$launcher"
-check "no key keeps local Ollama" "${no_provider[@]}" bash -c '"$0" status | grep -qF -- "Eval model: \`gemma4:e4b-mlx\` via \`http://localhost:11434/v1\`"' "$launcher"
+check "no key keeps local Ollama" "${no_provider[@]}" PATH="$root/curlbin:$PATH" bash -c '"$0" status | grep -qF -- "Eval model: \`gemma4:e4b-mlx\` via \`http://localhost:11434/v1\`"' "$launcher"
 check "an explicit provider wins over a key" env WAZA_ANTHROPIC_API_KEY=k bash -c '"$0" status | grep -qF -- "via \`http://127.0.0.1:1/v1\`"' "$launcher"
 check "the key never reaches the status report" absent env -u COPILOT_PROVIDER_BASE_URL -u COPILOT_MODEL WAZA_ANTHROPIC_API_KEY=sekret PATH="$root/curlbin:$PATH" FAKE_TAGS="$hosted_tags" bash -c '"$0" status | grep -q sekret' "$launcher"
 
