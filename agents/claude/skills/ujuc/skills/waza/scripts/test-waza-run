@@ -211,7 +211,7 @@ check "unserved model is not usable" env PATH="$root/curlbin:$PATH" COPILOT_MODE
 
 echo "provider selection"
 hosted_tags='{"data":[{"id":"claude-haiku-5-5"}]}'
-no_provider=(env -u COPILOT_PROVIDER_BASE_URL -u COPILOT_MODEL)
+no_provider=(env -u COPILOT_PROVIDER_BASE_URL -u COPILOT_MODEL -u WAZA_ANTHROPIC_API_KEY)
 check "a key selects hosted Haiku" "${no_provider[@]}" WAZA_ANTHROPIC_API_KEY=k PATH="$root/curlbin:$PATH" FAKE_TAGS="$hosted_tags" bash -c '"$0" status | grep -qF -- "Eval model: \`claude-haiku-5-5\` via \`https://api.anthropic.com/v1\`"' "$launcher"
 check "listed hosted model is usable" "${no_provider[@]}" WAZA_ANTHROPIC_API_KEY=k PATH="$root/curlbin:$PATH" FAKE_TAGS="$hosted_tags" bash -c '"$0" status | tail -1 | grep -qx -- "- Usable: yes"' "$launcher"
 check "unlisted hosted model is not usable" "${no_provider[@]}" WAZA_ANTHROPIC_API_KEY=k COPILOT_MODEL=other PATH="$root/curlbin:$PATH" FAKE_TAGS="$hosted_tags" bash -c '"$0" status | tail -1 | grep -qxF -- "- Usable: no (model other not listed by the provider)"' "$launcher"
