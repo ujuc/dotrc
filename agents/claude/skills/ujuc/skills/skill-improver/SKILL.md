@@ -142,7 +142,7 @@ Report each target's checks, iterations, status and changes, the evidence summar
 
 | Target | Tests | Iterations | Status | Changes |
 |--------|-------|------------|--------|---------|
-| <target> | <PASS/FAIL/SKIP/UNVERIFIED counts> | <n> | <status> | <changes or none> |
+| <target> | <PASS/FAIL/WARN/SKIP/UNVERIFIED counts> | <n> | <status> | <changes or none> |
 
 Evidence: <sampled> sessions since <date>, <failed> failed, coverage <ratio>
   - <session id> → <target>: <one-line paraphrase and disposition>
