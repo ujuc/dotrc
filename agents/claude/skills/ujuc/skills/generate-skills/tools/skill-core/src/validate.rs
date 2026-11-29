@@ -162,10 +162,13 @@ fn validate_name(fm: &Frontmatter, folder_name: &str, findings: &mut Vec<Finding
         ));
     }
     let folder_lower = folder_name.to_ascii_lowercase();
-    if [Some(folder_lower.as_str()), frontmatter::get_str(fm, "name")]
-        .iter()
-        .flatten()
-        .any(|n| rules::BUNDLED_SHIP_NAMES.contains(n))
+    if [
+        Some(folder_lower.as_str()),
+        frontmatter::get_str(fm, "name"),
+    ]
+    .iter()
+    .flatten()
+    .any(|n| rules::BUNDLED_SHIP_NAMES.contains(n))
     {
         findings.push(Finding::warn(
             "Frontmatter",
@@ -731,13 +734,24 @@ mod tests {
 
     #[test]
     fn bundled_ship_name_warns() {
-        for (folder, src) in [("steward", "---\nname: steward\n---\n"), ("x", "---\nname: ship\n---\n")] {
+        for (folder, src) in [
+            ("steward", "---\nname: steward\n---\n"),
+            ("x", "---\nname: ship\n---\n"),
+        ] {
             let mut findings = Vec::new();
             validate_name(&fm_from(src), folder, &mut findings);
-            assert!(findings.iter().any(|f| f.severity == Severity::Warn && f.message.contains("/ship")));
+            assert!(
+                findings
+                    .iter()
+                    .any(|f| f.severity == Severity::Warn && f.message.contains("/ship"))
+            );
         }
         let mut findings = Vec::new();
-        validate_name(&fm_from("---\nname: commit\n---\n"), "commit", &mut findings);
+        validate_name(
+            &fm_from("---\nname: commit\n---\n"),
+            "commit",
+            &mut findings,
+        );
         assert!(!findings.iter().any(|f| f.message.contains("/ship")));
     }
 
