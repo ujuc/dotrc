@@ -79,8 +79,12 @@ def main(argv: list[str]) -> int:
         self_test()
         print("change-rate self-test passed")
         return 0
+    usage = "usage: change-rate <original> <candidate> | --self-test"
+    if argv in (["-h"], ["--help"]):
+        print(usage)
+        return 0
     if len(argv) != 2 or argv[0].startswith("-"):
-        print("usage: change-rate <original> <candidate> | --self-test", file=sys.stderr)
+        print(usage, file=sys.stderr)
         return 2
     try:
         # newline="" keeps CRLF as written; universal newlines would hide line-ending edits.
