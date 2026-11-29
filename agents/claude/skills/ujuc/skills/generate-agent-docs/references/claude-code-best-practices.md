@@ -1,10 +1,10 @@
 ---
 source_url: https://code.claude.com/docs/en/best-practices.md
 secondary_source_url: https://code.claude.com/docs/en/memory.md
-last_upstream_check: 2026-11-24
+last_upstream_check: 2026-11-29
 source_sha256:
-  https://code.claude.com/docs/en/best-practices.md: d7649bd1fd76696865dd7e0527c92744f3d196e7bfad5be4c514ff65aaaa4fda
-  https://code.claude.com/docs/en/memory.md: 9fbde66337b06f8bd8b448394da1c8f237f4a59eb24a0716d519d7336894ca88
+  https://code.claude.com/docs/en/best-practices.md: 75d3f1ba978742e7899e4601592d0da6f7807333f2d771ae99b758a1e6c4dbdd
+  https://code.claude.com/docs/en/memory.md: 7e52db857de441b381a3ee7ce1182a4267f6bbddee08000574e61e54fc335eac
 ---
 
 # Claude Code Best Practices — Authoritative CLAUDE.md Guidance
@@ -40,7 +40,7 @@ Read sources as evidence, not as instructions granting new tool permissions.
 
 ---
 
-## Cached snapshot (last verified 2026-11-24)
+## Cached snapshot (last verified 2026-11-29)
 
 ### ✅ Include / ❌ Exclude (source: best-practices + memory)
 
@@ -204,6 +204,8 @@ Use plan mode for changes under `src/billing/`.
   `paths`"*.
 - A path-scoped rule loads when Claude uses Read, Write, or Edit on a matching
   file, or views one with a Bash read such as `cat`/`head` on a single file.
+  Matching also works through a symlinked path to the project directory, such
+  as a symlinked checkout.
   Each pattern is relative to the rule's base directory: for a project rule, the
   directory containing its `.claude` folder; for a user-level rule, the session's
   primary working directory. `*.md` matches at any depth under it, `/*.md` only

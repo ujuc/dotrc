@@ -12,9 +12,9 @@ source_urls:
   - https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md  # source of the S1 quote
   - https://code.claude.com/docs/en/model-config.md  # Claude Code defaults: Fable tips, per-model effort
 secondary_source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
-last_upstream_check: 2026-11-24
+last_upstream_check: 2026-11-29
 source_sha256:
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: e2eb2735d5364e88c262519476f64a5f5e5faaf57dc219b81b86c286a2b5a267
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: f10184ae3290220ecbb2463bb484332da856ef725123b5e4819b3e32339cccf3
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: c20db12661c1cea8594aaf29a20dc2ad460437200f6ffbbbf8d3086b9c724c5d
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: 7a71c59ccbb0d6e18ef5a6dbebda6e6d1f7a996e6adba831e44b4b73d6af6755
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md: d809aae83b41969254007894c700664d8e5ecc107e3377b01d142924616e33c8
@@ -24,8 +24,8 @@ source_sha256:
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: c3197181ae54c77e0333cb6965b916cdb27a23efcf2469d25fae93f0ff3d65e0
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md: a4ea39b6f0a7fc3b23a8883434d2a55f7f6bafeeddb0f669566ebc0fe289e644
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: 19ef5baedd6303ce1383213cbcd8a26be74aa5b3097ae466cb0b0aa7b6766d5c
-  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: dab58cdf8d441f4d1f4955f73360cf765ae8b8bc52e7e78b16885d6d7fe6b6e7
-  https://code.claude.com/docs/en/model-config.md: 1cdaf31e2e7f32a13ab3d6ed3ece595d6018959d3588d4b5c949f4d5439f1c8d
+  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: eb69aae4424820031dac9eb477a5fe0b1a0374f3e7dba0eb4b347a986befd734
+  https://code.claude.com/docs/en/model-config.md: 86383ba8a46d68567f06c62ee98c2e574183a7e3793194e20195c12ea7fa33d1
 ---
 
 # Model Prompting Guides — Instruction-Authoring Constraints
