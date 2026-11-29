@@ -133,8 +133,8 @@ to another skill-generation workflow.
    baseline` line. Fetch every URL, bring the cached content in line (first
    confirm with the user a change set of more than about 15 lines or any change
    to what the skill does), then replace `source_sha256` with the
-   output of `upstream-check hashes <file>` and set `last_upstream_check` to
-   today. Never write hashes or a date for content you did not review.
+   output of `upstream-check hashes <file>` and set `last_upstream_check` and any
+   `last verified` heading date in the file to today. Never write hashes or a date for content you did not review.
 4. Update a vendored skill only when the user asks.
 
 ## Step 1: Capture the use case (create mode)
