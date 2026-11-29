@@ -71,7 +71,7 @@ find_waza() {
 
 skip_missing_binary() {
   echo "## ⚠️ waza not installed"
-  echo "- Install: \`curl -fsSL https://raw.githubusercontent.com/microsoft/waza/main/install.sh | bash\` (or \`\$DOTRCDIR/scripts/install.sh --agents\`)"
+  echo "- Install: \`curl -fsSL https://raw.githubusercontent.com/microsoft/waza/main/install.sh | bash\` (or \`${DOTRCDIR:-${XDG_CONFIG_HOME:-$HOME/.config}/dotrc}/scripts/install.sh --agents\`)"
   echo "- Guide: \`$INSTALL_GUIDE\`"
   echo
   echo "**Evaluation skipped.**"
@@ -257,7 +257,7 @@ render_report() {
   echo
 
   if ! command -v jq >/dev/null 2>&1; then
-    echo "> ⚠️ jq is missing; the result was not rendered. Inspect the JSON directly."
+    echo "> ⚠️ jq is missing; the result was not rendered and no baseline comparison ran. Inspect the JSON directly."
     echo
     echo "- Result JSON: \`$result_json\`"
     return 0
