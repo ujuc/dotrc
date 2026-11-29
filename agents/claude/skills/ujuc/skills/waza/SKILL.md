@@ -26,7 +26,7 @@ For an isolated context in Claude Code, dispatch `Agent` with `subagent_type: "g
 ## How to invoke
 
 `<waza>` is `<dotrc>/agents/claude/skills/ujuc/skills/waza`, with `<dotrc>` from
-`printenv DOTRCDIR`, or `<home>/.config/dotrc` when it is empty (`printenv HOME`).
+`printenv DOTRCDIR`; when it is empty, `dotrc` under `printenv XDG_CONFIG_HOME`, or under `<home>/.config` when that is empty too (`printenv HOME`).
 Write the absolute paths into each command, one command per call: the permission
 checker rejects `${...}`, `$(...)`, shell variables and chained commands.
 

@@ -44,8 +44,9 @@ outside the dotrc repo. The Rust launchers need `cargo`; the first run compiles.
 Node.js 18+.
 
 `<GS>` is `<dotrc>/agents/claude/skills/ujuc/skills/generate-skills/scripts`, with
-`<dotrc>` from `printenv DOTRCDIR`, or `<home>/.config/dotrc` when it is empty
-(`printenv HOME`; zshrc exports `DOTRCDIR` only in interactive shells). Write the
+`<dotrc>` from `printenv DOTRCDIR`; when it is empty, `dotrc` under `printenv XDG_CONFIG_HOME`,
+or under `<home>/.config` when that is empty too (`printenv HOME`; zshrc exports both
+only in interactive shells). Write the
 absolute paths into each command, one command per call: the permission checker
 rejects `${...}`, `$(...)`, shell variables and chained commands.
 
