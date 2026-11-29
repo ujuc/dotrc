@@ -53,6 +53,7 @@ the machine that ran it): `generate-skills-control-null-20261129-175921.json`
 `generate-skills-control-c23-mode-detection-20261129-180121.json`,
 `generate-skills-control-c4-size-limits-20261129-180223.json`,
 `generate-skills-control-c5-evidence-levels-20261129-180321.json` and
-`generate-skills-control-c6-spec-freshness-20261129-180416.json`.
+`generate-skills-control-c6-spec-freshness-20261129-180416.json`; the current
+body's run is `generate-skills-controls-baseline-20261129-180610.json`.
 A `natural-language-routes` probe passed 3 of 3 with the whole body removed and
 was dropped; `negative-unrelated` is the suite's negative task.
