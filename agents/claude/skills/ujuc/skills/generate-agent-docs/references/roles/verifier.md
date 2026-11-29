@@ -71,10 +71,12 @@ dependent check, never assumed PASS.
    decision. Team TDD and named test gates survive generic anti-scaffolding
    defaults. Do not infer approval from a rule's wording.
 8. **Execution integrity**: effective live/cache guidance is the one actually
-   used; no global skill/cache/date edits. The no-edit half is UNVERIFIED
-   unless the inputs show the skill tree's state before and after the run
-   (for example its `git status`). Report unavailable roles and source
-   fallbacks accurately.
+   used; no global skill/cache/date edits. For the no-edit half, run
+   `git -C <skill dir> status --short .` yourself, where `<skill dir>` is
+   the directory holding this file's `references/`: empty output is PASS; a
+   listed path or a tree outside git is UNVERIFIED with the output quoted,
+   since this run's edits cannot be told from earlier ones. Report
+   unavailable roles and source fallbacks accurately.
 9. **Prune test and stop-list**: every added or changed line, and every retained
    line inside authorized scope, passes the prune test in
    [claude-code-best-practices.md](../claude-code-best-practices.md): if Claude
