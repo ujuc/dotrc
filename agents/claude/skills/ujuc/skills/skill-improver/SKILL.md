@@ -34,7 +34,7 @@ If step 1 or 2 fails, report an actionable fix and stop before Phase 1.
 
 ## Phase 1 — Inventory
 
-1. **Targets:** the named skills, or with no arguments every skill in `claude/skills/ujuc/skills/` and `<repo_root>/../.claude/skills/`.
+1. **Targets:** the named skills, or with no arguments every skill in `claude/skills/ujuc/skills/`.
 2. **Catalog:** the `name` of each user-scope `claude/skills/ujuc/skills/` skill, in both its bare and `ujuc:<name>` forms (both appear in session history), for Dimension E usage filtering.
 3. **Per target:** parse the frontmatter (`name`, `description`, `model`, `allowed-tools`, optional fields), the procedure, constraints and prohibitions, referenced paths (`references/`, `scripts/`, role files), and the description's trigger keywords. Summarize its intent in one line.
 4. **Session evidence** (once per run):
@@ -50,7 +50,7 @@ Each test is a concrete check with a PASS criterion.
 
 ### Dimension A — Structural
 
-Run `validate-skill <path>` (frontmatter, naming, size limits), then `bash <repo_root>/claude/skills/ujuc/skills/generate-skills/scripts/skill-diet-eval check <path>` (links and anchors in every file) and `bash <repo_root>/claude/skills/ujuc/skills/generate-skills/scripts/skill-diet-growth <path>`. `diet-recommended` is a Manual finding, not a FAIL. Dimension B does not repeat these.
+Run `bash <repo_root>/claude/skills/ujuc/skills/generate-skills/scripts/validate-skill <path>` (frontmatter, naming, size limits), then `bash <repo_root>/claude/skills/ujuc/skills/generate-skills/scripts/skill-diet-eval check <path>` (links and anchors in every file) and `bash <repo_root>/claude/skills/ujuc/skills/generate-skills/scripts/skill-diet-growth <path>`. `diet-recommended` is a Manual finding, not a FAIL. Dimension B does not repeat these.
 
 ### Dimension B — Semantic
 
