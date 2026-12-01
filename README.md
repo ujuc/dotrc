@@ -188,6 +188,7 @@ ln -sf ${DOTRCDIR}/tigrc ${XDG_CONFIG_HOME}/tig/config
 ### [mise-en-place](https://mise.jdx.dev/)
 
 - 환경 설정, 패키지 설치... 뭐 많이 됨
+- 전역 설정(`minimum_release_age` 등)은 [mise/README.md](mise/README.md) 참고
 
 ```sh
 curl https://mise.run | sh
