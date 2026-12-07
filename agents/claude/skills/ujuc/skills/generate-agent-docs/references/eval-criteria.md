@@ -62,3 +62,6 @@ on `/ujuc:generate-agent-docs` only if false triggers become a problem.
 
 Artifact tests and decision probes belong to the checked-in evaluation suite.
 Mock keyword results are not evidence for any filesystem property.
+
+When updating this skill, re-sync [SOUL.md](SOUL.md) from the Agent Identity in
+`~/.claude/AGENTS.global.md` (last synced 2026-12-07).

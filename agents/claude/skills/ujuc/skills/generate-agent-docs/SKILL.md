@@ -78,10 +78,6 @@ Use the bundled rulebooks as they are and state the
 [claude-code-best-practices.md](references/claude-code-best-practices.md)
 `last_upstream_check` in one line: *"가이드 캐시 사용 (last check: <date>)."*
 Do not fetch upstream pages on your own, however small or large the task.
-Freshness is checked elsewhere: `upstream-check`, relayed by generate-skills and
-skill-improver, compares each rulebook's `source_sha256` with the live pages,
-and only `/ujuc:generate-skills generate-agent-docs 업데이트` refreshes the
-rulebooks, their hashes and dates.
 
 When the user asks for the latest guidance, fetch the named rulebook's
 `source_url` (best-practices: also `secondary_source_url` when sizing, `/init`,
@@ -115,7 +111,7 @@ Lay out the pair by what exists at the target directory:
 | AGENTS.md only | Update AGENTS.md; create CLAUDE.md (`@AGENTS.md` first) only for a Claude-only line or when the user names CLAUDE.md, and report nested AGENTS.md files it would hide from Claude |
 | Both, CLAUDE.md imports AGENTS.md | Place each line by ownership |
 | Both, no import | Write CLAUDE.md as if alone and propose adding `@AGENTS.md` (U1); after approval place lines by ownership |
-| CLAUDE.md only | Write CLAUDE.md and propose the split once in the report; split when the user approves or names AGENTS.md |
+| CLAUDE.md only | Write CLAUDE.md and propose the split once in the report |
 
 - Audit and supplied-fact rows win over the file rows.
 - A CLAUDE.md that imports a shared instruction file under another name
@@ -125,7 +121,7 @@ Lay out the pair by what exists at the target directory:
 - An explicit file restriction (`CLAUDE.md만`, `AGENTS.md만`, "only"; merely
   naming a file is not one) wins: write only that file and report any line
   ownership would place elsewhere.
-- Never write a broken import. Add supporting documents only when requested or
+- Never write a broken import or drop an existing `@AGENTS.md` import. Add supporting documents only when requested or
   needed within that scope.
 - README, API docs and CHANGELOG are ordinary edits; reviewing or improving this
   skill belongs to `skill-improver` or `/ujuc:generate-skills`. Name that owner and do
@@ -201,8 +197,6 @@ Follow [stage4-verifier.md](references/stage4-verifier.md). Status rules:
 - Blind review skipped (fast mode, short route or no delegation) → PARTIAL.
 - A write the verifier did not check adds no repository summary, even one that
   extends a section; remove it before reporting.
-- Never claim full verification for unchecked final bytes, skipped independent
-  review, or unresolved defects. Report actual statuses.
 
 ## Independent consultation
 
@@ -220,16 +214,12 @@ instructions.
 
 | About to… | Instead |
 | --- | --- |
-| Regenerate an existing target | Update mode; preserve its structure |
-| Expand an update beyond its authorization | Present the new scope; reuse approval for unchanged scope |
 | Ask a read-only role (explorer, verifier, blind reviewer) to write | They return findings as final text |
-| Put a shared rule in a CLAUDE.md that imports AGENTS.md, a Claude-only line in AGENTS.md, or one rule in both (an explicit file restriction excepted, reported); drop an existing `@AGENTS.md` import | [Ownership](references/stage3-generator.md#ownership-agentsmd-shared-claudemd-claude-only): shared in AGENTS.md, Claude-only in CLAUDE.md, keep the import |
-| Split a CLAUDE.md-only repository unasked, or put an `@path` import inside AGENTS.md | Write CLAUDE.md and propose the split; name supporting files by plain path in AGENTS.md ([agents-md-best-practices.md](references/agents-md-best-practices.md)) |
+| Put an `@path` import inside AGENTS.md | Name supporting files by plain path in AGENTS.md ([agents-md-best-practices.md](references/agents-md-best-practices.md)) |
 | Write `AGENTS.override.md` or `AGENTS.local.md`, including for a rule meant for one non-Claude agent | Write no such file; put a rule for one agent in AGENTS.md worded for that agent ("Under Codex, …") and report that Claude Code ignores both files |
 | Emit "read X, Y, Z before every edit" or a blanket "always ask before" | Route each document by situation; scope approval to destructive or out-of-scope actions; keep explicit safety boundaries |
 | Delete a line whose only defect is a missing target | Keep and report it until the user supplies the target or approves removal |
 | Add a sometimes-relevant multi-step procedure to a document | Recommend a skill with one reference line |
-| Cut or reword a baseline line for a pruning default, stop-list row or model finding when no cleanup was requested | Leave it as written and list it as optional pruning |
 | Add a line that manages context, adds emphasis, delegates for a better answer, asks for harder thinking, says to keep going, discourages tool use, or summarizes what Claude can read in the repository (a directory layout, dependency list or architecture overview) | Cut it, or keep it only when the user requires it; apply the prune test in [claude-code-best-practices.md](references/claude-code-best-practices.md) |
 | Leave a no-exception rule as a document line alone | Keep the line and recommend a hook, deny rule or managed setting; a preference with exceptions stays in the document |
 | Emit a TDD/test-first mandate for the agent's own loop, or an instruction to show, suppress or dial up reasoning | Outcome-based verification, unless a T1 survivor such as a team decision confirmed in Stage 2 keeps it in the team's own words; never instruct reasoning (W2) |
@@ -243,6 +233,6 @@ instructions.
 - How Codex, omp and pi load AGENTS.md, and the AGENTS.md standard → [agents-md-best-practices.md](references/agents-md-best-practices.md)
 - Repair loop, blind review, final check → [stage4-verifier.md](references/stage4-verifier.md)
 - Safety governance for autonomous-agent projects, only when relevant → [entry-router-guidelines.md](references/entry-router-guidelines.md)
-- Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed (synced 2026-12-07); never substitute the live `~/.claude/SOUL.md`; re-sync it from the Agent Identity in `~/.claude/AGENTS.global.md` during skill updates
+- Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed; never substitute the live `~/.claude/SOUL.md`
 - An audit of a repository with no change policy that finds lines kept only for one model's behavior → [change-reasons.md](references/change-reasons.md), an optional lens worth one report line
 - Maintaining or evaluating this skill (skill-improver, waza, autoresearch) → [eval-criteria.md](references/eval-criteria.md).

@@ -80,10 +80,6 @@ CLAUDE.md, or folding AGENTS.md into CLAUDE.md is a structural proposal that
 needs approval (a request naming AGENTS.md approves the split), not an
 authorized edit.
 
-Preserve existing team TDD, nondefault conventions, safety rules and test gates
-unless the user requests their change. Prior explicit decisions count as
-confirmation; do not force a fresh interview for the same decision.
-
 ## U3 — Apply authorized patches
 
 Write in dependency order:
@@ -103,9 +99,8 @@ has the same scope and preservation requirements as the original patch.
 
 ## Short route
 
-Use it when the user supplies the facts and AGENTS.md or CLAUDE.md exists;
-otherwise take the normal path. Stage 0 still runs. A request that merely
-names CLAUDE.md still places a shared fact in an imported AGENTS.md.
+Stage 0 still runs. A request that merely names CLAUDE.md still places a
+shared fact in an imported AGENTS.md.
 
 1. Run U1 steps 1 and 3 on the owning files only, and read the instruction
    files that apply above them for a change policy.
