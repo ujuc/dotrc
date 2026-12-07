@@ -3,11 +3,11 @@ source_url: https://agents.md/
 source_urls:
   - https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
   - https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/context-files.md
-last_upstream_check: 2026-11-29
+last_upstream_check: 2026-12-08
 source_sha256:
-  https://agents.md/: 8b69ac5a89571ef1bf9e9ce5f28f523fc2f3c0f7b853177ebeaa5c6e13824f08
+  https://agents.md/: 675b38ac56a85e081e083b2baab9351331f030b87f4ce3a95f1252b0a668d588
   https://learn.chatgpt.com/docs/agent-configuration/agents-md.md: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
-  https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/context-files.md: 784902f738df1994e5b896b23dd6119d53484d021ad3c48ff1722106831ec4a6
+  https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/context-files.md: c2478a16a7fdf9aae9de07ce21691096768833efd6c014dfca6ad0ab312d2bb4
 ---
 
 # AGENTS.md — Shared Instructions for Every Coding Agent
@@ -18,7 +18,7 @@ Claude Code's side (the `@AGENTS.md` import, read modes, size warnings) lives in
 claude-code-best-practices.md. Freshness and fetch failure follow SKILL.md's
 load guidance.
 
-## Cached snapshot (last verified 2026-11-29)
+## Cached snapshot (last verified 2026-12-08)
 
 ### The standard (source: agents.md)
 
@@ -32,7 +32,7 @@ load guidance.
   and fix failures"* when test commands are listed.
 - Monorepos: *"Place another AGENTS.md inside each package. Agents
   automatically read the nearest file in the directory tree, so the closest one
-  takes precedence."* Conflicts: *"The closest AGENTS.md to the edited file
+  takes precedence"*. Conflicts: *"The closest AGENTS.md to the edited file
   wins; explicit user chat prompts override everything."*
 - Lifecycle: *"Treat AGENTS.md as living documentation."* Migration renames an
   old file and leaves a symlink (`mv AGENT.md AGENTS.md && ln -s AGENTS.md

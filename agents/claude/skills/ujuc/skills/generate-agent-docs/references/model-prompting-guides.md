@@ -12,9 +12,9 @@ source_urls:
   - https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md  # source of the S1 quote
   - https://code.claude.com/docs/en/model-config.md  # Claude Code defaults: Fable tips, per-model effort
 secondary_source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
-last_upstream_check: 2026-11-29
+last_upstream_check: 2026-12-08
 source_sha256:
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: f10184ae3290220ecbb2463bb484332da856ef725123b5e4819b3e32339cccf3
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: c20db12661c1cea8594aaf29a20dc2ad460437200f6ffbbbf8d3086b9c724c5d
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: 7a71c59ccbb0d6e18ef5a6dbebda6e6d1f7a996e6adba831e44b4b73d6af6755
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md: d809aae83b41969254007894c700664d8e5ecc107e3377b01d142924616e33c8
@@ -24,8 +24,8 @@ source_sha256:
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: c3197181ae54c77e0333cb6965b916cdb27a23efcf2469d25fae93f0ff3d65e0
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md: a4ea39b6f0a7fc3b23a8883434d2a55f7f6bafeeddb0f669566ebc0fe289e644
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: 19ef5baedd6303ce1383213cbcd8a26be74aa5b3097ae466cb0b0aa7b6766d5c
-  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: eb69aae4424820031dac9eb477a5fe0b1a0374f3e7dba0eb4b347a986befd734
-  https://code.claude.com/docs/en/model-config.md: 86383ba8a46d68567f06c62ee98c2e574183a7e3793194e20195c12ea7fa33d1
+  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: ea3a6d7ec1212cb20d6cc5e23b70ff778a0fbc550cefe8d00621205ac6ce928d
+  https://code.claude.com/docs/en/model-config.md: 8b1565b2169d60cf49291d9d714093dcb4373207622073abf92016c087f489ec
 ---
 
 # Model Prompting Guides — Instruction-Authoring Constraints
@@ -53,8 +53,9 @@ so only rules naming Haiku 5.5 apply to it. Fable 5.2 inherits nothing: its
 guide lists instructions written for Fable 5.1 or Opus 5.5 to review, so only
 rules naming Fable 5.2 apply to it. Mythos 5.2, 5.1 and 5 map onto the Fable
 5.2, 5.1 and 5 guides; they are not separate sources. Never attribute a
-finding to a newer model whose guide does not restate it (upstream: *"treat it
-as measured on that model and re-check it"*).
+finding to a newer model whose guide does not restate it (upstream: *"Treat a
+technique that names a model as measured on that model. Before you apply it to
+another model, test it against your own evaluations."*).
 
 **Freshness**: project runs use this file as is and fetch `source_urls` only
 when the user asks for the latest guides, or `secondary_source_url` for a
@@ -103,7 +104,11 @@ answering, consider removing them"*.
 
 Reasoning visibility is an application concern (structured thinking blocks) and
 thinking amount, including think-harder/less lines, is effort configuration (D2):
-neither is a repository doc line. The think-first or answer-directly lines some
+neither is a repository doc line. Claude Code's model-config page does allow
+such guidance *"directly in your prompt or in `CLAUDE.md`; the model responds to
+that guidance within its effort setting"*, so a user's own line of that kind is
+theirs to keep; the guides above find effort more reliable, so this skill
+writes none. The think-first or answer-directly lines some
 guides offer (Sonnet 5.5 structured outputs, Opus 5.5 at `low`) are API prompt
 tuning. Asking for the **rationale behind a
 decision** ("propose alternatives with reasoning") is output content, not

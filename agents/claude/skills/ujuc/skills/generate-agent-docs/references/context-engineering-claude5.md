@@ -1,8 +1,8 @@
 ---
 source_url: https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/  # claude.com redirects here; the .md variant exists only on claude.dev
-last_upstream_check: 2026-11-29
+last_upstream_check: 2026-12-08
 source_sha256:
-  https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/: cb0a3fa2a73ef6f3c8f20cb8eaccffbee01d8569c08777dfcacd7c1eda4dd2ab
+  https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/: ac3b1ec2066b57e349860dd179eca0db9decd2937672be8ffb24716c095cbe5b
 ---
 
 # Context Engineering for Claude 5 — Additive Rules
@@ -32,7 +32,7 @@ line: *"context-engineering 가이드 라이브 로드 실패, 캐시 사용 (la
 <date>)."* `upstream-check` reports a changed page through `source_sha256`;
 `/ujuc:generate-skills generate-agent-docs 업데이트` refreshes this file.
 
-## Cached snapshot (last verified 2026-11-29)
+## Cached snapshot (last verified 2026-12-08)
 
 ### C1 — Anchor instructions to context, not to absolute prohibitions
 
