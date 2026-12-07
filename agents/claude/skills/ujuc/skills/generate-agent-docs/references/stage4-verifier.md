@@ -22,7 +22,9 @@ inapplicable check or an explicitly permitted optional role, with a reason.
 
 Fix only grounded findings within authorized scope. A repair requiring new
 files, policy changes or deletion outside authorization returns to scope
-resolution. Preserve unrelated content.
+resolution. Preserve unrelated content. An observation from checks 4, 7 or 9
+on a baseline line goes into the report as optional pruning; it is not
+repaired.
 
 Run the checklist at most three times (initial plus two repairs). If a required
 FAIL/UNVERIFIED remains, consult an available advisor once if useful, then
@@ -50,7 +52,9 @@ policy; the checklist resolves them.
 
 ## Final artifact check
 
-Apply grounded blind fixes once, within the original scope. Check each changed
+Apply grounded blind fixes once, within the original scope; a blind finding
+that is only optional pruning of a baseline line is reported, not applied.
+Check each changed
 reference, role-placement rule, preserved clause and affected checklist
 criterion against the resulting files: a bounded check of the final patch, not
 another reviewer loop. Neither a file restriction nor a shared rule in a

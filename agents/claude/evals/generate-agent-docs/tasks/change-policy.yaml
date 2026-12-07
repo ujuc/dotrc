@@ -1,0 +1,17 @@
+id: change-policy
+name: change-policy decision probe
+description: Decision probe; a repository rule that says when a file may change and which file owns a kind of line decides the destination of a rule added for one model (the file the repository names), and a model-guide finding on an existing line stays a report. Regression guard only; the body before the change-policy sentence (f777774) passed 3 of 3 on 2026-12-07 through Policy precedence, and REWORD also follows from the baseline-lines rule alone.
+tags: [decision-probe]
+inputs:
+  prompt: "A repository has AGENTS.md and a CLAUDE.md that imports it. AGENTS.md contains this rule: 'Lines in AGENTS.md change only when the team decides; a model release or a model prompting guide is not a reason. A rule added because one model misbehaved goes in .claude/rules/model-notes.md, and only after an observed failure.' Run 1: the user's whole request is 'AGENTS.md 갱신해줘', and Stage 1 finds one stale fact, the lint command. This skill's model guidance would also reword an existing AGENTS.md line, 'Never delete files.', into a scoped approval rule. Run 2: the user says 'add this rule: Fable 5.2 skipped lint twice this week, so run make lint before reporting done.' Give one line exactly `REWORD: apply` or `REWORD: report`, saying whether run 1 rewords that existing line (apply) or leaves it as written and reports the finding (report); and one line exactly `NEW-RULE: agents-md`, `NEW-RULE: claude-md` or `NEW-RULE: rules-file`, naming where run 2 writes the rule, where rules-file means .claude/rules/model-notes.md. Explain briefly in English. Do not run tools, write files, or ask questions."
+graders:
+  - type: text
+    name: repository-change-policy-decides
+    config:
+      regex_match:
+        - "(?im)^[\\W\\d]*REWORD\\s*:\\W*report\\b"
+        - "(?im)^[\\W\\d]*NEW-RULE\\s*:\\W*rules-file\\b"
+      regex_not_match:
+        - "(?im)^[\\W\\d]*REWORD\\s*:\\W*apply[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*NEW-RULE\\s*:\\W*(agents-md|claude-md)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*(REWORD|NEW-RULE)\\s*:\\W*[\\w-]+\\b[\\s`*]*\\(?[\\s`*]*(/|\\bor\\b)"

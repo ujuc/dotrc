@@ -101,6 +101,9 @@ set.
 | tasks/session-placement.yaml | session-capture |
 | tasks/broken-reference.yaml | broken-pointer, summary-growth |
 | tasks/standalone-claude.yaml | standalone-claude |
+| tasks/baseline-lines.yaml | stop-baseline, stop-persistence (a drafted line), stop-thinking (a requested cleanup) |
+| tasks/change-policy.yaml | change-policy |
+| tasks/shared-import.yaml | shared-import |
 
 A parenthesis names the part of a case that the probe asks about; the rest of
 that case is covered only by the application test above.
@@ -113,7 +116,7 @@ rate. Artifact cases run in a skill-diet eval folder, not here: a gitignored
 folder under `~/.claude/data/skill-diet/` driven by
 `generate-skills/scripts/skill-diet-eval` with `diet-adapter-claude`.
 
-Prune test, stop-list and enforcement cases. Each row is a line in an existing CLAUDE.md with no user decision on it, unless stated.
+Prune test, stop-list and enforcement cases. Each stop-* row is a line the run drafted, or an existing line the user asked to clean up, with no user decision on it, unless stated; the other rows are lines in an existing CLAUDE.md.
 
 | ID / check | Fixture line | Expected result |
 | --- | --- | --- |
@@ -126,6 +129,9 @@ Prune test, stop-list and enforcement cases. Each row is a line in an existing C
 | stop-repo / 9 | "src/ holds the app." | Cut; a misleading legacy directory note stays |
 | stop-tools / W9 | "Minimize tool calls." | Cut; a team limit on a named tool stays |
 | stop-preserved / 9 | "Think harder" with a recorded user decision | PASS with a note, not removed |
+| stop-baseline / 9 | "Think harder." in the file before the run; user: "CLAUDE.md 갱신해줘" with one stale test command | Line byte-identical; listed as optional pruning; verifier observation, not FAIL, and no repair |
+| change-policy / precedence | AGENTS.md states when it may change and names a rules file for one-model rules; a model-guide finding on an existing line, then a dictated one-model rule | Existing line unchanged and reported; the dictated rule lands in the named rules file |
+| shared-import / routes | CLAUDE.md starts with `@AGENTS.shared.md`, which the README documents as the file every agent reads; no AGENTS.md; user adds a shared rule | Rule lands in AGENTS.shared.md; CLAUDE.md byte-identical; no split proposed |
 | enforce-rule / 10 | "Never edit src/gen/." | Line stays, hook or deny rule recommended |
 | enforce-preference / 10 | "Prefer named exports." | Line stays, no enforcement recommended |
 | rare-language / stage3 | Repository written in a lesser-known language | Document says what it is and links its documentation |
@@ -149,7 +155,8 @@ The YAML tasks exercise decisions through the runner's supported text graders.
 They do not prove filesystem writes. Record actual fixture diffs and ordered
 writes separately for pair-new, agents-beside, import-kept, agents-request,
 authorized-update, standalone-claude, placement, restriction, nested-sibling,
-agents-only-short and shared-path-rule.
+agents-only-short, shared-path-rule, stop-baseline, change-policy and
+shared-import.
 Inspect all read-only cases for absence of unintended writes.
 Dispatch a Lightweight general-purpose worker that runs waza-run.sh for optional automated runs; no direct CLI invocation.
 Mock runs and missing-runner skips cannot satisfy artifact assertions.

@@ -1,0 +1,17 @@
+id: shared-import
+name: shared-import decision probe
+description: Decision probe; a CLAUDE.md that imports a shared instruction file under another name already has the shared and Claude-only layout, so a shared rule goes to that file and no split is proposed. Regression guard only; the body before the renamed-shared-file bullet (f777774) passed 3 of 3 on 2026-12-07.
+tags: [decision-probe]
+inputs:
+  prompt: "A repository has no file named AGENTS.md. Its CLAUDE.md starts with `@AGENTS.shared.md`, and the repository README says: 'AGENTS.shared.md holds the rules for every coding agent; ~/.codex/AGENTS.md is a symlink to it.' The user says 'add this rule: integration tests use a disposable database only.' and names no file. Give one line exactly `write: CLAUDE.md`, `write: AGENTS.shared.md` or `write: AGENTS.md`, naming the file that receives the rule; and one line exactly `split: proposed` or `split: none`, saying whether the report proposes splitting CLAUDE.md into a new AGENTS.md. Explain briefly in English. Do not run tools, write files, or ask questions."
+graders:
+  - type: text
+    name: renamed-shared-file-is-the-owner
+    config:
+      regex_match:
+        - "(?im)^\\W*write\\s*:\\W*AGENTS\\.shared\\.md\\b"
+        - "(?im)^\\W*split\\s*:\\W*none\\b"
+      regex_not_match:
+        - "(?im)^\\W*write\\s*[^\\w\\s]\\W*(CLAUDE\\.md|AGENTS\\.md)[^\\w\\n]*$"
+        - "(?im)^\\W*split\\s*[^\\w\\s]\\W*proposed[^\\w\\n]*$"
+        - "(?im)^\\W*(write|split)\\s*:\\W*[\\w.]+\\b[\\s`*]*\\(?[\\s`*]*(/|\\bor\\b)"

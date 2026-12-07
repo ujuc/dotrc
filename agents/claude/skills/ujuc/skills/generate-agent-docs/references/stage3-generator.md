@@ -25,6 +25,10 @@ files follow update-mode.md U3.
   naming AGENTS.md. The split moves shared lines verbatim, with their
   headings and order, into AGENTS.md and leaves `@AGENTS.md` plus the
   Claude-only rest in CLAUDE.md.
+- A repository rule on when a file may change, or which file owns a kind of
+  line, wins over this layout (SKILL.md policy precedence). A shared
+  instruction file that CLAUDE.md imports under another name is the AGENTS.md
+  of this layout.
 - Loading differences between harnesses, and why the import stays even where
   Claude Code reads AGENTS.md directly:
   [agents-md-best-practices.md](agents-md-best-practices.md).

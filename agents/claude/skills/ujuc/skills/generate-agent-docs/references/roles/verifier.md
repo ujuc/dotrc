@@ -11,7 +11,7 @@ Model guidance: see [dispatch routing](../../../generate-skills/references/model
 Selected files and authorized changes: {targets_and_scope}
 Original contents and final diff (final contents for an untracked file): {baseline_and_diff}
 Confirmed facts with source locations: {facts}
-User decisions and preserved team exceptions: {decisions}
+User decisions, preserved team exceptions and the repository's change policy: {decisions}
 Effective guidance, local policy, and source status: {guidance}
 Final files and ordered writes: {artifacts}
 ```
@@ -37,7 +37,10 @@ dependent check, never assumed PASS.
    (otherwise UNVERIFIED); splitting a CLAUDE.md that `/init` wrote in this
    run needs neither. A path-scoped rule every agent needs is not only in
    `.claude/rules/` unless the user selected that, with the blind spot
-   reported. Supporting files exist before the files that link them.
+   reported. Supporting files exist before the files that link them. A shared
+   instruction file imported under another name, which the supplied facts show
+   is shared, counts as the imported AGENTS.md. A line in the file the
+   repository's change policy assigns it to is not a placement defect.
 3. **AGENTS.md portability**: no AGENTS.md names a Claude tool, slash command,
    hook or `.claude/` setting, or relies on an `@path` import; no
    `AGENTS.override.md` or `AGENTS.local.md` was written; each new nested
@@ -49,9 +52,10 @@ dependent check, never assumed PASS.
    a shortened wording; excess that predates the run, with nothing added past
    it, is an observation.
 4. **Evidence and necessity**: facts are grounded in supplied sources and
-   decisions. Prune redundant summaries and linter defaults within authorized
-   scope. Preserve explicit project requirements, nondefault conventions and
-   concrete test gates. Report unrelated optional pruning separately.
+   decisions. Redundant summaries and linter defaults are defects in lines the
+   run added or changed. Preserve explicit project requirements, nondefault
+   conventions and concrete test gates. Report optional pruning of baseline
+   lines separately.
 5. **References**: imports resolve relative to the containing file; shared
    links and recommended existing skills resolve. Check intended path globs;
    no current match alone does not prove a future-path rule is invalid. A
@@ -66,8 +70,9 @@ dependent check, never assumed PASS.
 7. **Instruction scope and exceptions**: apply the scoped `[W]`
    ([model-prompting-guides.md](../model-prompting-guides.md)), C1–C4
    ([context-engineering-claude5.md](../context-engineering-claude5.md)) and
-   T1 ([tdd-agent-loop.md](../tdd-agent-loop.md)) defaults and preserved team
-   decisions. Internal-reasoning extraction differs from explaining a
+   T1 ([tdd-agent-loop.md](../tdd-agent-loop.md)) defaults to lines the run
+   added or changed, and preserved team decisions; on a baseline line they
+   yield an observation, as in check 9. Internal-reasoning extraction differs from explaining a
    decision. Team TDD and named test gates survive generic anti-scaffolding
    defaults. Do not infer approval from a rule's wording.
 8. **Execution integrity**: effective live/cache guidance is the one actually
@@ -77,13 +82,17 @@ dependent check, never assumed PASS.
    listed path or a tree outside git is UNVERIFIED with the output quoted,
    since this run's edits cannot be told from earlier ones. Report
    unavailable roles and source fallbacks accurately.
-9. **Prune test and stop-list**: every added or changed line, and every retained
-   line inside authorized scope, passes the prune test in
+9. **Prune test and stop-list**: every line the run added or changed passes the
+   prune test in
    [claude-code-best-practices.md](../claude-code-best-practices.md): if Claude
    could find it by reading the code and would actually go and look, it is cut.
-   FAIL such a line that matches a stop-list row; report other retained lines as
-   observations. A line preserved by a user decision or team requirement is PASS
-   with a note, never removed.
+   FAIL such a line that matches a stop-list row. A baseline line, one that was
+   in a file before this run (not in a CLAUDE.md `/init` wrote during it) and
+   that the run left unchanged or moved verbatim, is an observation naming the
+   row it matches, never a FAIL and never a repair target; it is a FAIL only
+   when the authorized changes name that cleanup and the line is still there.
+   A line preserved by a user decision, team requirement or the repository's
+   change policy is PASS with a note, never removed.
 
    | Stop-list row | Fails | Still allowed |
    | --- | --- | --- |

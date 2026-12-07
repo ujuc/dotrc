@@ -21,8 +21,17 @@ allowed-tools: Read Write Edit Glob Grep Agent AskUserQuestion ToolSearch WebFet
 - **Policy precedence**: explicit user and repository requirements (team TDD,
   test gates, nondefault conventions, safety boundaries) and facts the user
   asks to document beat every pruning
-  default, budget and model finding in this skill. Label upstream size advice
-  and local budgets separately.
+  default, budget and model finding in this skill. A repository rule on when a
+  file may change, or which file owns a kind of line, is such a requirement:
+  place the line where it says, under its conditions. Label upstream size
+  advice and local budgets separately.
+- **Baseline lines stay**: pruning defaults, the stop-list and model findings
+  govern the lines this run writes or changes. A line that was in the file
+  before the run and only fails one of them stays byte-identical and is listed
+  as optional pruning; cut or reword it when the user asks for that cleanup or
+  approves the listed edit. Stage 4 records it as an observation, never a FAIL
+  or a repair. Stale facts, broken references, duplicates and wrong-owner lines
+  are corrections, not pruning.
 - **Prefer** non-obvious guidance; cut what the code or a linter already says.
   Keep gotchas, team requirements, and the exact test, typecheck and lint
   commands, including how to run one test file.
@@ -109,6 +118,10 @@ Lay out the pair by what exists at the target directory:
 | CLAUDE.md only | Write CLAUDE.md and propose the split once in the report; split when the user approves or names AGENTS.md |
 
 - Audit and supplied-fact rows win over the file rows.
+- A CLAUDE.md that imports a shared instruction file under another name
+  (`@AGENTS.global.md`), one the repository documents as shared or other
+  agents' paths resolve to, is the "imports AGENTS.md" row with that file as
+  its AGENTS.md: place shared lines there and propose no split or rename.
 - An explicit file restriction (`CLAUDE.md만`, `AGENTS.md만`, "only"; merely
   naming a file is not one) wins: write only that file and report any line
   ownership would place elsewhere.
@@ -213,10 +226,11 @@ instructions.
 | Put a shared rule in a CLAUDE.md that imports AGENTS.md, a Claude-only line in AGENTS.md, or one rule in both (an explicit file restriction excepted, reported); drop an existing `@AGENTS.md` import | [Ownership](references/stage3-generator.md#ownership-agentsmd-shared-claudemd-claude-only): shared in AGENTS.md, Claude-only in CLAUDE.md, keep the import |
 | Split a CLAUDE.md-only repository unasked, or put an `@path` import inside AGENTS.md | Write CLAUDE.md and propose the split; name supporting files by plain path in AGENTS.md ([agents-md-best-practices.md](references/agents-md-best-practices.md)) |
 | Write `AGENTS.override.md` or `AGENTS.local.md`, including for a rule meant for one non-Claude agent | Write no such file; put a rule for one agent in AGENTS.md worded for that agent ("Under Codex, …") and report that Claude Code ignores both files |
-| Keep or emit "read X, Y, Z before every edit" or a blanket "always ask before" | Route each document by situation; scope approval to destructive or out-of-scope actions; keep explicit safety boundaries |
+| Emit "read X, Y, Z before every edit" or a blanket "always ask before" | Route each document by situation; scope approval to destructive or out-of-scope actions; keep explicit safety boundaries |
 | Delete a line whose only defect is a missing target | Keep and report it until the user supplies the target or approves removal |
-| Keep a sometimes-relevant multi-step procedure | Recommend a skill with one reference line |
-| Add or keep a line that manages context, adds emphasis, delegates for a better answer, asks for harder thinking, says to keep going, discourages tool use, or summarizes what Claude can read in the repository (a directory layout, dependency list or architecture overview) | Cut it, or keep it only when the user requires it; apply the prune test in [claude-code-best-practices.md](references/claude-code-best-practices.md) |
+| Add a sometimes-relevant multi-step procedure to a document | Recommend a skill with one reference line |
+| Cut or reword a baseline line for a pruning default, stop-list row or model finding when no cleanup was requested | Leave it as written and list it as optional pruning |
+| Add a line that manages context, adds emphasis, delegates for a better answer, asks for harder thinking, says to keep going, discourages tool use, or summarizes what Claude can read in the repository (a directory layout, dependency list or architecture overview) | Cut it, or keep it only when the user requires it; apply the prune test in [claude-code-best-practices.md](references/claude-code-best-practices.md) |
 | Leave a no-exception rule as a document line alone | Keep the line and recommend a hook, deny rule or managed setting; a preference with exceptions stays in the document |
 | Emit a TDD/test-first mandate for the agent's own loop, or an instruction to show, suppress or dial up reasoning | Outcome-based verification, unless a T1 survivor such as a team decision confirmed in Stage 2 keeps it in the team's own words; never instruct reasoning (W2) |
 
@@ -224,10 +238,11 @@ instructions.
 
 - Complexity, dispatch, merge → [stage1-analyzer.md](references/stage1-analyzer.md)
 - Audit, scope, surgical edits → [update-mode.md](references/update-mode.md)
-- Every documented line (Stages 3–4; Stage 4 rejects violations) → `[W]` phrasing in [model-prompting-guides.md](references/model-prompting-guides.md), C1–C4 placement in [context-engineering-claude5.md](references/context-engineering-claude5.md), T1 testing in [tdd-agent-loop.md](references/tdd-agent-loop.md)
+- Every line this run writes or changes (Stages 3–4; Stage 4 rejects violations there) → `[W]` phrasing in [model-prompting-guides.md](references/model-prompting-guides.md), C1–C4 placement in [context-engineering-claude5.md](references/context-engineering-claude5.md), T1 testing in [tdd-agent-loop.md](references/tdd-agent-loop.md)
 - Per-file writing rules → [stage3-generator.md](references/stage3-generator.md) and the rulebooks [roles/writer.md](references/roles/writer.md) lists
 - How Codex, omp and pi load AGENTS.md, and the AGENTS.md standard → [agents-md-best-practices.md](references/agents-md-best-practices.md)
 - Repair loop, blind review, final check → [stage4-verifier.md](references/stage4-verifier.md)
 - Safety governance for autonomous-agent projects, only when relevant → [entry-router-guidelines.md](references/entry-router-guidelines.md)
 - Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed (synced 2026-12-07); never substitute the live `~/.claude/SOUL.md`; re-sync it from the Agent Identity in `~/.claude/AGENTS.global.md` during skill updates
+- An audit of a repository with no change policy that finds lines kept only for one model's behavior → [change-reasons.md](references/change-reasons.md), an optional lens worth one report line
 - Maintaining or evaluating this skill (skill-improver, waza, autoresearch) → [eval-criteria.md](references/eval-criteria.md).
