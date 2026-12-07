@@ -229,5 +229,5 @@ instructions.
 - How Codex, omp and pi load AGENTS.md, and the AGENTS.md standard → [agents-md-best-practices.md](references/agents-md-best-practices.md)
 - Repair loop, blind review, final check → [stage4-verifier.md](references/stage4-verifier.md)
 - Safety governance for autonomous-agent projects, only when relevant → [entry-router-guidelines.md](references/entry-router-guidelines.md)
-- Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed (synced 2026-11-19); never substitute the live `~/.claude/SOUL.md`; re-sync it from the Agent Identity in `~/.claude/AGENTS.global.md` during skill updates
+- Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed (synced 2026-12-07); never substitute the live `~/.claude/SOUL.md`; re-sync it from the Agent Identity in `~/.claude/AGENTS.global.md` during skill updates
 - Maintaining or evaluating this skill (skill-improver, waza, autoresearch) → [eval-criteria.md](references/eval-criteria.md).
