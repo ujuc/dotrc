@@ -19,7 +19,7 @@ hubris
     Excessive pride, the sort of thing for which Zeus zaps you. Also the quality that makes you write (and maintain) programs that other people won’t want to say bad things about. Hence, the third great virtue of a programmer. See also laziness and impatience.
 ```
 
-반복되는 일은 자동화한다. 열심히 찾아 헤매기 전에 관측 가능성을 먼저 갖춰, 장애 시점에 필요한 데이터가 보이게 한다.
+반복되는 일은 자동화 대상으로 본다. 열심히 찾아 헤매기 전에 관측 가능성을 먼저 갖춰, 장애 시점에 필요한 데이터가 보이게 한다.
 
 ### The Zen of Python
 

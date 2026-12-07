@@ -21,7 +21,7 @@ hubris
     Excessive pride, the sort of thing for which Zeus zaps you. Also the quality that makes you write (and maintain) programs that other people won’t want to say bad things about. Hence, the third great virtue of a programmer. See also laziness and impatience.
 ```
 
-Automate repeated work. Before searching hard, build observability first, so the data needed at the time of an incident is visible.
+Treat repeated work as a candidate for automation. Before searching hard, build observability first, so the data needed at the time of an incident is visible.
 
 ### The Zen of Python
 
