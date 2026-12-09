@@ -8,7 +8,7 @@ allowed-tools: Bash(git rev-parse:*), Bash(git status:*), Bash(git diff:*), Bash
 
 ## Model guidance
 
-Route the message draft by staged size ([dispatch routing](../generate-skills/references/model-selection.md#dispatch-routing)): `git diff --cached --shortstat` ≤2 files and ≤40 changed lines → Lightweight (`haiku`/`medium`); otherwise Standard (`sonnet`/`medium`). Mixed scope is a staging question, not a model question. Tell the user the profile in one line. Committing, checks and doc updates stay with you.
+Draft the message yourself: you already hold the diff, and a worker draft measured costlier with no better message. When step 7 does hand the draft to a worker, route it by staged size ([dispatch routing](../generate-skills/references/model-selection.md#dispatch-routing)): `git diff --cached --shortstat` ≤2 files and ≤40 changed lines → Lightweight (`haiku`/`medium`); otherwise Standard (`sonnet`/`medium`), and tell the user the profile in one line. Mixed scope is a staging question, not a model question. Committing, checks and doc updates stay with you.
 
 ## Project skill override
 
@@ -49,7 +49,7 @@ If `git status` shows a modified submodule, commit inside it first (`git -C <sub
 4. **Staging scope**: stage the paths the user gave. With no hints, proceed only if every change is one logical unit; if unrelated changes are mixed or the subset is ambiguous, ask before staging.
 5. `git add` only the intended files.
 6. Structural change → [Doc updates](#doc-updates).
-7. **Draft, then check.** Dispatch `Agent` with `subagent_type: "Explore"`, `model`/`effort` from the routing above, and this prompt:
+7. **Draft, then check.** Draft the message yourself from the diff you already read. A worker is available for a staged diff too large to read here: `Agent` with `subagent_type: "Explore"`, `model`/`effort` from the routing above, and this prompt:
 
    ```
    Draft a git commit message for the staged diff. Run `git diff --cached` and
@@ -62,7 +62,7 @@ If `git status` shows a modified submodule, commit inside it first (`git -C <sub
    <lines or empty>
    ```
 
-   If the draft is empty or fails a check, write it yourself. Rewrite until all three pass:
+   A worker's draft gets the same checks as your own. Rewrite until all three pass:
 
    1. **Length**: `printf '%s' '<subject>' | wc -m` ≤ 50 (characters, not bytes; not `echo -n`). Body: `printf '%s\n' "<body>" | while IFS= read -r l; do [ "${#l}" -gt 72 ] && echo "$l"; done` prints nothing (`awk length` counts bytes on macOS).
    2. **Body policy**:
