@@ -1,10 +1,10 @@
 ---
 source_url: https://code.claude.com/docs/en/skills.md
 spec_url: https://agentskills.io/specification
-last_upstream_check: 2026-11-29
+last_upstream_check: 2026-12-09
 source_sha256:
-  https://code.claude.com/docs/en/skills.md: 1397959cc8633f421c4ca9054848653c203c3fbcb771335ff84d865eefcc9f83
-  https://agentskills.io/specification: a6df78f1bb6222bd10ae5f45735bf5a8334b8d40efd4a5dff187449d41cc03de
+  https://code.claude.com/docs/en/skills.md: 6046d3f29f8cc8256360628eaa1f6720647ef7fbcf81060a0728543ef0a36385
+  https://agentskills.io/specification: 48b13c86ad7b2deb3dcdda01a5b86768b266b36bdbbc1ed6c0e879e373965831
 ---
 
 # YAML Frontmatter Field Specification
@@ -30,6 +30,8 @@ every field as optional, falling back to the directory name and the first
 non-empty body line. **[LOCAL]** `validate-skill` fails when either is missing.
 Field names must match exactly: Claude Code silently ignores an unknown key, so
 `disable_model_invocation` does nothing (`validate-skill` warns on unknown keys).
+A command file in `.claude/commands/` accepts the same fields except `name` and
+`paths`.
 
 **[CC]** Boolean fields (`disable-model-invocation`, `user-invocable`,
 `background`) accept `yes`/`no`/`on`/`off`/`1`/`0` in any case;
@@ -72,7 +74,7 @@ Two truncations apply:
   window), Claude Code drops **whole** descriptions, least-invoked skills first.
   Front-loading does not help; raise `skillListingBudgetFraction` (e.g. `0.02`)
   or `SLASH_COMMAND_TOOL_CHAR_BUDGET`, or mark low-priority skills `name-only`
-  via `skillOverrides`. `skillOverrides` does not affect plugin skills, which
+  via `skillOverrides` (states: `on`, `name-only`, `user-invocable-only`, `off`). `skillOverrides` does not affect plugin skills, which
   includes this repository's `ujuc:*` skills; manage those through `/plugin`.
 
 ### `when_to_use`
@@ -122,7 +124,8 @@ allowed-tools: Read Grep Glob            # or "Read, Grep, Bash(git status:*)", 
   content stays; re-invoking re-applies it. Use permission allow rules for a
   session-wide grant.
 - It does not restrict which tools are callable; baseline permissions still
-  apply to unlisted tools, and deny and ask rules override it.
+  apply to unlisted tools, and deny and ask rules override it. In auto mode the
+  classifier can still block a Bash or PowerShell command the field lists.
 - Workspace trust does not gate it: a project skill's grant applies even in a
   `-p` run in an untrusted folder. `allowManagedPermissionRulesOnly` (v2.1.282+)
   makes Claude Code ignore it in project and personal skills.
@@ -203,7 +206,8 @@ Subagent type for `context: fork` (Claude Code uses `agent` only then; `validate
 
 With `context: fork`, `false` makes the invoking turn wait for the fork's result
 (default `true`). Claude Code also
-waits at `true` in non-interactive runs (`-p`, Agent SDK), with
+waits at `true` in the VS Code extension's chat panel and in non-interactive
+runs (`-p`, Agent SDK), with
 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1`, while a previous invocation of the
 same skill runs, when a session-scoped scheduled task fires it, and when a
 dynamic-workflow agent invokes it (v2.1.295+). A backgrounded fork gets
@@ -234,15 +238,17 @@ hooks:
 
 Globs (comma-separated string or YAML list, same format as path-specific memory
 rules) that limit **automatic** activation to matching files, e.g.
-`paths: "src/**/*.ts, tests/**/*.spec.ts"`. Patterns are relative to Claude's
-current working directory (in the main conversation, the primary working
-directory even after a `cd` into one of its subdirectories in the same Git
-worktree); files outside it do not match. No effect on `/skill-name`.
+`paths: "src/**/*.ts, tests/**/*.spec.ts"`. Patterns are relative to the
+primary working directory; files outside it do not match. Claude's current
+directory is used instead when a subagent (Agent tool or workflow) works on the
+files, outside a Git repository, and after a `cd` into a directory added outside
+the primary one or into a nested repository or worktree. No effect on
+`/skill-name`.
 
 ### `shell`
 
-Shell for `` !`<command>` `` injections and `!` fenced blocks: `bash` (default)
-or `powershell`. `powershell` works only when the PowerShell tool is enabled: by
+Shell for `` !`<command>` `` injections and `!` fenced blocks: `bash` (default;
+`powershell` on Windows without Git Bash) or `powershell`. `powershell` works only when the PowerShell tool is enabled: by
 default on Windows without Git Bash, and on Windows with Git Bash for claude.ai
 and Console accounts; Bedrock, Google Cloud Agent Platform, Microsoft Foundry,
 macOS, Linux and WSL need `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` (`0` turns it
@@ -287,8 +293,11 @@ No skill here is upload-destined, so do not strip `when_to_use`,
 for one of those paths uses only the six fields and no Claude Code-only body
 features (`` !`command` `` injection, `@` file references,
 `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_SESSION_ID}`): in a skill synced from
-claude.ai, `!` never runs on your machine and the others work only in Cowork or
-cloud sessions (v2.1.228+); six-field
+claude.ai, what the body does depends on where the session runs. `!` commands
+run under the usual permission checks in cloud, terminal and VS Code sessions,
+and a Cowork session replaces each with the `disableSkillShellExecution`
+placeholder; in a terminal or VS Code session `!` lines, `@` references and
+both placeholders can also reach Claude as literal text. Six-field
 frontmatter still loads unchanged in Claude Code.
 
 A skill an MCP server provides (v2.1.331+) loads in Claude Code, but Claude

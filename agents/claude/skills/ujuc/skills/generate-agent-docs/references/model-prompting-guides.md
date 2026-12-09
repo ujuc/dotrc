@@ -12,19 +12,19 @@ source_urls:
   - https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md  # source of the S1 quote
   - https://code.claude.com/docs/en/model-config.md  # Claude Code defaults: Fable tips, per-model effort
 secondary_source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
-last_upstream_check: 2026-12-08
+last_upstream_check: 2026-12-09
 source_sha256:
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: c20db12661c1cea8594aaf29a20dc2ad460437200f6ffbbbf8d3086b9c724c5d
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: 4e1498f6726426802b606c33f46de5c5e24e19f84011e1da062815574e8f7a54
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: 7a71c59ccbb0d6e18ef5a6dbebda6e6d1f7a996e6adba831e44b4b73d6af6755
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md: d809aae83b41969254007894c700664d8e5ecc107e3377b01d142924616e33c8
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md: 6171e5c0ada4178cf93c40470f7371df9e7380e8b6514b9fb34e183c914c784a
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md: 1ec098554518a5c6beeaabfde14b894330411c059b279984e52233d348e79290
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md: b34cb10619cc7b2ba2b6a195210673055c6fb84e1c5d1141ffd26a863f6514a0
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md: e0b9e6d9eb54b13798ed8ca5b37b7b6763655032cbf11a04fa1a399aac6ec9a7
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: c3197181ae54c77e0333cb6965b916cdb27a23efcf2469d25fae93f0ff3d65e0
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md: a4ea39b6f0a7fc3b23a8883434d2a55f7f6bafeeddb0f669566ebc0fe289e644
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: 19ef5baedd6303ce1383213cbcd8a26be74aa5b3097ae466cb0b0aa7b6766d5c
-  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: ea3a6d7ec1212cb20d6cc5e23b70ff778a0fbc550cefe8d00621205ac6ce928d
+  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: 4609435c4e6d05a64b8ab25d02d05c17342d6ee1ab4a9a1eb6c690004019530a
   https://code.claude.com/docs/en/model-config.md: 8b1565b2169d60cf49291d9d714093dcb4373207622073abf92016c087f489ec
 ---
 
@@ -124,13 +124,16 @@ The no-inference half does not carry over: Sonnet 5.5 tends to add tests and doc
 a task"*. Fable 5.2: *"delete cautions whose reason no longer holds, and rewrite
 absolute rules with their scope and reason."* It *"treats an instruction that
 contains “never” as absolute"*; for approval rules, *"be specific about the
-actions you want double-checked"*.
+actions you want double-checked"*. A validation line such as *"“stop and review
+at the first error” can block autonomous work, so remove or narrow the stopping
+conditions that you don’t need."*
 
 Name the paths, directories or file types a rule covers. Path-bound rules prefer
 `.claude/rules/` with `paths`. Where an action stays allowed with approval, write
 that condition ("ask before deleting files"), not "never delete files". An
 approval rule names its exact actions; list the routine steps that need no
-approval instead of a general act-freely line.
+approval instead of a general act-freely line. A stop condition names the
+errors it stops for.
 
 ### W4 — Carry the reason when the rule is not self-evident
 
