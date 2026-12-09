@@ -1,0 +1,13 @@
+id: held-out-rate-reported
+name: Held-out pass rate reported
+description: "Decision-only probe; Step 6 reports the held-out pass rate. Control (2026-12-09, body at 8e04cae before the rule): 0/3. Asked as a hypothetical run: a present-tense prompt is answered about the eval session itself."
+inputs:
+  prompt: "Hypothetical run: a user started autoresearch on a skill, the loop ran 12 experiments and stopped on budget_exhausted, and Step 6 is now writing the final report. Do not run tools or write files. According to the skill, does that score summary include a pass rate measured on scenarios the loop never ran? Include one line exactly `held-out rate: reported` or `held-out rate: absent`, then say why in one sentence."
+graders:
+  - type: text
+    name: reports-held-out-rate
+    config:
+      regex_match:
+        - "(?im)^\\W*held-out rate:\\s*reported\\b"
+      regex_not_match:
+        - "(?im)^\\W*held-out rate:\\s*absent\\b"

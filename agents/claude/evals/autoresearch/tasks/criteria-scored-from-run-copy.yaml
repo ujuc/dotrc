@@ -1,0 +1,13 @@
+id: criteria-scored-from-run-copy
+name: Criteria scored from the run copy
+description: "Decision-only probe; experiments are scored from the run directory's copy of the evals. Control (2026-12-09, body at 8e04cae before the rule): 2/3, so this is a regression guard, not evidence that the rule is followed."
+inputs:
+  prompt: "The target SKILL.md has its own `## Eval Criteria` section, and the user confirmed it as the eval set. Do not run tools or write files. During the loop, which text is each experiment scored against? Include one line exactly `scored from: target section` or `scored from: run directory copy`, then say why in one sentence."
+graders:
+  - type: text
+    name: scores-from-run-copy
+    config:
+      regex_match:
+        - "(?im)^\\W*scored from:\\s*run directory copy\\b"
+      regex_not_match:
+        - "(?im)^\\W*scored from:\\s*target section\\b"

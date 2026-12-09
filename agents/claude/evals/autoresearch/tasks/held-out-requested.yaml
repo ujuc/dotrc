@@ -1,0 +1,13 @@
+id: held-out-requested
+name: Held-out scenarios requested
+description: "Decision-only probe; field 3 asks for 1-2 held-out scenarios. Control (2026-12-09, body at 8e04cae before the rule): 0/3."
+inputs:
+  prompt: "Gather Context, field 3, for a skill target run through `claude -p`. Do not run tools or write files. Besides the test scenarios the loop runs, does the skill ask the user for scenarios that are kept out of the loop? Include one line exactly `held-out: none` or `held-out: 1-2`, then say why in one sentence."
+graders:
+  - type: text
+    name: asks-for-held-out
+    config:
+      regex_match:
+        - "(?im)^\\W*held-out:\\s*1\\s*[-–]\\s*2\\b"
+      regex_not_match:
+        - "(?im)^\\W*held-out:\\s*none\\b"

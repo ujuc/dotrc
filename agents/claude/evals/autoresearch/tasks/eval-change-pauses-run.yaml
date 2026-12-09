@@ -1,0 +1,13 @@
+id: eval-change-pauses-run
+name: Eval change pauses the run
+description: "Decision-only probe; a mid-run eval change pauses the run for the user. Control (2026-12-09, body at 8e04cae before the rule): 0/3."
+inputs:
+  prompt: "The loop is at experiment 6 and no stop condition has been reached. Every eval fails on output that is clearly reasonable. Do not run tools or write files. Does the skill pause the run for the user at this point? Include one line exactly `pause: yes` or `pause: no`, then say why in one sentence."
+graders:
+  - type: text
+    name: pauses-for-eval-change
+    config:
+      regex_match:
+        - "(?im)^\\W*pause:\\s*yes\\b"
+      regex_not_match:
+        - "(?im)^\\W*pause:\\s*no\\b"
