@@ -372,7 +372,7 @@ ln -sf ${DOTRC_AGENTS_DIR}/claude ${HOME}/.claude
 
 - [skill-diet](https://github.com/nicobailon/skill-diet) (subtree, `v0.2.0`) — 스킬 다이어트. `/skill-diet:skill-diet`
 - [dual-brain](https://github.com/sleeplesshan/dual-brain) (subtree, `v1.7.0`) — 설계·구현 두 관점 검토. `/dual-brain`
-- [egm](https://github.com/google/elephant-goldfish-model) (릴리스 zip, `v0.1.1`) — 설계 문서 작성·검토. `/egm:egm-review` 등
+- [egm](https://github.com/google/elephant-goldfish-model) (릴리스 zip, `v0.2.0`) — 설계 문서 작성·검토. `/egm:egm-review` 등
 - `ego-browser` (외부 심링크) — 브라우저 자동화
 
 ### [Amp](https://ampcode.com/)
