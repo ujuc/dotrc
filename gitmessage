@@ -10,9 +10,17 @@
 
 
 # Issue Tracker Number or URL
-# 형식: Closes #42  /  Refs #13  /  Acked-by: <이름>
-#   - 토큰은 공백 대신 하이픈을 사용한다 (Acked-by, Reviewed-by)
+# 형식: Closes #42  /  Refs #13
 #   - 본문과 빈 줄 하나로 구분한다
+
+
+# Trailer (마지막 문단, "Key: value" 줄만)
+# 형식: Verified: cargo test 41개 통과  /  Acked-by: <이름>
+#   - Verified: 스테이징한 내용에 실제로 돌린 검사를 결과와 함께 한 줄로
+#     적는다. 실패한 검사는 FAIL로 남기고, 돌린 검사가 없으면 none으로 적는다
+#   - 토큰은 공백 대신 하이픈을 사용한다 (Acked-by, Reviewed-by)
+#   - 이슈 줄과 빈 줄 하나로 구분한다 (한 문단에 섞으면 git이 trailer를
+#     하나도 읽지 못한다)
 
 
 # --- COMMIT END ---
@@ -24,13 +32,15 @@
 #   빈 줄
 #   본문: Why / How, 72자 줄바꿈, "-" 목록
 #   빈 줄
-#   이슈·Footer (Closes #, Refs #, Acked-by:)
+#   이슈 (Closes #, Refs #)
+#   빈 줄
+#   Trailer (Verified:, Acked-by:)
 #
 # [타입]
 #   feat · fix · refactor · perf · style · docs · test · build · ci · chore
 #
 # [Breaking change]
-#   <type>!: 접미사   또는   footer "BREAKING CHANGE: <설명>"
+#   <type>!: 접미사   또는   Trailer 문단 위 별도 문단 "BREAKING CHANGE: <설명>"
 #
 # [7규칙]
 #   1) 50자 이하              2) 동사형 -다 어미
@@ -40,6 +50,8 @@
 #
 # [예시 — 단일 제목]
 #   chore: .gitignore에 빌드 캐시 경로를 추가하다
+#
+#   Verified: none
 #
 # [예시 — 본문 포함]
 #   feat(skills): commit 스킬에 제목 50자 자체검증을 추가하다
@@ -53,3 +65,5 @@
 #   - Anti-patterns 섹션으로 실패 사례를 명시화
 #
 #   Refs #12
+#
+#   Verified: waza 3회 1.000 (고정 입력 재생)

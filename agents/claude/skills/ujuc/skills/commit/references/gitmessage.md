@@ -9,7 +9,9 @@ Detail for the [commit skill](../SKILL.md). Priority in a message: why > what > 
 
 <본문: Why / How>
 
-<footer>
+<이슈: Closes #42, Refs #13>
+
+<trailer: Verified, Acked-by, Co-Authored-By>
 ```
 
 - The `-다` ending is a verb stem plus `다` (`추가하다`, `걷어내다`, `지우다`); noun endings (`업데이트`, `정리함`) and English subjects fail. The dotrc hook checks only the final `다`.
@@ -21,11 +23,13 @@ Detail for the [commit skill](../SKILL.md). Priority in a message: why > what > 
 
 ## Footer
 
-One blank line after the body. Tokens use hyphens for spaces: `<token>: <value>` (`Acked-by: <name>`, `Reviewed-by: <name>`) or `<token> #<value>` (`Closes #42`, `Refs #13`).
+Two paragraphs, each one blank line below the text before it. Issue lines come first: `<token> #<value>` (`Closes #42`, `Refs #13`). Trailers are the last paragraph: `<token>: <value>`, hyphens for spaces (`Verified: <checks>`, `Acked-by: <name>`, `Reviewed-by: <name>`), with `Verified` first and `Co-Authored-By` last. Measured on git 2.56: an issue line inside the trailer paragraph makes `git interpret-trailers --parse` return nothing.
+
+`git log --format='%h %s | %(trailers:key=Verified,valueonly)'` lists how each commit was verified, `git log --grep='^Verified: none'` finds the ones stamped unverified, and `git log --invert-grep --grep='^Verified: '` finds commits with no stamp (older, hand-written, merge or revert commits). Stamping every commit, `none` included, is upstream practice ([verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), last checked 2026-12-10); the trailer format is local policy.
 
 ## Breaking changes
 
-Use one notation per commit: `!` after the type or scope (`feat!:`, `feat(api)!:`), or a `BREAKING CHANGE: <설명>` footer (uppercase; `BREAKING-CHANGE` is a synonym).
+Use one notation per commit: `!` after the type or scope (`feat!:`, `feat(api)!:`), or a `BREAKING CHANGE: <설명>` footer (uppercase; `BREAKING-CHANGE` is a synonym). The key has a space, so git does not read it as a trailer: put it in its own paragraph above the trailer paragraph.
 
 ## Example
 
@@ -39,8 +43,12 @@ Why:
 How:
 - Procedure에 제목 길이·body 유무·결과 서술 테스트 3단 검증을 삽입
 - Anti-patterns 섹션으로 실패 사례를 명시화
+
+Refs #12
+
+Verified: waza 3회 1.000 (고정 입력 재생)
 ```
 
 ## Maintenance
 
-In dotrc, the root `gitmessage` and `.githooks/commit-msg` are authoritative; keep this skill aligned with them on: the type list, 50/72 limits, the `-다` ending, the Why/How body, footer token syntax, and breaking-change notation. Stage the skill and source changes in the same commit. Ask before changing `gitmessage`; it is used globally.
+In dotrc, the root `gitmessage` and `.githooks/commit-msg` are authoritative; keep this skill aligned with them on: the type list, 50/72 limits, the `-다` ending, the Why/How body, footer token syntax, the trailer paragraph with its `Verified` line, and breaking-change notation. Stage the skill and source changes in the same commit. Ask before changing `gitmessage`; it is used globally.

@@ -8,7 +8,7 @@ allowed-tools: Bash(git rev-parse:*), Bash(git status:*), Bash(git diff:*), Bash
 
 ## Model guidance
 
-Draft the message yourself: you already hold the diff, and a worker draft measured costlier with no better message. When step 7 does hand the draft to a worker, route it by staged size ([dispatch routing](../generate-skills/references/model-selection.md#dispatch-routing)): `git diff --cached --shortstat` ≤2 files and ≤40 changed lines → Lightweight (`haiku`/`medium`); otherwise Standard (`sonnet`/`medium`), and tell the user the profile in one line. Mixed scope is a staging question, not a model question. Committing, checks and doc updates stay with you.
+When step 7 hands the draft to a worker, route it by staged size ([dispatch routing](../generate-skills/references/model-selection.md#dispatch-routing)): `git diff --cached --shortstat` ≤2 files and ≤40 changed lines → Lightweight (`haiku`/`medium`); otherwise Standard (`sonnet`/`medium`), and tell the user the profile in one line. Mixed scope is a staging question, not a model question. Committing, checks and doc updates stay with you.
 
 ## Project skill override
 
@@ -31,8 +31,9 @@ Draft the message yourself: you already hold the diff, and a worker draft measur
 - One change per commit; the subject says what, the body why: never stack clauses with `·`, `및`, `그리고` or `~해`. Split the commit, or move the list into a Why body.
 - Pick the most specific type; do not fall back to `chore` when `feat`/`fix`/`refactor`/`perf` fits.
 - **Skill size**: when a `SKILL.md` is staged, add a body line
-  `SKILL.md <skill>: <HEAD bytes> → <staged bytes> bytes`. A commit that ships a
-  skill-diet ends with the trailer `Skill-Diet: <skill-name>`.
+  `SKILL.md <skill>: <HEAD bytes> → <staged bytes> bytes`. A skill-diet commit
+  adds the trailer `Skill-Diet: <skill-name>`.
+- **Verified**: the message ends with a trailer paragraph of `Key: value` lines only; `Closes #42`, `Refs #13` or `BREAKING CHANGE: ...` goes in its own paragraph above, or git reads no trailer. Its first line names, on one line, each check run on the staged content by this session or reported by the user, with its result: `Verified: cargo test 41개 통과, clippy FAIL`. Write `Verified: none` when no check ran or it ran before a later edit; reading the diff is not a check.
 - **Attribution**: add `Co-Authored-By` only when Claude Code supplies the text (`attribution.commit`), verbatim. No `Signed-off-by`.
 
 ## Procedure
@@ -82,9 +83,13 @@ If `git status` shows a modified submodule, commit inside it first (`git -C <sub
    <subject>
 
    <body>
+
+   Verified: <checks>
    EOF
    )"
    ```
+
+   When the message carries the line, `git log -1 --format='%(trailers:key=Verified,valueonly)'` prints its value; if it prints nothing, rewrite the message with `git commit --amend -m` and check again.
 
 ## Doc updates
 
