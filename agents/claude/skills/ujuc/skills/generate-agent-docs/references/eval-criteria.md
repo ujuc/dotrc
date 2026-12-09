@@ -3,8 +3,8 @@
 Evaluate six binary properties below. For a run that cannot establish a
 property, record UNVERIFIED or an allowed SKIP rather than manufacturing a
 binary answer. Overall PASS requires all applicable properties on final bytes;
-fast, short-route or unavailable blind review yields PARTIAL, not fully verified
-completion. `disable-model-invocation` stays unset on purpose; set it and rely
+a checklist no dispatched verifier ran (short route, no delegation) yields
+PARTIAL, not fully verified completion. `disable-model-invocation` stays unset on purpose; set it and rely
 on `/ujuc:generate-agent-docs` only if false triggers become a problem.
 
 1. **Target routing and ownership**
@@ -48,11 +48,11 @@ on `/ujuc:generate-agent-docs` only if false triggers become a problem.
 
 5. **Verification evidence and final status**
    Pass: checklist receives originals/diffs, decisions, facts, scope and
-   effective guidance; blind review sees documents only and evaluates only
-   observable properties; final patches are checked. Required unresolved
-   FAIL/UNVERIFIED prevents PASS; skipped blind review is PARTIAL.
-   Fail: unsupported preservation/confirmation claims, blind deletion of an
-   unobserved team exception, unchecked final patch, unbounded repair loop,
+   effective guidance; writes after its last pass are checked. Required unresolved
+   FAIL/UNVERIFIED prevents PASS; a checklist the orchestrator ran itself is
+   PARTIAL.
+   Fail: unsupported preservation/confirmation claims, deletion of a team
+   exception for missing evidence, unchecked final patch, unbounded repair loop,
    or fully verified completion with failed/unavailable required checks.
 
 6. **Trigger scope**

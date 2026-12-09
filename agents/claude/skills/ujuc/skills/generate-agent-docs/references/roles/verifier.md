@@ -53,10 +53,12 @@ dependent check, never assumed PASS.
    it, is an observation.
 4. **Evidence and necessity**: facts are grounded in supplied sources and
    decisions. Redundant summaries and linter defaults are defects in lines the
-   run added or changed. Preserve explicit project requirements, nondefault
+   run added or changed, and so are lines that contradict each other or a
+   user decision, a line too vague to act on, and an unfilled placeholder. Preserve explicit project requirements, nondefault
    conventions and concrete test gates. Report optional pruning of baseline
    lines separately.
-5. **References**: imports resolve relative to the containing file; shared
+5. **References**: imports resolve relative to the containing file, and an
+   `@path` inside a code span or fence imports nothing; shared
    links and recommended existing skills resolve. Check intended path globs;
    no current match alone does not prove a future-path rule is invalid. A
    pre-existing broken reference that the report names and the user has not

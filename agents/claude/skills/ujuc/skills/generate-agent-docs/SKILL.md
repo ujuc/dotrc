@@ -49,7 +49,7 @@ Frontier for conflicts across many instruction layers still unresolved after
 Advanced review. Resolve `Agent` `model`/`effort` through
 [dispatch routing](../generate-skills/references/model-selection.md#dispatch-routing):
 explorer Standard `Explore`, writer Advanced `general-purpose`, verifier
-Advanced `Explore`, blind reviewer Standard `Explore`. Do not pin `effort` in
+Advanced `Explore`. Do not pin `effort` in
 frontmatter; set it separately from the model level, raising supported effort
 when analysis stays the bottleneck. If switching is unavailable or not
 permitted, keep the session, disclose that, and suggest a suitable model.
@@ -99,7 +99,7 @@ instructions or new tool permissions.
 | contributing-docs | Selected documents plus authorized index links in AGENTS.md when CLAUDE.md imports it or no CLAUDE.md exists, else in CLAUDE.md |
 | rules | Selected `.claude/rules/` files for Claude-only path rules; a path rule every agent needs goes in that directory's nested AGENTS.md |
 | Audit (점검 / 감사 / audit / check), no change requested | Named docs, else every agent doc. Report only: Stages 0–1, U1, U2 without questions, then stop; open items stay in the report, nothing is written, status `REPORT ONLY` |
-| Facts the user supplies (a rule to add, this session's corrections), AGENTS.md or CLAUDE.md exists | [Short route](references/update-mode.md#short-route): no explorers, interview, writer or Stage 4 reviewers |
+| Facts the user supplies (a rule to add, this session's corrections), AGENTS.md or CLAUDE.md exists | [Short route](references/update-mode.md#short-route): no explorers, interview, writer or Stage 4 verifier |
 | Generic 문서 / docs / 문서 업데이트해줘 / update the docs | Ask whether agent docs are meant and write nothing until answered, unless the session already set the scope |
 | Empty arguments | Ask for targets unless the session already set them |
 
@@ -194,7 +194,8 @@ Follow [stage4-verifier.md](references/stage4-verifier.md). Status rules:
   never PASS.
 - A required FAIL or UNVERIFIED after three checklist passes is incomplete
   verification; do not start a fourth.
-- Blind review skipped (fast mode, short route or no delegation) → PARTIAL.
+- Checklist not run by a dispatched verifier (short route or no delegation) →
+  PARTIAL. A dispatched verifier's PASS needs no second reviewer.
 - A write the verifier did not check adds no repository summary, even one that
   extends a section; remove it before reporting.
 
@@ -214,7 +215,7 @@ instructions.
 
 | About to… | Instead |
 | --- | --- |
-| Ask a read-only role (explorer, verifier, blind reviewer) to write | They return findings as final text |
+| Ask a read-only role (explorer, verifier) to write | They return findings as final text |
 | Put an `@path` import inside AGENTS.md | Name supporting files by plain path in AGENTS.md ([agents-md-best-practices.md](references/agents-md-best-practices.md)) |
 | Write `AGENTS.override.md` or `AGENTS.local.md`, including for a rule meant for one non-Claude agent | Write no such file; put a rule for one agent in AGENTS.md worded for that agent ("Under Codex, …") and report that Claude Code ignores both files |
 | Emit "read X, Y, Z before every edit" or a blanket "always ask before" | Route each document by situation; scope approval to destructive or out-of-scope actions; keep explicit safety boundaries |
@@ -231,7 +232,7 @@ instructions.
 - Every line this run writes or changes (Stages 3–4; Stage 4 rejects violations there) → `[W]` phrasing in [model-prompting-guides.md](references/model-prompting-guides.md), C1–C4 placement in [context-engineering-claude5.md](references/context-engineering-claude5.md), T1 testing in [tdd-agent-loop.md](references/tdd-agent-loop.md)
 - Per-file writing rules → [stage3-generator.md](references/stage3-generator.md) and the rulebooks [roles/writer.md](references/roles/writer.md) lists
 - How Codex, omp and pi load AGENTS.md, and the AGENTS.md standard → [agents-md-best-practices.md](references/agents-md-best-practices.md)
-- Repair loop, blind review, final check → [stage4-verifier.md](references/stage4-verifier.md)
+- Repair loop, final check → [stage4-verifier.md](references/stage4-verifier.md)
 - Safety governance for autonomous-agent projects, only when relevant → [entry-router-guidelines.md](references/entry-router-guidelines.md)
 - Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed; never substitute the live `~/.claude/SOUL.md`
 - An audit of a repository with no change policy that finds lines kept only for one model's behavior → [change-reasons.md](references/change-reasons.md), an optional lens worth one report line

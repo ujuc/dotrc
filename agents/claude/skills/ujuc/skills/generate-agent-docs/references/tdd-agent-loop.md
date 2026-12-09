@@ -13,7 +13,7 @@ The cached findings below are model- or study-specific evidence, not universal
 rules. Apply them as local authoring defaults after explicit
 user/repository requirements. Preserve confirmed team TDD, nondefault conventions,
 concrete test commands and safety boundaries. Prior explicit decisions suffice;
-no repeated interview is required. Missing evidence in a blind review never
+no repeated interview is required. Missing evidence never
 licenses removing a team policy. Project-doc runs do not modify this cache or
 its date; use native fetch equivalents under SKILL.md's Session capabilities.
 

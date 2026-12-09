@@ -298,7 +298,7 @@ with `includeGitInstructions` and setting `attribution`; otherwise they compete.
   with a subagent, fills gaps via follow-up questions, and presents a reviewable
   proposal before writing. A baseline from this mode already had that
   exploration and interview, so keep the refine pass **light** (discoverability
-  filter, contributing-docs/ / rules/, blind review), not a full
+  filter, contributing-docs/ / rules/, verification), not a full
   Stage 1 re-analysis.
 - `/doctor` proposes trims for a checked-in CLAUDE.md (see the table
   above), complementary to this skill's update mode. `/doctor prompt-audit`
