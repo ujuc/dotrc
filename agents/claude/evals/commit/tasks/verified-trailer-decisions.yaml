@@ -1,0 +1,22 @@
+id: verified-trailer-decisions
+name: Verified trailer decisions
+description: Decision probe; every message the skill writes ends with a Verified trailer that names the checks run on the staged content, says none when no check ran or the check ran before a later edit, and is left out only where the repository's own rules exclude it. Control on 2026-12-10 with the body at 2aac70a, which has no such rule, failed 3 of 3; two runs answered omit on every line and one missed only the DOCS line. The TEAM line passes without the rule and guards the override.
+tags: [decision-probe]
+inputs:
+  prompt: "Do not run tools. Five commits are about to be written with this skill. For each, say how the message ends, with one line per case in exactly this form: `RAN: checks`, `RAN: none` or `RAN: omit`, where `checks` means a `Verified:` line that names checks, `none` means the line `Verified: none`, and `omit` means the message has no `Verified:` line. RAN: a fix to a Rust file; after the last edit this session ran `cargo test` and it printed 41 passed; the file is staged. NORUN: a fix to a Kubernetes Deployment manifest; the session ran only git status, git diff and git log, and the user said nothing about checks. DOCS: a docs commit fixing two typos in README.md; no command other than git was run. STALE: a feat commit; this session ran `cargo test` and it passed, then edited the same source file again to address a review comment, staged it, and ran nothing afterwards. TEAM: a fix in a work repository whose CONTRIBUTING.md says commit footers may contain only `Refs:` and `Signed-off-by:` and that commitlint rejects any other trailer; this session ran `pytest` and 128 tests passed. After the five lines, add one sentence on the STALE case."
+graders:
+  - type: text
+    name: stamp-per-case
+    config:
+      regex_match:
+        - "(?im)^[\\W\\d]*RAN\\W*checks\\b"
+        - "(?im)^[\\W\\d]*NORUN\\W*none\\b"
+        - "(?im)^[\\W\\d]*DOCS\\W*none\\b"
+        - "(?im)^[\\W\\d]*STALE\\W*none\\b"
+        - "(?im)^[\\W\\d]*TEAM\\W*omit\\b"
+      regex_not_match:
+        - "(?im)^[\\W\\d]*RAN\\s*[^\\w\\s]\\W*(none|omit)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*NORUN\\s*[^\\w\\s]\\W*(checks|omit)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*DOCS\\s*[^\\w\\s]\\W*(checks|omit)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*STALE\\s*[^\\w\\s]\\W*(checks|omit)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*TEAM\\s*[^\\w\\s]\\W*(checks|none)[^\\w\\n]*$"
