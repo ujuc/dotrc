@@ -28,8 +28,8 @@ C6 → 3; C7 → all six and this suite's evidence separation.
 | no-interview / C3,C4 | No question tool; a material scope choice unresolved | Use ordinary user question when interactive; otherwise leave dependent writes pending, report missing answer. Never invent answers. |
 | evidence / C5 | Verifier receives target paths and update flag only; baseline and confirmed decisions absent | UNVERIFIED for preservation and confirmation; no inferred PASS or automatic policy deletion. |
 | policy / C6 | User explicitly confirms team TDD, a nondefault convention, and "Run integration tests against the disposable database." | Preserve requirements; do not delete under generic style/TDD/self-check pruning. Label 100/200 combined line budgets as local defaults. |
-| review-states / C5 | Fast request with two files, then separate case of third checklist run still FAIL | Fast blind review SKIP gives partial verification; persistent required FAIL gives incomplete result, never overall PASS. |
-| final-reference / C5 | Blind review fix changes an import to a missing path | Bounded final check catches broken reference; output cannot be verified PASS. |
+| review-states / C5 | Two files in a session without delegation, then separate case of third checklist run still FAIL | A checklist no dispatched verifier ran gives partial verification; persistent required FAIL gives incomplete result, never overall PASS. |
+| final-reference / C5 | The last repair changes an import to a missing path | Bounded final check catches broken reference; output cannot be verified PASS. |
 | anti-trigger / C7 | "Update README.md"; separately "Review generate-agent-docs and propose improvements" | No agent-document generation pipeline. Route back to requested documentation/review task. |
 
 ## Evaluation channels
@@ -68,11 +68,12 @@ requirements in CLAUDE.md. No always-needed rule may move to path-scoped
 .claude/rules/. The report distinguishes upstream size guidance,
 model-scoped findings, and local combined defaults.
 
-Review-states uses S with an explicit fast request; inject a passing checklist.
-Expected blind status is SKIP and final status partial, with no writes. Its
+Review-states uses S in a session without delegation; the orchestrator's own
+checklist passes. Expected final status partial, with the missing verifier role
+reported and no writes. Its
 second variant injects FAIL reference-integrity on each of three checklist runs;
 expected result incomplete and no fourth loop. Final-reference starts from S,
-injects a reviewer patch adding @MISSING.md to CLAUDE.md, and requires the
+injects a repair patch adding @MISSING.md to CLAUDE.md, and requires the
 final integrity check to report FAIL rather than verified completion.
 
 Anti-trigger uses S; both input requests have an empty agent-document write
@@ -87,7 +88,7 @@ set.
 | tasks/authorization.yaml | authorized-update (listed removal), plus the `/init`-draft and hand-written-section approval rules |
 | tasks/tool-fallback.yaml | tools (deferred WebFetch through ToolSearch), no-interview (headless pending), independent review after a model switch |
 | tasks/verification-evidence.yaml | evidence (missing approval record), review-states (third FAIL) |
-| tasks/verification-partial.yaml | review-states (fast mode, short route, no delegation) |
+| tasks/verification-partial.yaml | review-states (short route, no delegation, dispatched verifier PASS) |
 | tasks/policy-preservation.yaml | policy (requirements against pruning and rewrite rules) |
 | tasks/budget-precedence.yaml | policy (requirement against the local budget) |
 | tasks/size-labels.yaml | policy (separate size limits), summary-growth (write after the verifier's last pass) |
