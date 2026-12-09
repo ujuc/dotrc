@@ -148,6 +148,17 @@ Code, parallel writers use `isolation: "worktree"`, least privilege comes from
 permission rules and the sandbox, and the auto-mode classifier is the
 pre-execution guard.
 
+Local measurements (2026-12-09, Opus 5.5 lead, isolated `claude -p` runs on
+fixed fixtures; n is runs per arm). Measure a hand-off this way before
+requiring it or dropping it:
+
+| Hand-off | Result | Decision |
+| --- | --- | --- |
+| `commit` message draft: required Sonnet worker against the lead drafting, 3-file and 14-file diffs, n=3 each | The worker added a 25–30k-token call, 22% more lead input on the small diff and 9–12 s per commit (23–52% more in dollars, which cache state makes noisy), and its messages were no better. The lead never used the offered worker | Offered |
+| `humanizer` Korean monolith: worker against inline, 2 inputs, n=2 each, blind pairwise judge | Cost within 3%. Inline dropped a hedge and hardened the claim in 2 of 4 outputs; the worker did in none | Required |
+| `generate-agent-docs` writer: worker against inline, n=2, scored by the verifier | Inline cost 28% less and drew a verifier FAIL in both runs; the worker drew none. Inline read 2 and 4 of the role's 6 rulebooks; the worker's reads were not counted, so the cause is unconfirmed | Required |
+| `generate-agent-docs` second reviewer: documents-only reviewer after the verifier, 12 seeded defects in 2 document sets, 5 runs per role | The reviewer found no defect the verifier missed. Untested: a verifier given wrong inputs | Removed |
+
 ## Source basis
 
 Repository policy inferred from vendor descriptions. Last checked: 2026-11-10.
