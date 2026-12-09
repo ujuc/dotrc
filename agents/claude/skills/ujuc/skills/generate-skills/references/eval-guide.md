@@ -55,14 +55,21 @@ cannot: their `contains` graders check words that already appear in the prompt.
   the launcher marks a later run `⚠️ incomparable` when engine, model, trials,
   task set, or `suite_hash` differ, and skips the run entirely when that is
   already known.
+- **Out of the change's reach.** A change must not be able to edit the check
+  that judges it, and a tuning set stays apart from the fixed test set (upstream
+  recommendation,
+  [verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/),
+  last checked 2026-12-09). Local policy from that: a suite edit lands in its
+  own commit, before the skill change it will judge, and suite tasks are not
+  `autoresearch` inputs.
 - **Trigger precision.** `inject_skill_body: false` with a `skill_invocation`
   grader measures whether the agent calls the `skill` tool. Trust a
   positive-trigger grader only after a control task shows the same executor and
   model invoking some skill: a local model may never invoke one, so a 0 there
   reflects the eval model, not the skill. `claude/evals/generate-skills-trigger`
   is the local example.
-- **Budget.** A 3-trial copilot-sdk run takes 13–20 minutes on the local model;
-  keep suites to 3–6 tasks. A diet eval follows
+- **Budget.** A 3-trial copilot-sdk run takes about a minute on hosted Haiku
+  and 13–20 minutes on the local fallback model; keep suites to 3–6 tasks. A diet eval follows
   [skill-diet's eval](../../../../skill-diet/skills/skill-diet/references/eval.md) instead.
 
 ### Running baseline and candidate

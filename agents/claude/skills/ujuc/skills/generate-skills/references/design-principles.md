@@ -61,6 +61,15 @@ debugging.
 - Say what "done" means up front. If done includes running, inspecting and
   fixing the result, write that in; a "stop for review after the first
   implementation" step pulls the model toward an early stop.
+- Check the finished work once against those criteria with a named check (a
+  command, a rubric). A review step after every stage and a "double-check" line
+  add cost without catching more.
+- A repair loop hands back the specific check that failed, has a round limit,
+  and stops for a person when the limit is reached; the Claude Code team uses
+  three rounds.
+- State the limits the skill really has (rounds, experiments, minutes), sized
+  for the task, and whether to finish fast or use what is available. An
+  undersized or invented limit makes the model wrap up early.
 - Calibrate permission wording to real risk: grant safe automation explicitly
   ("local tests use disposable fixtures; run them, fix failures and rerun without
   asking"), and reserve "never without approval" for destructive or out-of-scope
@@ -68,3 +77,9 @@ debugging.
 - Strong run-to-completion wording lowers the chance the model asks about a
   genuinely ambiguous request (model-specific finding, Prompting Claude Fable
   5.1); keep explicit stop conditions where ambiguity is costly.
+
+The check, loop and limit bullets are upstream recommendations from
+[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+(its cost figures come from a toy support-desk benchmark) and
+[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/);
+last checked 2026-12-09.

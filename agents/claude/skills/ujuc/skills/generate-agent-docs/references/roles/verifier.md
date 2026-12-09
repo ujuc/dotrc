@@ -102,7 +102,7 @@ dependent check, never assumed PASS.
    | Subagents for quality | Delegating to get a better answer | A fresh reviewer that has not seen the reasoning |
    | Thinking phrases | "think hard", "think harder", "be thorough" | Effort settings outside the document |
    | Persistence lines | "keep going", "loop until done", "don't be lazy" | A concrete check that must pass |
-   | Repo description | Architecture, file layout or dependency summaries Claude can read | Decisions, misleading code, exact test, typecheck and lint commands, what the repo cannot show |
+   | Repo description | Architecture, file layout or dependency summaries Claude can read | Decisions, misleading code, exact test, typecheck and lint commands, how to run a change in the running app, what the repo cannot show |
 
 10. **Enforcement fit**: a line stating a rule with no exceptions (a path never
     edited, a file never read, a step that must always run) gets a recommendation

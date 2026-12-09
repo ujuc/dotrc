@@ -44,6 +44,14 @@ files follow update-mode.md U3.
   or repeat linter-enforced defaults. Cut a line Claude could find by reading
   the code and would go and look for; keep the exact test, typecheck and lint
   commands, including how to run one test file, and any command the user requires.
+- Where the repository has a way to run a change for real, keep it: the command
+  that starts the app or service, the flow to drive, and what a pass looks
+  like. Passing tests can leave the feature broken, so this is not pruned as
+  discoverable. A multi-step run procedure is a `verify` skill recommendation
+  (C2), placed under `.claude/skills/` near the code it runs (upstream
+  recommendation,
+  [verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/),
+  last checked 2026-12-09).
 - Leave out emphasis, context-window management, delegation for a better
   answer, thinking phrases, persistence lines and repository summaries Claude can read
   unless the user requires them.
@@ -64,7 +72,9 @@ files follow update-mode.md U3.
 - Preserve unrelated content. Report optional improvements outside authorized
   changes separately, even when auditing every line.
 - Keep a rule with no exceptions as a line and recommend a hook, deny rule or
-  managed setting for it.
+  managed setting for it. Recommend that a new blocking hook first log what it
+  would block, and block only after its false positives are reviewed (same
+  post, observe mode).
 - When a repository uses a lesser-known language, say what it is and link its
   documentation.
 - Colleague test: someone with minimal context could follow each instruction.

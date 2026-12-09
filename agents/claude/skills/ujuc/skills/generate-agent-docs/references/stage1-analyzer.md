@@ -76,7 +76,7 @@ After the Stage 1 dispatches complete, before Stage 2:
 
    | Class | Definition | Action |
    |-------|-----------|--------|
-   | **Discoverable** | Readable from code/config | Usually omit; retain explicit team requirements and the exact test, typecheck and lint commands |
+   | **Discoverable** | Readable from code/config | Usually omit; retain explicit team requirements, the exact test, typecheck and lint commands, and how to run a change for real ([writing rules](stage3-generator.md)) |
    | **Undiscoverable** | Requires project context beyond code | AGENTS.md, or CLAUDE.md when Claude-only |
 
 3. **Separate** facts (directly observed; cite the source file) from

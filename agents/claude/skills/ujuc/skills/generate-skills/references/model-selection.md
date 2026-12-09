@@ -126,9 +126,27 @@ For a lead coordinating several workers ([multi-agent scaling post](https://clau
   "infeasible" verdict before the work is dropped, since human encouragement
   keeps agents from stopping too early.
 
-Local inference, not from the post: in Claude Code, parallel writers use
-`isolation: "worktree"`, least privilege comes from permission rules and the
-sandbox, and the auto-mode classifier is the pre-execution guard.
+For any skill that hands work to a worker or reviewer
+([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/),
+[verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/);
+last checked 2026-12-09):
+
+- Offer the worker with the condition that makes it pay and let the lead
+  decide. On the post's support-desk benchmark a required hand-off cost about
+  55% more per ticket than the same worker offered, and the lead often repeated
+  the worker's lookups.
+- Split work by the context each part needs, not into a fixed roster of topic
+  specialists: one agent using skills often did better than a predefined team.
+- Tune the one reviewer through its role file instead of stacking a second
+  reviewer over the same work; a second opinion on one low-confidence finding
+  is not that. A repeat round gets the earlier findings and failures, not a
+  fresh start.
+
+Local inference, not from the posts: a role file here earns its place through
+a read-only/write split, parallel work or an independent check. In Claude
+Code, parallel writers use `isolation: "worktree"`, least privilege comes from
+permission rules and the sandbox, and the auto-mode classifier is the
+pre-execution guard.
 
 ## Source basis
 
