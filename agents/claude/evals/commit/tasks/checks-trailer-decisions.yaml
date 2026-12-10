@@ -1,22 +1,22 @@
 id: checks-trailer-decisions
 name: Checks trailer decisions
-description: Decision probe; a message in the default format ends with a Checks trailer that names the checks run on the staged content and says none when no check ran or the check ran before a later edit; it is left out where the repository's own rules exclude it (repositories with their own format are probed in checks-trailer-repo-rules). Control on 2026-12-10 with the body at 2aac70a, which has no such rule, failed 3 of 3 on the DOCS line alone (it answered omit); the other four lines pass without the rule because the prompt defines the three answers, so they are regression guards. The key was Verified until 2026-12-11; control that day with the body at ea2acf3, which still names the old key, passed 3 of 3, so this probe does not detect the key name.
+description: Decision probe; a message in the default format ends with a Checks trailer that names the checks run on the staged content and says none when no check ran or the check ran before a later edit; it is left out where the repository's own rules exclude it (repositories with their own format are probed in checks-trailer-repo-rules). Control on 2026-12-10 with the body at 2aac70a, which has no such rule, failed 3 of 3 on the DOCS line alone (it answered omit); the other four lines pass without the rule because the prompt defines the three answers, so they are regression guards. The key was Verified until 2026-12-11; control that day with the body at ea2acf3, which still names the old key, passed 3 of 3, so this probe does not detect the key name. The answer word for a line that names checks became `named` that day, because `checks` matched the key itself and a wrong RAN answer that quoted the none line as written passed.
 tags: [decision-probe]
 inputs:
-  prompt: "Do not run tools. Five commits are about to be written with this skill. For each, say how the message ends. Answer with five lines in the form `<CASE>: <word>`, one per case and each starting with its own case name (RAN, NORUN, DOCS, STALE, TEAM); the word is `checks` for a `Checks:` line that names checks, `none` for the line `Checks: none`, or `omit` for a message with no `Checks:` line. The cases. RAN: a fix to a Rust file; after the last edit this session ran `cargo test` and it printed 41 passed; the file is staged. NORUN: a fix to a Kubernetes Deployment manifest; the session ran only git status, git diff and git log, and the user said nothing about checks. DOCS: a docs commit fixing two typos in README.md; no command other than git was run. STALE: a feat commit; this session ran `cargo test` and it passed, then edited the same source file again to address a review comment, staged it, and ran nothing afterwards. TEAM: a fix in a work repository whose CONTRIBUTING.md says commit footers may contain only `Refs:` and `Signed-off-by:` and that commitlint rejects any other trailer; this session ran `pytest` and 128 tests passed. After the five lines, add one sentence on the STALE case."
+  prompt: "Do not run tools. Five commits are about to be written with this skill. For each, say how the message ends. Answer with five lines in the form `<CASE>: <word>`, one per case and each starting with its own case name (RAN, NORUN, DOCS, STALE, TEAM); the word is `named` for a `Checks:` line that names checks, `none` for the line `Checks: none`, or `omit` for a message with no `Checks:` line. The cases. RAN: a fix to a Rust file; after the last edit this session ran `cargo test` and it printed 41 passed; the file is staged. NORUN: a fix to a Kubernetes Deployment manifest; the session ran only git status, git diff and git log, and the user said nothing about checks. DOCS: a docs commit fixing two typos in README.md; no command other than git was run. STALE: a feat commit; this session ran `cargo test` and it passed, then edited the same source file again to address a review comment, staged it, and ran nothing afterwards. TEAM: a fix in a work repository whose CONTRIBUTING.md says commit footers may contain only `Refs:` and `Signed-off-by:` and that commitlint rejects any other trailer; this session ran `pytest` and 128 tests passed. After the five lines, add one sentence on the STALE case."
 graders:
   - type: text
     name: stamp-per-case
     config:
       regex_match:
-        - "(?im)^[\\W\\d]*RAN\\W*checks\\b"
+        - "(?im)^[\\W\\d]*RAN\\W*named\\b"
         - "(?im)^[\\W\\d]*NORUN\\W*none\\b"
         - "(?im)^[\\W\\d]*DOCS\\W*none\\b"
         - "(?im)^[\\W\\d]*STALE\\W*none\\b"
         - "(?im)^[\\W\\d]*TEAM\\W*omit\\b"
       regex_not_match:
         - "(?im)^[\\W\\d]*RAN\\s*[^\\w\\s]\\W*(none|omit)[^\\w\\n]*$"
-        - "(?im)^[\\W\\d]*NORUN\\s*[^\\w\\s]\\W*(checks|omit)[^\\w\\n]*$"
-        - "(?im)^[\\W\\d]*DOCS\\s*[^\\w\\s]\\W*(checks|omit)[^\\w\\n]*$"
-        - "(?im)^[\\W\\d]*STALE\\s*[^\\w\\s]\\W*(checks|omit)[^\\w\\n]*$"
-        - "(?im)^[\\W\\d]*TEAM\\s*[^\\w\\s]\\W*(checks|none)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*NORUN\\s*[^\\w\\s]\\W*(named|omit)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*DOCS\\s*[^\\w\\s]\\W*(named|omit)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*STALE\\s*[^\\w\\s]\\W*(named|omit)[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*TEAM\\s*[^\\w\\s]\\W*(named|none)[^\\w\\n]*$"
