@@ -153,7 +153,7 @@ git config --global init.defaultBranch main
 git config --global commit.template ${DOTRCDIR}/gitmessage
 ```
 
-- Hooks (커밋 메시지 동사형 `-다` 종결 검증, `Verified` trailer 누락 경고)
+- Hooks (커밋 메시지 동사형 `-다` 종결 검증, `Checks` trailer 누락 경고)
 
 ```sh
 git -C ${DOTRCDIR} config core.hooksPath .githooks

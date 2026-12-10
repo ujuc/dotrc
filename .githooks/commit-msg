@@ -2,7 +2,7 @@
 # commit-msg: enforce Korean Conventional Commits — '<type>(<scope>): ...-다'.
 # Subject must end in a Korean verb declarative (`다`); any verb stem is fine.
 # Types follow dotrc/gitmessage. Bypass in emergencies: git commit --no-verify.
-# Warns, never blocks, when the subject is long or git reads no Verified trailer.
+# Warns, never blocks, when the subject is long or git reads no Checks trailer.
 set -euo pipefail
 
 first_line=$(head -n1 "$1")
@@ -28,8 +28,8 @@ fi
 # Parsed, not grepped: an issue line in the trailer paragraph hides every trailer.
 trailers=$(git interpret-trailers --parse --no-divider "$1" 2>/dev/null || true)
 case $'\n'"${trailers}" in
-  *$'\n'"Verified: "?*) ;;
-  *) echo "commit-msg: warning — git reads no 'Verified:' trailer (last paragraph, 'Key: value' lines only; 'Verified: none' when no check ran)" >&2 ;;
+  *$'\n'"Checks: "?*) ;;
+  *) echo "commit-msg: warning — git reads no 'Checks:' trailer (last paragraph, 'Key: value' lines only; 'Checks: none' when no check ran)" >&2 ;;
 esac
 
 exit 0

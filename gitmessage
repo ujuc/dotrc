@@ -15,8 +15,8 @@
 
 
 # Trailer (마지막 문단, "Key: value" 줄만)
-# 형식: Verified: cargo test 41개 통과  /  Acked-by: <이름>
-#   - Verified: 스테이징한 내용에 실제로 돌린 검사를 결과와 함께 한 줄로
+# 형식: Checks: cargo test 41개 통과  /  Acked-by: <이름>
+#   - Checks: 스테이징한 내용에 실제로 돌린 검사를 결과와 함께 한 줄로
 #     적는다. 실패한 검사는 FAIL로 남기고, 돌린 검사가 없으면 none으로 적는다
 #   - 토큰은 공백 대신 하이픈을 사용한다 (Acked-by, Reviewed-by)
 #   - 이슈 줄과 빈 줄 하나로 구분한다 (한 문단에 섞으면 git이 trailer를
@@ -34,7 +34,7 @@
 #   빈 줄
 #   이슈 (Closes #, Refs #)
 #   빈 줄
-#   Trailer (Verified:, Acked-by:)
+#   Trailer (Checks:, Acked-by:)
 #
 # [타입]
 #   feat · fix · refactor · perf · style · docs · test · build · ci · chore
@@ -51,7 +51,7 @@
 # [예시 — 단일 제목]
 #   chore: .gitignore에 빌드 캐시 경로를 추가하다
 #
-#   Verified: none
+#   Checks: none
 #
 # [예시 — 본문 포함]
 #   feat(skills): commit 스킬에 제목 50자 자체검증을 추가하다
@@ -66,4 +66,4 @@
 #
 #   Refs #12
 #
-#   Verified: waza 3회 1.000 (고정 입력 재생)
+#   Checks: waza 3회 1.000 (고정 입력 재생)

@@ -11,7 +11,7 @@ Detail for the [commit skill](../SKILL.md). Priority in a message: why > what > 
 
 <이슈: Closes #42, Refs #13>
 
-<trailer: Verified, Acked-by, Co-Authored-By>
+<trailer: Checks, Acked-by, Co-Authored-By>
 ```
 
 - The `-다` ending is a verb stem plus `다` (`추가하다`, `걷어내다`, `지우다`); noun endings (`업데이트`, `정리함`) and English subjects fail. The dotrc hook checks only the final `다`.
@@ -23,9 +23,9 @@ Detail for the [commit skill](../SKILL.md). Priority in a message: why > what > 
 
 ## Footer
 
-Two paragraphs, each one blank line below the text before it. Issue lines come first: `<token> #<value>` (`Closes #42`, `Refs #13`). Trailers are the last paragraph: `<token>: <value>`, hyphens for spaces (`Verified: <checks>`, `Acked-by: <name>`, `Reviewed-by: <name>`), with `Verified` first and `Co-Authored-By` last. Measured on git 2.56: an issue line inside the trailer paragraph makes `git interpret-trailers --parse` return nothing.
+Two paragraphs, each one blank line below the text before it. Issue lines come first: `<token> #<value>` (`Closes #42`, `Refs #13`). Trailers are the last paragraph: `<token>: <value>`, hyphens for spaces (`Checks: <checks>`, `Acked-by: <name>`, `Reviewed-by: <name>`), with `Checks` first and `Co-Authored-By` last. Measured on git 2.56: an issue line inside the trailer paragraph makes `git interpret-trailers --parse` return nothing.
 
-`git log --format='%h %s | %(trailers:key=Verified,valueonly)'` lists how each commit was verified, `git log --grep='^Verified: none'` finds the ones stamped unverified, and `git log --invert-grep --grep='^Verified: '` finds commits with no stamp (older, hand-written, merge or revert commits). Stamping every commit, `none` included, is upstream practice ([verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), last checked 2026-12-10); the trailer format, and leaving the stamp out of a repository whose own commit rules define a format or restrict trailers without asking for it, are local policy.
+`git log --format='%h %s | %(trailers:key=Checks,valueonly)'` lists the checks each commit names, `git log --grep='^Checks: none'` finds the ones where none ran, and `git log --invert-grep --grep='^Checks: '` finds commits with no stamp (older, hand-written, merge or revert commits). Stamping every commit, `none` included, is upstream practice ([verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), last checked 2026-12-10); the trailer format, and leaving the stamp out of a repository whose own commit rules define a format or restrict trailers without asking for it, are local policy.
 
 ## Breaking changes
 
@@ -46,9 +46,9 @@ How:
 
 Refs #12
 
-Verified: waza 3회 1.000 (고정 입력 재생)
+Checks: waza 3회 1.000 (고정 입력 재생)
 ```
 
 ## Maintenance
 
-In dotrc, the root `gitmessage` and `.githooks/commit-msg` are authoritative; keep this skill aligned with them on: the type list, 50/72 limits, the `-다` ending, the Why/How body, footer token syntax, the trailer paragraph with its `Verified` line, and breaking-change notation. Stage the skill and source changes in the same commit. Ask before changing `gitmessage`; it is used globally.
+In dotrc, the root `gitmessage` and `.githooks/commit-msg` are authoritative; keep this skill aligned with them on: the type list, 50/72 limits, the `-다` ending, the Why/How body, footer token syntax, the trailer paragraph with its `Checks` line, and breaking-change notation. Stage the skill and source changes in the same commit. Ask before changing `gitmessage`; it is used globally.
