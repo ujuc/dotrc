@@ -103,6 +103,10 @@ claude/skills/orchestration
 ### Rex-managed (stub written by "rex skill setup"; remove with "rex skill remove")
 claude/skills/rex
 
+### Archify (copied by "npx skills add https://archify.si"; reinstall per machine, see README)
+claude/skills/archify
+claude/skills/archify-pr
+
 ### Manual backups taken before editing config (e.g. settings.json.bak)
 *.bak
 *.doctor-bak
