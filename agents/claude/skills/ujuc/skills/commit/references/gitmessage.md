@@ -25,7 +25,7 @@ Detail for the [commit skill](../SKILL.md). Priority in a message: why > what > 
 
 Two paragraphs, each one blank line below the text before it. Issue lines come first: `<token> #<value>` (`Closes #42`, `Refs #13`). Trailers are the last paragraph: `<token>: <value>`, hyphens for spaces (`Verified: <checks>`, `Acked-by: <name>`, `Reviewed-by: <name>`), with `Verified` first and `Co-Authored-By` last. Measured on git 2.56: an issue line inside the trailer paragraph makes `git interpret-trailers --parse` return nothing.
 
-`git log --format='%h %s | %(trailers:key=Verified,valueonly)'` lists how each commit was verified, `git log --grep='^Verified: none'` finds the ones stamped unverified, and `git log --invert-grep --grep='^Verified: '` finds commits with no stamp (older, hand-written, merge or revert commits). Stamping every commit, `none` included, is upstream practice ([verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), last checked 2026-12-10); the trailer format is local policy.
+`git log --format='%h %s | %(trailers:key=Verified,valueonly)'` lists how each commit was verified, `git log --grep='^Verified: none'` finds the ones stamped unverified, and `git log --invert-grep --grep='^Verified: '` finds commits with no stamp (older, hand-written, merge or revert commits). Stamping every commit, `none` included, is upstream practice ([verification post](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), last checked 2026-12-10); the trailer format, and leaving the stamp out of a repository whose own commit rules define a format or restrict trailers without asking for it, are local policy.
 
 ## Breaking changes
 

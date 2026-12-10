@@ -33,7 +33,7 @@ When step 7 hands the draft to a worker, route it by staged size ([dispatch rout
 - **Skill size**: when a `SKILL.md` is staged, add a body line
   `SKILL.md <skill>: <HEAD bytes> → <staged bytes> bytes`. A skill-diet commit
   adds the trailer `Skill-Diet: <skill-name>`.
-- **Verified**: the message ends with a trailer paragraph of `Key: value` lines only; `Closes #42`, `Refs #13` or `BREAKING CHANGE: ...` goes in its own paragraph above, or git reads no trailer. Its first line names, on one line, each check run on the staged content by this session or reported by the user, with its result: `Verified: cargo test 41개 통과, clippy FAIL`. Write `Verified: none` when no check ran or it ran before a later edit; reading the diff is not a check.
+- **Verified**: the message ends with a trailer paragraph of `Key: value` lines only; `Closes #42`, `Refs #13` or `BREAKING CHANGE: ...` goes in its own paragraph above, or git reads no trailer. Its first line names, on one line, each check run on the staged content by this session or reported by the user, with its result: `Verified: cargo test 41개 통과, clippy FAIL`. Write `Verified: none` when no check ran or it ran before a later edit; reading the diff is not a check. Leave the line out only when the repository's own commit rules (the sources in the first bullet) define a message format or restrict trailers and none of them asks for it; a scope list is not a format.
 - **Attribution**: add `Co-Authored-By` only when Claude Code supplies the text (`attribution.commit`), verbatim. No `Signed-off-by`.
 
 ## Procedure
