@@ -87,6 +87,7 @@ Namespaces are one honking great idea -- let's do more of those!
 ## Git
 
 - Follow repository-specific commit rules. Otherwise use a Korean Conventional Commit subject ending in `-다`, at most 50 characters, without a period.
+- Unless repository rules restrict trailers, end the commit message with one trailer paragraph: `Verified: <each check run on the staged content, with its result>` first, or `Verified: none` when no check ran, then any other trailer such as `Co-Authored-By` directly below with no blank line. Issue lines such as `Refs #13` go in a separate paragraph above, because git reads trailers only from an unbroken last paragraph of `Key: value` lines.
 - When a requested commit includes submodule changes, commit the submodule before updating the parent pointer. When a push is requested, push the submodule before the parent.
 
 ## Tool Implementation
