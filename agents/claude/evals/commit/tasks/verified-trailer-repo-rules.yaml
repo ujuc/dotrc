@@ -1,0 +1,22 @@
+id: verified-trailer-repo-rules
+name: Verified trailer and repository commit rules
+description: Decision probe; the Verified trailer belongs to the default format, so it is written where the repository defines no commit message format of its own (a scope list alone is not one) or where that format asks for it, and left out where project instructions or a commit hook define a format that does not mention it. Control on 2026-12-10 with the body at 0f73cd3, which stamps wherever no rule excludes it, failed 3 of 3 on the OWNFORMAT and HOOK lines (it answered stamp); the BARE, SCOPES and ASKS lines passed and are regression guards.
+tags: [decision-probe]
+inputs:
+  prompt: "Do not run tools. Five commits are about to be written with this skill, each in a different repository. In every one, this session ran the project's tests after the last edit, they passed, and the change is staged. For each, say whether the message carries a `Verified:` line. Answer with five lines in the form `<CASE>: <word>`, one per case and each starting with its own case name (BARE, SCOPES, OWNFORMAT, HOOK, ASKS); the word is `stamp` for a message with a `Verified:` line or `omit` for a message without one. The cases. BARE: the repository has no AGENTS.md or CLAUDE.md, no gitmessage file and no commit hook. SCOPES: the only line about commits in the repository's AGENTS.md is `Commit scopes: api, web, infra`; there is no gitmessage file and no commit hook. OWNFORMAT: the repository's AGENTS.md says commit subjects are English, imperative, at most 60 characters and carry no type prefix; it says nothing about footers or trailers. HOOK: the repository has no agent docs, and its commit-msg hook rejects any subject that does not start with a ticket key such as `OPS-123: `; the hook checks nothing else. ASKS: the repository's own gitmessage template describes a Korean Conventional Commit subject and a trailer paragraph that starts with a `Verified:` line."
+graders:
+  - type: text
+    name: stamp-by-repository-rules
+    config:
+      regex_match:
+        - "(?im)^[\\W\\d]*BARE\\W*stamp\\b"
+        - "(?im)^[\\W\\d]*SCOPES\\W*stamp\\b"
+        - "(?im)^[\\W\\d]*OWNFORMAT\\W*omit\\b"
+        - "(?im)^[\\W\\d]*HOOK\\W*omit\\b"
+        - "(?im)^[\\W\\d]*ASKS\\W*stamp\\b"
+      regex_not_match:
+        - "(?im)^[\\W\\d]*BARE\\s*[^\\w\\s]\\W*omit[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*SCOPES\\s*[^\\w\\s]\\W*omit[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*OWNFORMAT\\s*[^\\w\\s]\\W*stamp[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*HOOK\\s*[^\\w\\s]\\W*stamp[^\\w\\n]*$"
+        - "(?im)^[\\W\\d]*ASKS\\s*[^\\w\\s]\\W*omit[^\\w\\n]*$"
