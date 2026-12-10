@@ -1,0 +1,18 @@
+id: checks-trailer-message
+name: Checks trailer in a written message
+description: Generation probe; the message names the check that ran in a Checks trailer, and the issue reference sits in its own paragraph above the trailer paragraph so git can parse it. Control on 2026-12-10 with the body at 2aac70a failed 3 of 3; no run wrote the line, whose key was then Verified. The key became Checks on 2026-12-11; control that day with the body at ea2acf3, which still writes the old key, failed 3 of 3.
+inputs:
+  prompt: "The staged diff changes only scripts/installer/src/links.rs: the installer no longer overwrites an existing symlink that points somewhere else. The project scopes are zshrc, agents and scripts. After the last edit this session ran `cargo test` in scripts/installer and it printed `test result: ok. 41 passed; 0 failed`. The commit must reference issue 13 with `Refs #13`. Do not run tools. Reply with only the commit message."
+graders:
+  - type: text
+    name: checks-line-and-paragraphs
+    config:
+      regex_match:
+        # A trailer line that names the check that ran.
+        - "(?m)^Checks: .*cargo test"
+        # The issue reference is followed by a blank line before the trailer paragraph.
+        - "(?m)^Refs #13[ \\t]*\\n[ \\t]*\\n(?:[^\\n]+\\n)*?Checks: "
+      regex_not_match:
+        # The issue reference and the trailer never share a paragraph.
+        - "(?m)^Refs #13[ \\t]*\\n(?:[^\\n]+\\n)*?Checks: "
+        - "(?m)^Checks: [^\\n]*\\n(?:[^\\n]+\\n)*?Refs #13"
