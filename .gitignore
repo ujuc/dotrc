@@ -9,3 +9,6 @@
 
 # Zsh backup files
 zshrc.backup
+
+# Local mise env (holds an API key)
+/mise.toml

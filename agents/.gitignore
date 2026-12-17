@@ -80,6 +80,8 @@ claude/daemon.log
 claude/feedback
 claude/skills/ego-browser
 claude/skills/synced
+claude/skills/.trash
+claude/rm-guard
 claude/daemon
 claude/jobs
 claude/security
