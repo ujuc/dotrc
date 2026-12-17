@@ -40,7 +40,7 @@
 
 1. detection과 선택적 review target을 읽는다.
 2. S1부터 처리하되, 한 edit이 여러 finding을 해결하면 모두 연결한다.
-3. 각 edit 직후 불변 조건을 점검한다.
+3. edit을 모두 적용한 뒤 완성본에서 불변 조건을 한 번 점검하고, 어긴 edit만 되돌린다.
 4. 현재 round의 rewrite와 diff를 supplied paths에 쓴다.
 
 ```json
