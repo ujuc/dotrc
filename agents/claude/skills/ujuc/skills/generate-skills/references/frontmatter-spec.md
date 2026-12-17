@@ -1,10 +1,10 @@
 ---
 source_url: https://code.claude.com/docs/en/skills.md
 spec_url: https://agentskills.io/specification
-last_upstream_check: 2026-12-09
+last_upstream_check: 2026-12-18
 source_sha256:
-  https://code.claude.com/docs/en/skills.md: 6046d3f29f8cc8256360628eaa1f6720647ef7fbcf81060a0728543ef0a36385
-  https://agentskills.io/specification: 48b13c86ad7b2deb3dcdda01a5b86768b266b36bdbbc1ed6c0e879e373965831
+  https://code.claude.com/docs/en/skills.md: 8ca034d7d3dcebb506643433eb4eaaafaa716bceb0d577a9da32ba22eedde942
+  https://agentskills.io/specification: 18754241efd36cbab8d26fdc99b94996fce8473e5e46d55fd88fac3bb3ec712f
 ---
 
 # YAML Frontmatter Field Specification
@@ -333,7 +333,7 @@ and runs none of the Claude Code-only body features listed above.
 | `${CLAUDE_SESSION_ID}` | Current session ID |
 | `${CLAUDE_EFFORT}` | Current effort level (`low`–`max`) |
 | `${CLAUDE_SKILL_DIR}` | Directory of this SKILL.md (for plugin skills, the skill's subdirectory, not the plugin root); also in `allowed-tools` Bash rules |
-| `${CLAUDE_PROJECT_DIR}` | Project root, the path hooks receive; also in `allowed-tools` Bash rules |
+| `${CLAUDE_PROJECT_DIR}` | Usually the directory the session started in; also in `allowed-tools` Bash rules |
 | `${CLAUDE_PLUGIN_ROOT}` | Plugin skills only: plugin install directory, for files bundled anywhere in the plugin |
 | `${CLAUDE_PLUGIN_DATA}` | Plugin skills only: persistent data directory that survives plugin updates |
 

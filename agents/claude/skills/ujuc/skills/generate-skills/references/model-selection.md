@@ -172,7 +172,7 @@ Repository policy inferred from vendor descriptions. Last checked: 2026-11-10.
   fall short."*
 - [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2):
   effort, early stopping, subagents and earlier-model instructions for Fable
-  5.2. Fetch it live; read the [2026-11-18 backup](prompting-claude-fable-5-2.md)
+  5.2. Fetch it live; read the [2026-12-18 backup](prompting-claude-fable-5-2.md)
   only when the fetch fails, and say so in one line.
 - [Which Claude model should you build with](https://claude.dev/blog/which-claude-model-should-you-build-with/):
   start on Opus 5.5 at medium; move down for well-scoped or side tasks; move up

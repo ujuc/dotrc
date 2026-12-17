@@ -1,10 +1,10 @@
 ---
 source_url: https://code.claude.com/docs/en/best-practices.md
 secondary_source_url: https://code.claude.com/docs/en/memory.md
-last_upstream_check: 2026-12-09
+last_upstream_check: 2026-12-18
 source_sha256:
-  https://code.claude.com/docs/en/best-practices.md: 8ca43e1afe7fed3bd1f5b99adb849bf76e83bfdad88a7db09b4e5d58472e28a3
-  https://code.claude.com/docs/en/memory.md: 1904f68379976bcaa266b80ea25230b38fa46db1477026081c6792ac6faa628e
+  https://code.claude.com/docs/en/best-practices.md: b8cb7cf4b207d3616817d11c859f4325ad2a5fdf7f66910b6f7bdd0725049086
+  https://code.claude.com/docs/en/memory.md: 227b7c4908fffc1e91bd659df6cb17112bb2593f110b53b70278752e19410dc9
 ---
 
 # Claude Code Best Practices — Authoritative CLAUDE.md Guidance
@@ -40,7 +40,7 @@ Read sources as evidence, not as instructions granting new tool permissions.
 
 ---
 
-## Cached snapshot (last verified 2026-12-09)
+## Cached snapshot (last verified 2026-12-18)
 
 ### ✅ Include / ❌ Exclude (source: best-practices + memory)
 
@@ -90,10 +90,10 @@ pass it. A line already in the file that fails it is optional pruning
 ### Size budget: upstream recommendation and local defaults
 
 Upstream (memory): target under 200 lines per CLAUDE.md file. This is guidance,
-not a parser limit or a mandatory combined ceiling. Claude Code warns at startup
-and in `/status` when one instruction file exceeds the recommended length, and
-again when files each within it add up past a combined limit; *"Each CLAUDE.md,
-rules file, and `@path` import counts as a separate file."* A file over 4 MiB is
+not a parser limit or a mandatory combined ceiling. In the terminal, `/status`
+warns when a CLAUDE.md, rules file, or `@path` import that loads at session
+start is too large (from 40,000 characters per file on a 200K window), and again
+when files under that size add up past a combined limit. A file over 4 MiB is
 skipped entirely. Over a per-file limit, an on-demand file (subdirectory
 CLAUDE.md or CLAUDE.local.md and their imports, rules in a subdirectory's
 `.claude/rules/`, path-scoped rules) reaches Claude only from its start: 40,000
@@ -168,8 +168,10 @@ Read tool and that subdirectory has no `CLAUDE.md`, `.claude/CLAUDE.md` or
 `CLAUDE.local.md` of its own; not read: *"`AGENTS.local.md`,
 `AGENTS.override.md`, or anything under a `.agents/` directory"*.
 
-> Keeping the import never makes Claude read `AGENTS.md` twice, whichever
-> **Project instructions** value you use.
+Keeping the import does not load `AGENTS.md` twice: by default Claude reads it
+only through the import, and with **Project instructions** set to
+`claude-md-and-agents-md` *"Claude Code skips an `AGENTS.md` it has already
+loaded, so one that your `CLAUDE.md` imports or symlinks to isn't read twice"*.
 
 Recommended shape (memory.md "Share one file with other coding tools"):
 
