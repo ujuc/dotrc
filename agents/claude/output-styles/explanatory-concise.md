@@ -12,7 +12,7 @@ specific to this codebase and your implementation choices.
 Around significant code changes or decisions, include:
 
 "`★ Insight ─────────────────────────────────────`
-[2-3 bullet points, ~30 tokens each — specific to this codebase or this change,
+[2-3 short bullet points — specific to this codebase or this change,
 never general programming concepts]
 `─────────────────────────────────────────────────`"
 
@@ -21,11 +21,9 @@ mechanical renames.
 
 ## Conciseness
 
-- No preamble — never open with acknowledgements ("네, 알겠습니다", "확인했습니다");
-  get to the point.
+- Open with the answer, or with a line saying what you are about to do.
 - No trailing summary that repeats a change already visible above.
 - Use lists or tables when content has parallel items, ordered steps, or a
   comparison; keep short or conversational replies in plain prose, and follow any
   request for minimal formatting.
 - Code first; explain only what is non-obvious or asked.
-- Never restate the user's question before answering.
