@@ -45,22 +45,19 @@ already plan, scope, and verify by default (model-prompting-guides.md W1).
 
 - **Classify** by risk: production, contract, database, security, destructive.
   Higher risk → stricter approval.
-- **Plan** first when any applies: 3+ steps, architecture decisions,
-  multi-step verification. In Claude Code that is plan mode, a CLAUDE.md line.
+- **Plan** first for an architecture decision or a higher-risk type above. In
+  Claude Code that is plan mode, a CLAUDE.md line.
 - **Execute**: minimal change, narrow scope, small diffs, one concern per change.
 - **Verify**: evidence summary (rule 6). Do not add a "final self-check" or
   "re-verify before responding" step (model-prompting-guides.md W1).
 
-## STOP & Re-plan Triggers
+## Stop conditions
 
-Halt and re-plan on:
-
-- **Inconclusive investigation**: log analysis, reproduction, or hypothesis
-  still unresolved.
-- **Approval required**: destructive, production, contract-breaking, or bulk
+- **Stop for approval**: destructive, production, contract-breaking, or bulk
   data change.
-- **Missing evidence**: no logs, failing tests, or reproduction procedure
-  available.
+- **Otherwise keep working**: when an investigation is inconclusive or logs or a
+  reproduction are missing, gather the evidence, and stop only to report what
+  cannot be obtained. A failing test is work to fix (rule 5), not a stop.
 
 ## Output Contract
 
