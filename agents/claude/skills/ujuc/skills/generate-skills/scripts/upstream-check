@@ -75,7 +75,9 @@ doc_urls() { # <file>
 
 # sha256 of the page as served; empty when the fetch fails.
 page_sha() { # <url>
-  (set -o pipefail; curl -fsSL --max-time 20 "$1" 2>/dev/null | shasum -a 256 | cut -c1-64) || true
+  local sha
+  # shasum hashes empty input when curl fails, so print only after the whole pipe (pipefail) succeeds.
+  sha="$(curl -fsSL --max-time 20 "$1" 2>/dev/null | shasum -a 256 | cut -c1-64)" && echo "${sha}"
 }
 
 # doc_report <label> <skill> <cached-date> <changed urls> <unreachable urls> <missing-baseline yes|no>: pure.
@@ -141,6 +143,8 @@ self_test() {
   got="$(doc_report g/a.md g 2026-11-01 "" "https://y" no)"; check doc-down "- g/a.md: unreachable (https://y); cached 2026-11-01" "${got}"
   got="$(doc_report g/a.md g 2026-11-01 "" "" yes)"
   check doc-missing "- g/a.md: no source_sha256 baseline (cached 2026-11-01); run: /ujuc:generate-skills g 업데이트" "${got}"
+  check sha-fetched "$(shasum -a 256 <"${BASH_SOURCE[0]}" | cut -c1-64)" "$(page_sha "file://${SCRIPT_DIR}/upstream-check")"
+  check sha-failed "" "$(page_sha "file://${SCRIPT_DIR}/no-such-page")"
   [ "${fail}" = 0 ] && echo "upstream-check self-test: ok"
   return "${fail}"
 }
