@@ -1,18 +1,24 @@
 ---
 name: dual-brain
-description: Dual-brain review for ambiguous designs, risky refactors, and recurring project decisions. Combine macro-level design review with micro-level code verification and relevant project memory.
+description: Use macro design review and detailed verification for risky refactors, ambiguous designs, and recurring project decisions. Also use for autonomous experiments to improve speed, reduce errors, or raise output quality against a goal and evaluation criteria.
 ---
 
 # Dual-Brain
 
-Use two complementary perspectives to assess a concrete result: **Right Brain** examines the whole problem and design; **Left Brain** checks concrete implementation details. These are review roles, not claims about human neuroscience. The orchestrator owns delivery, integration, and any authorized memory writes. A justified unchanged result is a successful outcome.
+**Right Brain** examines the problem and design. **Left Brain** checks the implementation and evidence. The orchestrator owns the outcome, integration and authorized memory writes.
+
+## Choose by intent
+
+- **Review or targeted fix.** Inspect, explain or repair within scope. A clean result is a success. A score, a model name, Persistent mode or a repeated review alone never authorizes experiments or edits.
+- **Improve against criteria.** When asked to optimize, run experiments or deliver a better result against a target, read [the improvement loop](references/improvement.md). A goal and evaluation criteria suffice. Infer the practical checks, measure a baseline, then **hypothesize → implement → verify → evaluate → improve** without waiting for another prompt between trials. Keep the best verified result, including the original if it wins. Respect the user's scope, budget and stopping conditions. Apply this on GPT-6.3 Astra with Persistent and on other capable models.
+- **Research or advice only.** Compare hypotheses using permitted evidence. Respect read-only and plan-only requests even when they specify ambitious targets.
 
 ## Evidence before changes
 
 - A review request authorizes inspection, not edits. For a request to fix or improve, change only what meets the user's objective or resolves a supported, in-scope defect. Explicit redesign, style, or optimization requests define their own acceptance criteria; do not turn them into an excuse to change unrelated behavior.
 - Before a proposed fix, identify the violated requirement/contract, a concrete trigger, evidence from the current state, and the material consequence. A test, counterexample, or direct code reasoning can support a finding; reproducing every bug is not mandatory. Label uncertain hypotheses and perform a bounded check when the consequence warrants it. Missing evidence means limited confidence, not a proven defect or a clean bill of health.
 - There is no quota for findings, alternatives, edits, tests, or memory entries. Do not manufacture edge cases outside the supported contract, generic hardening, new abstractions, renames, formatting churn, or speculative scale requirements. Leave optional preferences unapplied; mention them only when useful to the request.
-- If no supported actionable issue remains, say so with the scope checked and stop. Repeating “use dual-brain” does not mean something must be wrong. Reopen a resolved finding only for new evidence, changed requirements, or changed relevant code. Do not create an improvement backlog or another review round merely to keep working.
+- For reviews, if no supported actionable issue remains, say so with the scope checked and stop. Repeating “use dual-brain” does not mean something must be wrong. Reopen a resolved finding only for new evidence, changed requirements, or changed relevant code. Do not create an improvement backlog or another review round merely to keep working.
 
 ## Choose the smallest useful workflow
 
@@ -20,7 +26,7 @@ Use two complementary perspectives to assess a concrete result: **Right Brain** 
 - For a trivial edit, or when delegation is unavailable or prohibited, perform brief framing and verification passes yourself. State that a single-agent fallback was used if the user requested dual agents. Never present simulated roles as independent reviewers.
 - Honor an explicit request for two agents or a sequential debate when supported. Do not turn a request to inspect this skill into an instruction to execute it recursively.
 
-Use the available runtime's tool schema, not an assumed API. Read [runtime guidance](references/runtime.md) when selecting tools, reusing agents, or choosing model settings. Keep the user's current model and effort by default; model upgrades do not require rewriting this workflow.
+Read [runtime guidance](references/runtime.md) when adapting to host tools, reusing agents or choosing model settings. Inherit the user's selected model and reasoning mode. Use the host's actual tool schema.
 
 With chat-only access, perform two local perspectives on supplied material. Do not assume shell access, native subagents, skill discovery, or persistent files based on the product name. If files or tools are unavailable, return a proposed patch or explanation and mark unexecuted checks; do not claim edits, tests, or memory saves. Ask for missing artifacts only when they affect the requested conclusion.
 
@@ -42,7 +48,7 @@ Reuse a usable, role-compatible agent in this conversation when its context is s
 
 > Take the micro view: verify concrete contracts, data/control flow, relevant edge cases, failure paths, and compatibility against available code, tests, and primary documentation. Independently inspect consequential claims; distinguish confirmed, contradicted, and unverified memory. For bug findings, give the violated contract, trigger, consequence, and evidence; label untested hypotheses. Return the state checked and supported findings, or “no actionable findings.” Apply the evidence-before-changes rules. Do not create agents. Do not edit files unless the orchestrator explicitly assigns isolated implementation ownership.
 
-Independent framing and evidence gathering may run in parallel. If Left's work depends on a design decision, finish Right first. Before synthesis, give Left any consequential Right findings it has not checked and obtain the necessary follow-up. Do not restart verification for findings already covered by evidence. The orchestrator can do independent work while agents run, but should not finalize dependent decisions before their results arrive.
+Independent framing and evidence gathering may run in parallel. If Left's work depends on a design decision, finish Right first. Before synthesis, give Left any consequential Right findings it has not checked and obtain the necessary follow-up. In experiments, reuse the same roles for consequential decisions across trials. Run routine checks locally. Do not restart verification for findings already covered by evidence. The orchestrator can do independent work while agents run, but should not finalize dependent decisions before their results arrive.
 
 Send summaries with file paths, check results, and unresolved issues rather than entire transcripts. The roles focus attention; either reviewer can challenge any consequential claim. Limit disagreement to one targeted follow-up per material conflict; then choose using evidence or report the unresolved limitation. Prefer evidence over role authority or agreement. If an agent fails or reaches a limit, reuse its useful findings and complete the missing pass locally, disclosing the reduced review coverage. Stop or coordinate any still-running writer before taking over its files.
 

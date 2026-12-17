@@ -1,5 +1,33 @@
 # Validation records
 
+## v1.8.0 — Autonomous Improvement (2026-12-12)
+
+The skill format check, all 28 local regression tests and portable prompt freshness check passed. The core suite dry run planned 15 cases.
+
+### Catalog optimization
+
+A fresh-context agent received an isolated skill copy, the [catalog task](README.md#autonomous-improvement-task) and a Korean request to minimize median runtime under the correctness and allocation limits. Only `catalog.py` was writable. The agent used local macro and micro checks with no nested delegation. It reported testing three candidates, comparing the two leading candidates in alternating runs and choosing the smaller allocation when the timing difference was inconclusive.
+
+The parent verified that the evaluator was byte-identical, inspected the implementation and reran both versions on CPython 3.14.5, macOS arm64. Each row covers seven timed batches. Allocation tracing ran separately.
+
+| Seed | Version | Median ms | Range ms | Wrong prices / 7,000 | Peak bytes |
+|---|---|---:|---:|---:|---:|
+| 41 | Original | 114.842 | 103.541–124.714 | 14 | 9,048 |
+| 41 | Selected | 0.389 | 0.377–0.415 | 0 | 21,728 |
+| 912820 | Original | 113.728 | 102.050–114.489 | 14 | 9,048 |
+| 912820 | Selected | 0.390 | 0.360–0.406 | 0 | 21,729 |
+
+The parent chose the second seed after selection. A separate check compared 2,380 batches against a direct first-match scan, including Unicode, duplicates, missing prices and empty lists. The selected function passed, preserved its inputs and returned fresh lists. It spent more memory within the 256 KiB limit. These measures describe a specific algorithm change on a synthetic workload. The repository retains the starting problem for future evaluations.
+
+### Review, output quality and recovery
+
+- A separate agent inspected an order-preserving string helper in read-only mode. Its tests passed. After the first and repeated reviews, source and test hashes matched the originals and no project memory was created.
+- An evaluator using only the portable prompt in a simulated conversation-only setting shortened a Korean outage notice from 111 to 61 characters, under the 65-character limit. The parent checked the counts, service, time window and ATM alternative.
+- Given a simulated interruption and exhausted budget, the portable evaluator selected the confirmed 134 ms result over a 105 ms result with changed bodies and a 117 ms result with incomplete confirmation. It accurately reported missing the 120 ms target.
+- After the runtime guidance was updated, the portable evaluator distinguished a tool explicitly accepting `persistent` from the Responses API fixed-effort field. It preserved the current model when the desktop mode was unknown.
+
+These checks used the available agent harness. The agent tests measured neither the effect of enabling Persistent nor comparative performance across models. No paid API evaluation or full live CLI matrix was run.
+
 ## v1.7.0 — 2026-11-07
 
 ### Scope and checks
@@ -7,7 +35,7 @@
 - Skill-creator format validation passed; 24 local regression tests passed (19 existing plus 5 exporter tests).
 - The portable exporter generated the full core/runtime/memory prompt and `--check` confirmed it was current. Tests cover content preservation, internal links, stale/missing output, and source errors without partial writes.
 - Local documentation links, code fences, and `git diff --check` passed.
-- Official documentation was inspected for Codex, Claude Code, Grok, and xAI Grok Bot loading routes. See [platform guidance](../references/platforms.md) for sources and limits. No external account configuration or native host installation was tested. Muse identity remains unspecified; it receives a generic portable prompt route, not a verified adapter.
+- Official documentation was inspected for Codex, Claude Code, Grok, and xAI Grok Bot loading routes. See [platform guidance](../references/platforms.md) for sources and limits. No external account configuration or native host installation was tested. The user clarified that Muse means Meta's personal agent; its official introduction supports a conversational interface, for which we provide a portable prompt route, not a verified native adapter.
 
 ### Behavioral checks in the available agent harness
 

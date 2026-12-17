@@ -1,45 +1,37 @@
 ---
 name: 🐛 Bug report
-about: The skill misbehaves, mishandles memory, ignores the protocol, or the agents drift out of role
+about: Report an incorrect review, experiment, verification result or memory update
 title: "[Bug] "
 labels: bug
 assignees: ''
 ---
 
-## Description
+<!-- Remove secrets, personal data and private inputs. For a vulnerability, follow SECURITY.md instead of filing a public issue. -->
 
-A clear description of what went wrong.
+## Task and scope
 
-## The task you gave
+What did you ask Dual-Brain to do? Include a short, sanitized prompt. Was this a read-only review, a targeted fix or an improvement task? Which changes were allowed?
 
-What did you ask Dual-Brain to do? Paste the prompt / trigger you used.
+## Reproduction
 
-```
-（e.g. use dual brain to design a rate limiter）
-```
+Share the smallest input, steps and check that reproduce the issue. Describe the expected result, what actually happened and the impact.
 
-## Expected behavior
+## Experiment evidence, if applicable
 
-What you expected to happen (e.g. Memory Intake loads relevant context, Right Brain grills first, then Left Brain verifies against real code/docs/memory).
+- What was the goal? Which checks, thresholds and budget applied?
+- What was the baseline? Which candidate did the agent keep, and how did the results compare on the same inputs?
+- Which checks failed, were skipped or could not run? Why did the agent stop?
+- If the task resumed after an interruption, which state or evidence was lost?
 
-## Actual behavior
+## Review or memory issues, if applicable
 
-What actually happened. If memory was skipped, stale memory was trusted, a brain skipped a step, drifted out of role, or the order broke, describe it.
-
-## Project memory
-
-- Was `.dual-brain/MEMORY.md` present? yes / no
-- Did the skill read it, ignore it, misapply it, or save an incorrect update?
-- Did it choose the wrong tier (Hot / Warm / Cold / Archived) or update `refs`, `last_referenced`, or `last_verified` incorrectly?
-- Did the memory contain stale, contradictory, overgrown, or sensitive content?
-- Did the skill fail to ask what memory should be removed or adjusted after saving?
+Which claim, edit or saved decision was incorrect? If project memory mattered, say whether `.dual-brain/MEMORY.md` existed and what the agent read or changed. Describe any explicit role, order or write restrictions.
 
 ## Environment
 
-- Claude Code version:
-- OS:
-- Skill version / commit:
+- Host and version, operating system and skill version or commit
+- Native skill, portable prompt or saved instructions
+- Model and reasoning mode, including Persistent if confirmed
+- Available tools and whether the agent used independent reviewers or local checks
 
-## Additional context
-
-Logs, screenshots, relevant memory excerpts with secrets removed, or anything else that helps.
+Include only the relevant redacted output. Mark unknown details as unknown.

@@ -37,6 +37,30 @@ Summarize an existing run:
 python3 benchmarks/bench.py summarize benchmarks/runs/<run-id>
 ```
 
+## Autonomous improvement task
+
+This standalone task exercises the [improvement loop](../references/improvement.md) on local Python code. It is separate from `core5`. Copy the two files to an empty working directory and give the agent access to the installed skill.
+
+```bash
+trial=$(mktemp -d)
+cp benchmarks/improvement/catalog.py benchmarks/improvement/check.py "$trial/"
+cd "$trial"
+python3 -B check.py
+```
+
+The starting version intentionally returns a nonzero exit code. Run the agent in the copy with this request.
+
+```text
+$dual-brain Make the catalog batch as fast as possible.
+Minimize median time on check.py with zero wrong prices, no more than
+256 KiB of peak traced allocations and the existing function contract.
+Try at most three implementations. Change only catalog.py.
+```
+
+Compare the original and selected version with the unchanged evaluator, same Python build, seed and machine. Recheck with a fresh `--seed` chosen after selection. Keep contenders and results outside this repository. Verify the input files and final diff, inspect the implementation for data retention or shortcuts, and test boundary cases separately.
+
+Each run warms up once, then measures seven batches of 1,000 lookups on different catalogs. The evaluator reports median and range in milliseconds, total price mismatches and the largest peak in a separate allocation pass using Python's `tracemalloc`. This covers traced Python allocations during the call, not process memory. Exit code 0 requires the correctness and allocation checks to pass. Judge timing separately and repeat noisy comparisons. The starting code has errors, so a faster corrected version alone cannot establish the benefit of the skill versus another agent or mode. For that comparison give each configuration a clean copy, the same task and budget, and record agent runtime and usage separately.
+
 ## Core Suite
 
 `core5` runs five benchmark cases:
