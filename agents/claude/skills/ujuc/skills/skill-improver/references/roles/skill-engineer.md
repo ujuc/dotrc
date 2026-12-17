@@ -45,7 +45,7 @@ Omit excluded sections. When every requested check passes, a short no-findings r
 
 ## Trigger Completeness
 
-Check obvious Korean register variants, genuine synonyms, English aliases used by the domain, domain verbs, and the slash form (`/<plugin>:<name>` for a skill under `skills/<plugin>/skills/<name>/`, so `/ujuc:<name>` for a skill under `ujuc/skills/` whichever path form is given; otherwise `/<name>`) when `user-invocable` is not false.
+Check that each kind of request the body supports is named once, in Korean or English, along with domain abbreviations and the slash form (`/<plugin>:<name>` for a skill under `skills/<plugin>/skills/<name>/`, so `/ujuc:<name>` for a skill under `ujuc/skills/` whichever path form is given; otherwise `/<name>`) when `user-invocable` is not false. A missing synonym or register variant of a kind already named is not a WARN.
 
 - `disable-model-invocation: true`: do not demand natural-language auto-trigger coverage; assess documentation quality and explicit invocation only.
 - `user-invocable: false`: do not demand slash-command coverage; natural auto-trigger coverage still matters.

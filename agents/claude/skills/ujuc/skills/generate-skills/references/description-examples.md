@@ -55,8 +55,9 @@ Then confirm the description reaches Claude, ruling out a listing-budget
 overflow ([two truncations](frontmatter-spec.md#description)), frontmatter YAML
 that does not parse ([delimiter rules](frontmatter-spec.md#delimiter-rules);
 `--debug` shows the error) and a [`paths`](frontmatter-spec.md#paths) limit.
-Otherwise add the phrases users actually say, with synonyms, abbreviations and
-colloquial variants ("PR 만들어줘", "풀리퀘 생성", "pull request").
+Otherwise name the kind of request that was missed, in the user's words. One
+phrase per kind is enough; add another only for a term the kind does not imply,
+such as an abbreviation ("PR", "풀리퀘").
 
 **Over-triggering** (loaded for unrelated work): add a negative trigger ("Do NOT
 use for simple data exploration"), narrow the scope, and drop generic lead words
