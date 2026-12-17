@@ -23,7 +23,8 @@ Combine patterns with an explicit step heading at each boundary (interview then
 linear, linear then validation). Keep conditional branches to two or three that
 converge on one goal.
 
-Confirm the pattern and the reason with the user before scaffolding.
+Unless the request already names the pattern, confirm it and the reason with
+the user before scaffolding.
 While the user answers, the [Explore-1 survey](subagent-guidelines.md#explore-1-existing-skill-survey)
 may run; skip it when the request already names the skill, purpose and pattern.
 

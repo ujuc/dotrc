@@ -143,7 +143,7 @@ Ask (AskUserQuestion or plain text) for the problem or scenario, target tools
 (built-ins, MCP servers, external CLIs), expected output, trigger phrases users
 actually say. Then pick the domain type and structural
 pattern in [create mode](references/create-mode.md#step-1-capture-the-use-case)
-and confirm the pattern before scaffolding.
+and confirm the pattern before scaffolding unless the request already named it.
 
 ## Behavior baseline
 
