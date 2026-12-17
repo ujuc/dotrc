@@ -8,7 +8,7 @@
 ## Configuration Boundaries
 
 - Keep runtime state and secrets outside tracked files.
-- `claude/settings.json` is ignored since 2026-10-18 because `/config` and plugins rewrite it; never `git add` it. The copy to paste on a new machine is the root `README.md` `settings.json` section: update that block when hooks, permissions, env, or `pluginConfigs` change.
+- `claude/settings.json` is ignored because `/config` and plugins rewrite it; never `git add` it. The copy to paste on a new machine is the root `README.md` `settings.json` section: update that block when hooks, permissions, env, or `pluginConfigs` change.
 - `claude/` is symlinked to `~/.claude`; files inside it must not reference outside the tree with relative paths.
 - `claude/` mixes tracked configuration with ignored runtime state. Follow `.gitignore`; write ignored state only when a checked-in hook or workflow owns that path.
 - Treat `claude/plugins/` as read-only.
