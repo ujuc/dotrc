@@ -7,7 +7,7 @@ Eval rules live in [SKILL.md Step 2](../SKILL.md#step-2-build-the-eval-suite). T
 | Target | Example checks |
 |---|---|
 | Code generation | Compiles/parses without errors? Follows the project's naming conventions? Handles the named edge case? |
-| Content/writing | Within the word-count range? Covers every required section of the brief? Every claim backed by a reference or example? |
+| Content/writing | Covers every required section of the brief? Every claim backed by a reference or example? |
 | Workflow/process | Produced every expected output file? Each file in the specified format? Finished without user intervention? |
 | Review/analysis | Finds at least one real (manually verified) issue? All cited line numbers accurate? No false positives on known-clean code? |
 
