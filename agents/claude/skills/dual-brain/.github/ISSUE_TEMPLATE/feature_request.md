@@ -1,39 +1,31 @@
 ---
-name: 💡 Feature / improvement
-about: Suggest a sharper persona, a better protocol rule, smarter memory behavior, or a new debate pattern
+name: 💡 Feature request
+about: Suggest a change to experiments, review, project memory or host support
 title: "[Idea] "
 labels: enhancement
 assignees: ''
 ---
 
-## What would you like to improve?
+<!-- Omit unrelated sections. Remove private data from examples. -->
 
-A clear description of the idea — e.g. a new persona, a mediation rule, a memory intake rule, a compaction rule, a different output format, or a domain-specific variant.
+## Problem and goal
 
-## The problem it solves
+What task is difficult today? Give a short example request and describe the outcome you want.
 
-What's awkward or missing today? When would this help?
+## Proposed behavior
 
-## Proposed approach
+What should Dual-Brain do differently? When should this apply, and which existing behavior should it preserve?
 
-How might it work? If it's a prompt/persona/memory tweak, sketch the wording.
+## How to evaluate it
 
-## Does this affect project memory?
+What input or example could a maintainer use to tell whether the change works? Describe the current result, desired outcome and any constraints that must hold.
 
-Does the proposal change how Dual-Brain reads, verifies, auto-saves, reviews, or compacts `.dual-brain/MEMORY.md`?
+For experiments, include a metric or rubric, budget, stopping condition and an example of a result that should be rejected if relevant.
 
-- Memory intake:
-- Memory tiers / metadata:
-- Memory verification:
-- Memory auto-save:
-- Review prompt:
-- Memory compaction:
-- Sensitive data handling:
+## Host and project impact
 
-## Alternatives considered
+Does the change rely on tools, reviewers or a reasoning mode such as Persistent? How should it work when those capabilities are unavailable? If it affects project memory, explain what should be retained and when writes are allowed.
 
-Other ways to address the same need, if any.
+## Alternatives
 
-## Additional context
-
-Examples, references to similar patterns, or anything else.
+What else have you tried? Include any relevant trade-offs.

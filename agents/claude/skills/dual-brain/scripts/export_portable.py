@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 SOURCES = (
     ("SKILL.md", "dual-brain-workflow"),
+    ("references/improvement.md", "dual-brain-improvement"),
     ("references/runtime.md", "dual-brain-runtime"),
     ("references/memory.md", "dual-brain-memory"),
 )
@@ -18,7 +19,7 @@ PREAMBLE = """# Dual-Brain portable prompt
 
 Paste or attach this document alongside your task request. Apply its workflow to that request within your host's available capabilities and governing instructions. This document does not install a skill, enable tools or agents, or grant additional permissions.
 
-Generated from `SKILL.md`, `references/runtime.md`, and `references/memory.md` with `python3 scripts/export_portable.py`. Edit those source files and regenerate to keep this prompt in sync.
+Generated from `SKILL.md`, `references/improvement.md`, `references/runtime.md`, and `references/memory.md` with `python3 scripts/export_portable.py`. Edit those source files and regenerate to keep this prompt in sync.
 """
 LINK_TARGET = re.compile(r"(?<=\]\()[^\s)]+(?=\s|\))")
 
@@ -53,7 +54,7 @@ def local_links_to_anchors(text, source):
 
 
 def build_portable(root):
-    """Build deterministic output from the three complete source documents."""
+    """Build deterministic output from the complete source documents."""
     sections = [PREAMBLE.strip()]
     for source, anchor in SOURCES:
         text = (Path(root) / source).read_text(encoding="utf-8")

@@ -1,11 +1,24 @@
 # Changelog
 
+## v1.8.0 — Autonomous Improvement (2026-12-12)
+
+- A goal and evaluation criteria can now drive repeated experiments. The agent measures the baseline, tests reversible changes and keeps the best verified result within scope and budget.
+- Adds guidance for GPT-6.3 Astra with Persistent, shorter sessions and other models. Selection stays with the host. Read-only reviews and clean results remain supported.
+- Adds checks for noisy timing, hidden errors and output quality, plus recovery after interruptions and failed confirmation.
+- Includes a standalone catalog optimization task, evaluator tests, updated English and Korean examples and the regenerated portable prompt.
+- Updates bug reports and feature requests to capture evaluation criteria, candidate comparisons and stopping conditions. A dedicated question template replaces the inactive Discussions link.
+
+## Documentation update — Agent-directed installation (2026-11-07)
+
+- Adds ready-to-send installer instructions for the main xAI Grok Bot and Meta Muse, linked from English and Korean setup guides.
+- Requests retrieval of the complete portable prompt, in-place updates, and verification of supported saving/loading. Distinguishes installed skills, saved documents, and session-only use without assuming a Muse native import format.
+
 ## v1.7.0 — Portable Review Without Forced Changes (2026-11-07)
 
 - Adds an evidence-before-changes contract: clean reviews are successful, no finding quota, no speculative refactors, bounded investigation, and explicit stopping conditions.
 - Separates defects from hypotheses/preferences and preserves requested redesign or optimization work within its acceptance criteria.
 - Prevents reference-count-only writes and automatic housekeeping after unchanged repeated reviews.
-- Adds documented setup routes for Codex, Claude Code, Grok, xAI Grok Bot, and generic Muse prompt use, with unverified native capabilities clearly distinguished.
+- Adds documented setup routes for Codex, Claude Code, Grok, xAI Grok Bot, and Meta Muse prompt use, with unverified native capabilities clearly distinguished.
 - Adds a generated self-contained `PORTABLE.md` and stdlib exporter with a freshness check; native skills keep conditional reference loading.
 - Makes missing tools/files/persistence explicit and removes the dated provider-specific model catalog from shared runtime guidance.
 - Updates English and Korean documentation. Validation distinguishes portable behavior in the available harness from untested external product integrations.

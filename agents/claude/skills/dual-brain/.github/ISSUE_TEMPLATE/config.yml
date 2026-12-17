@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 💬 Questions & Discussions
-    url: https://github.com/sleeplesshan/dual-brain/discussions
-    about: Ask questions, share how you use Dual-Brain, or propose ideas before filing an issue.
+  - name: 📖 Setup and compatibility
+    url: https://github.com/sleeplesshan/dual-brain/blob/main/references/platforms.md
+    about: Find installation instructions and supported ways to load the skill.
+  - name: 🧪 Improvement guide
+    url: https://github.com/sleeplesshan/dual-brain/blob/main/references/improvement.md
+    about: Learn how to compare candidates, check constraints and decide when to stop.

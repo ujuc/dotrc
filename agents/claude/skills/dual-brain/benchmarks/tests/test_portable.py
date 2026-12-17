@@ -25,7 +25,12 @@ class PortableTests(unittest.TestCase):
             "SKILL.md": (
                 "# Workflow\n\nKeep every rule, including café and 한글.\n\n"
                 "[Runtime](references/runtime.md) and [Memory](./references/memory.md).\n\n"
+                "For an optimization, see [experiments](references/improvement.md).\n"
                 "A clean review may finish without edits.\n"
+            ),
+            "references/improvement.md": (
+                "# Experiments\n\nCompare the candidate with the baseline.\n"
+                "Preserve the [workflow](../SKILL.md) and [memory](memory.md).\n"
             ),
             "references/runtime.md": (
                 "# Runtime\n\nUse only available tools.\n\n"
@@ -55,13 +60,18 @@ class PortableTests(unittest.TestCase):
         expected_bodies = dict(self.bodies)
         expected_bodies["SKILL.md"] = expected_bodies["SKILL.md"].replace(
             "(references/runtime.md)", "(#dual-brain-runtime)"
-        ).replace("(./references/memory.md)", "(#dual-brain-memory)")
+        ).replace("(./references/memory.md)", "(#dual-brain-memory)").replace(
+            "(references/improvement.md)", "(#dual-brain-improvement)"
+        )
+        expected_bodies["references/improvement.md"] = expected_bodies["references/improvement.md"].replace(
+            "(../SKILL.md)", "(#dual-brain-workflow)"
+        ).replace("(memory.md)", "(#dual-brain-memory)")
         expected_bodies["references/runtime.md"] = expected_bodies["references/runtime.md"].replace(
             "(../SKILL.md)", "(#dual-brain-workflow)"
         ).replace("(memory.md)", "(#dual-brain-memory)")
         for body in expected_bodies.values():
             self.assertIn(body.strip(), result)
-        for anchor in ("dual-brain-workflow", "dual-brain-runtime", "dual-brain-memory"):
+        for anchor in ("dual-brain-workflow", "dual-brain-improvement", "dual-brain-runtime", "dual-brain-memory"):
             self.assertIn(f'<a id="{anchor}"></a>', result)
         self.assertNotIn("description: metadata only", result)
         self.assertNotIn("UNRELATED INSTALLATION INSTRUCTIONS", result)
