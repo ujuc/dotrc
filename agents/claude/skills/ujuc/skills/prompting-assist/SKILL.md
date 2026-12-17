@@ -60,7 +60,7 @@ Mark each category pass or fail. Only Model carry-over may be N/A.
 | Model carry-over | Does the prompt keep instructions for an earlier model's habits that the fetched model guide says to remove (narration suppression, blanket anti-formatting rules, thinking toggles)? Remove those before adding new ones. N/A unless Stage 2 fetched a model guide for a Claude target. |
 | Engineering restraint (local rule) | Does it avoid test hard-coding, defensive bloat, and needless abstraction pressure? |
 
-Keep the report to 1–2 lines per category. For each failure, give a justification and improvement direction, citing the category or a section of a fetched guide. Attribute to Anthropic only what the fetched pages say; label Engineering restraint as a local rule. Official snippets from them may be quoted as examples.
+Keep each category's entry short; a passing category needs only its verdict. For each failure, give a justification and improvement direction, citing the category or a section of a fetched guide. Attribute to Anthropic only what the fetched pages say; label Engineering restraint as a local rule. Official snippets from them may be quoted as examples.
 
 ### Stage 4: Proposal
 
