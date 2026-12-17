@@ -14,12 +14,7 @@ Apply the [shared selection guide](../generate-skills/references/model-selection
 
 ## Trigger Policy
 
-Run only when improving a prompt is the explicit request. Activate on "프롬프트 개선해줘", "이 프롬프트 리뷰해줘" / "이 프롬프트 피드백 줘", "프롬프팅 팁 알려줘", "system prompt 개선해줘" and `/ujuc:prompting-assist`; with no prompt given, Stage 1 asks for it.
-
-Do not activate on:
-- "프롬프트가 너무 길어서..." (the word appears, no improvement request)
-- "프롬프트 엔지니어링이 뭐야?" (concept question)
-- "이 프롬프트 의미가 뭐야?" (interpretation request)
+With no prompt given, Stage 1 asks for it. If the request is not about improving a prompt (a passing mention of "프롬프트", a concept question, or what a prompt means), answer it without this workflow.
 
 If intent is ambiguous, first ask only: "이 프롬프트를 개선해드릴까요, 아니면 의미를 설명해드릴까요?"
 
