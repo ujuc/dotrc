@@ -154,7 +154,8 @@ Lay out the pair by what exists at the target directory:
 ## Stage 1 — Analyze
 
 Follow [stage1-analyzer.md](references/stage1-analyzer.md): complex project →
-three read-only explorer dispatches in one message; simple → read directly.
+a read-only explorer for each focus too broad to read yourself, all in one
+message; otherwise read directly.
 Either way cover package/build/test/lint config, structure (monorepo,
 submodules), docs and CI, and existing `.claude/rules/`. Classify discoverable
 vs undiscoverable, mark inferences `[ASSUMPTION]`, and show the summary.

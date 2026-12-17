@@ -12,7 +12,8 @@ contents, evidence paths and user decisions for the Stage 4 handoff.
 
 Run a quick glob before spawning agents.
 
-**Complex (spawn 3 agents)** if any holds:
+**Complex** if any holds. Dispatch an explorer for a focus only when it covers
+more files than you need in your own context; read the other focuses directly:
 
 - 3+ distinct package-manager config types
 - Monorepo: a `workspaces` field in package.json/pnpm-workspace.yaml, or
@@ -29,7 +30,7 @@ configuration directory. Read files directly and go to the Merge Protocol.
 
 ## Agent Definitions
 
-Dispatch the explorer once per focus, all **in one message**, with
+Dispatch one explorer per chosen focus, all **in one message**, with
 `subagent_type: "Explore"`, `run_in_background: true`, and `model`/`effort` from
 [dispatch routing](../../generate-skills/references/model-selection.md#dispatch-routing):
 Standard by default, Lightweight only for literal inventory, Advanced for
