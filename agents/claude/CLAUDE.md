@@ -4,7 +4,7 @@
 
 ## Delegation
 
-- Use `Explore` for multi-file discovery.
+- Use `Explore` for discovery that spans many files when only the conclusion matters; read a few known files directly.
 - With ultracode on, run workflows as it directs and include an independent verification pass; state the token budget before each run. With it off, reserve `Workflow` for large evals, compliance checks, cross-verification, or bulk triage, and test a narrow slice first.
 
 ## Skills
