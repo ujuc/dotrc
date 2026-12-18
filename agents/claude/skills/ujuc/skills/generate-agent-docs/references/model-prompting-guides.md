@@ -14,9 +14,9 @@ source_urls:
 secondary_source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
 last_upstream_check: 2026-12-18
 source_sha256:
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: 59b0541823409bb604b06abec8475a7062aff4541461e1ad36473d96bc0604ba
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: 650dc28064434148ae1ed24702a24697333ebffd4dd3035d56ca3e6bfe0e90d0
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: e4f780c044284a323962cfd6c006ef5c1bb035b5dc9818af234f6af943310f2a
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: bedbe2a5cae51758fec3a1cfbb046c57cf3bec2cd9f3b29e8057a875d1c531b4
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: 6900274f910f739319eb2796819a2f3b0cb93324117f2d13da04d1f55046dbfe
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md: d809aae83b41969254007894c700664d8e5ecc107e3377b01d142924616e33c8
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md: 1d3b3d3af2710ee51e12e4b39363643226d68ca41b08f5aae340ca074749d9df
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md: b34cb10619cc7b2ba2b6a195210673055c6fb84e1c5d1141ffd26a863f6514a0
@@ -24,7 +24,7 @@ source_sha256:
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: c3197181ae54c77e0333cb6965b916cdb27a23efcf2469d25fae93f0ff3d65e0
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md: a4ea39b6f0a7fc3b23a8883434d2a55f7f6bafeeddb0f669566ebc0fe289e644
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: 19ef5baedd6303ce1383213cbcd8a26be74aa5b3097ae466cb0b0aa7b6766d5c
-  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: 2be8fd70c73e303c7d077179e8bc1a9ca75171cb913c70a50a43be6b918fb024
+  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: c26ae6dcd1859144adfce3c58e3b6ad57f4326f568769524af0e5b1cfbe93cbf
   https://code.claude.com/docs/en/model-config.md: 972dd658afef61bb5f58321f6ebf5d95b7587d80613e60f50f435842eb2dedc6
 ---
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://github.com/obra/superpowers/tree/main/skills/writing-skills
-source_commit: 2ce8aa15d05b  # tag v7.0.1
-last_upstream_check: 2026-11-01
+source_commit: 522986dabe61  # tag v7.1.0
+last_upstream_check: 2026-12-18
 ---
 
 # Testing guidance before it ships

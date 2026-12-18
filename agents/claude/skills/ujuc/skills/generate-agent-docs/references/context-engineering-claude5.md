@@ -2,7 +2,7 @@
 source_url: https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/  # claude.com redirects here; the .md variant exists only on claude.dev
 last_upstream_check: 2026-12-18
 source_sha256:
-  https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/: 97760861146855b1d09e79f9ea09536964f91e97ad17c657eae11051fd21b84c
+  https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/: 3828113e0ec2c75884456adbfbb9d931c01c9e6174142eab282c504edd2d6166
 ---
 
 # Context Engineering for Claude 5 — Additive Rules
