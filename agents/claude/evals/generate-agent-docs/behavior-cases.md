@@ -3,7 +3,7 @@
 These are application tests, not keyword-completion scores. Run the same cases
 against the baseline and candidate in fresh contexts. Use disposable directories
 for artifact tests; never generate into the live dotfiles checkout. Preserve the
-input, decision transcript, ordered write list, final contents, and evaluator
+input, final report text and tool-call log, ordered write list, final contents, and evaluator
 result. A textual simulation is evidence of instruction interpretation only.
 
 ## Fixtures and assertions
