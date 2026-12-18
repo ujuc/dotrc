@@ -232,7 +232,7 @@ instructions.
 - Audit, scope, surgical edits → [update-mode.md](references/update-mode.md)
 - Every line this run writes or changes (Stages 3–4; Stage 4 rejects violations there) → `[W]` phrasing in [model-prompting-guides.md](references/model-prompting-guides.md), C1–C4 placement in [context-engineering-claude5.md](references/context-engineering-claude5.md), T1 testing in [tdd-agent-loop.md](references/tdd-agent-loop.md)
 - Per-file writing rules → [stage3-generator.md](references/stage3-generator.md) and the rulebooks [roles/writer.md](references/roles/writer.md) lists
-- How Codex, omp and pi load AGENTS.md, and the AGENTS.md standard → [agents-md-best-practices.md](references/agents-md-best-practices.md)
+- How Codex and pi load AGENTS.md, and the AGENTS.md standard → [agents-md-best-practices.md](references/agents-md-best-practices.md)
 - Repair loop, final check → [stage4-verifier.md](references/stage4-verifier.md)
 - Safety governance for autonomous-agent projects, only when relevant → [entry-router-guidelines.md](references/entry-router-guidelines.md)
 - Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed; never substitute the live `~/.claude/SOUL.md`
