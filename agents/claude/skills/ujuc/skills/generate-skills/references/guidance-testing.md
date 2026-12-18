@@ -70,8 +70,7 @@ Run this before full scenarios, for guidance meant to change behavior.
 1. Use one fresh context per sample, with the whole skill as context and a task
    that tempts the failure.
 2. Always run a no-guidance control. If the control does not show the failure,
-   stop: there is nothing to fix. With Waza, the control is a scratch copy of the
-   suite with `inject_skill_body: false`; compare trial pass rates.
+   stop: there is nothing to fix.
 3. Run at least five repetitions per variant.
 4. Read every flagged match. Echoes of the template and quoted counter-examples
    pass as hits.

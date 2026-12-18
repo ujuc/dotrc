@@ -60,8 +60,9 @@ on `/ujuc:generate-agent-docs` only if false triggers become a problem.
    an audit with no change requested has an empty write set.
    Fail: unrelated document generation triggered by reviewing this skill.
 
-Artifact tests and decision probes belong to the checked-in evaluation suite.
-Mock keyword results are not evidence for any filesystem property.
+Artifact tests and decision cases belong to the checked-in behavior cases
+(`~/.claude/evals/generate-agent-docs/behavior-cases.md`).
+Keyword-only results are not evidence for any filesystem property.
 
 When updating this skill, re-sync [SOUL.md](SOUL.md) from the Agent Identity in
 `~/.claude/AGENTS.global.md` (last synced 2026-12-07).

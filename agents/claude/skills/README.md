@@ -2,8 +2,6 @@
 
 이 디렉토리는 Claude Code 자체 스킬을 담는다.
 
-`waza`는 Microsoft waza CLI의 유일한 호출 지점(`ujuc/skills/waza/scripts/waza-run.sh`)이며 `generate-skills`·`skill-improver`가 스킬 평가·회귀 확인에 사용한다.
-
 ## 모델 선택
 
 각 스킬 본문과 역할 파일에 작업별 권장 수준과 상향 조건을 둔다.
@@ -25,13 +23,12 @@
 실제 모델은 사용자 선택과 호스트의 지원·허용 범위 안에서 지정한다. 전환할 수
 없으면 권장 모델과 현재 실행 상태를 구분해 알린다. `model` 생략에 따른 상속은
 실행상의 대체 수단이며 역할별 추천을 대신하지 않는다. 독립 검토는 별도 문맥으로
-확보하고, Waza처럼 특정 모델을 실행 대상으로 삼는 설정은 별도로 유지한다.
+확보한다.
 
 ## 워크플로우 색인
 
 ```
 [스킬 정비]     로컬 세션 기록 → skill-improver → generate-skills
-                (waza: 평가 스위트 baseline/after 회귀 확인)
                 skill-improver(diet-recommended) → generate-skills 다이어트 모드
                 (skill-diet eval: before/after/none을 실제 에이전트로 측정)
 [스킬 생성]     generate-skills(Create) → skill-diet:skill-diet 레벨 점검

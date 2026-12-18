@@ -237,4 +237,4 @@ instructions.
 - Safety governance for autonomous-agent projects, only when relevant → [entry-router-guidelines.md](references/entry-router-guidelines.md)
 - Identity content, only when requested → [SOUL.md](references/SOUL.md), a static seed; never substitute the live `~/.claude/SOUL.md`
 - An audit of a repository with no change policy that finds lines kept only for one model's behavior → [change-reasons.md](references/change-reasons.md), an optional lens worth one report line
-- Maintaining or evaluating this skill (skill-improver, waza, autoresearch) → [eval-criteria.md](references/eval-criteria.md).
+- Maintaining or evaluating this skill (skill-improver, autoresearch) → [eval-criteria.md](references/eval-criteria.md).

@@ -40,4 +40,4 @@ no recursive controller invocation and no periodic full sweep. Optional missing
 integration remains disclosed and is not counted as behavior PASS.
 
 Inspect all source references after changes to section names or writer roles.
-Structural validation and existing keyword suites cannot establish these decisions.
+Structural validation cannot establish these decisions.

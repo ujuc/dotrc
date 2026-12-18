@@ -1,6 +1,6 @@
 ---
 name: generate-skills
-description: "Claude 스킬을 생성하거나 기존 스킬의 구조·frontmatter를 최신 spec에 맞게 업데이트하며, skill-diet 기준의 다이어트를 실행한다. 스킬 만들어줘, 스킬 생성해줘, 새 스킬 추가, 스킬 업데이트, 스킬 수정, 스킬 갱신, 스킬 최신화, 스킬 다이어트, create a skill, update skill, refresh skill, skill diet, generate-skills, /ujuc:generate-skills 요청 시 사용한다. 세션 실패 근거의 자동 개선은 skill-improver, eval 실행은 waza, 한두 줄 편집만 skill-diet:skill-diet가 맡고, 스킬 다이어트 요청은 이 스킬로 시작해 skill-diet 절차를 적용한다."
+description: "Claude 스킬을 생성하거나 기존 스킬의 구조·frontmatter를 최신 spec에 맞게 업데이트하며, skill-diet 기준의 다이어트를 실행한다. 스킬 만들어줘, 스킬 생성해줘, 새 스킬 추가, 스킬 업데이트, 스킬 수정, 스킬 갱신, 스킬 최신화, 스킬 다이어트, create a skill, update skill, refresh skill, skill diet, generate-skills, /ujuc:generate-skills 요청 시 사용한다. 세션 실패 근거의 자동 개선은 skill-improver, 한두 줄 편집만 skill-diet:skill-diet가 맡고, 스킬 다이어트 요청은 이 스킬로 시작해 skill-diet 절차를 적용한다."
 argument-hint: "[skill-name]"
 allowed-tools: Bash(printenv DOTRCDIR), Bash(printenv XDG_CONFIG_HOME), Bash(printenv HOME)
 ---
@@ -112,8 +112,7 @@ bash <GS>/superpowers-upstream check           # one advisory line for guidance-
 
 ## Step 0: Upstream and spec freshness
 
-This skill stays the authoring controller (Rust validator, Waza
-integration). Ideas from Superpowers live in
+This skill stays the authoring controller (Rust validator). Ideas from Superpowers live in
 [guidance testing](references/guidance-testing.md); never hand control
 to another skill-generation workflow.
 
@@ -151,10 +150,10 @@ Before editing or drafting, classify the target as discipline, technique,
 pattern or reference, and run the smallest scenario that exposes the gap
 without the new guidance: three pressure scenarios for a discipline skill,
 otherwise one application or retrieval scenario. For an update the unchanged
-skill is the baseline. Keep the prompts and observed result for Step 5, and pick the guidance
-form from that failure ([guidance testing](references/guidance-testing.md)). With
-Waza usable on an existing skill, freeze the suite, then persist this
-baseline with `--trials 3` ([Waza suites](references/eval-guide.md#waza-suites)).
+skill is the baseline, and the scenarios include the cases in
+`<dotrc>/agents/claude/evals/<skill>/behavior-cases.md` that cover the rule being changed, when that file exists.
+Keep the prompts and observed result for Step 5, and pick the guidance
+form from that failure ([guidance testing](references/guidance-testing.md)).
 If the baseline passes, do not invent a failure; a reproduced contradiction
 justifies only its scoped correction.
 
@@ -229,16 +228,11 @@ Without the tool, read its SKILL.md and report the missing invocation. A full
 diet stays a separate Diet-mode request.
 
 **Behavior evaluation**: write 3–6 binary checks under `## Eval Criteria` or in
-`evals.md` ([eval guide](references/eval-guide.md)). Rerun the exact baseline
-scenarios and any tests that assert the skill's text on the candidate, recording
-each evidence level separately. Purely mechanical corrections may mark behavior
+`evals.md` ([eval guide](references/eval-guide.md)). On the candidate, rerun the
+exact baseline scenarios in fresh-context subagents and any tests that assert the
+skill's text, recording each evidence level separately; a diet's evidence is its
+skill-diet-eval run from Diet mode. Purely mechanical corrections may mark behavior
 SKIP with structural evidence.
-
-**Waza**: when usable, run the candidate beside the baseline. All Waza operations
-go through the [`waza` skill](../waza/SKILL.md) launcher `../waza/scripts/waza-run.sh`;
-never call the `waza` CLI directly. Follow [Waza suites](references/eval-guide.md#waza-suites)
-and keep the baseline/candidate JSON paths. Without Waza,
-use fresh-context subagent scenarios and report that Waza did not persist the evidence.
 
 **Independent review**: when the skill ships `references/` or `scripts/` and the
 user did not ask for a quick build, dispatch the blind reviewer in
@@ -282,6 +276,6 @@ Use these binary checks with the evidence statuses above.
 - Degrees of freedom, flowcharts, gotchas, config, hooks, completion criteria → [design-principles.md](references/design-principles.md)
 - Workload profile, worker `model`/`effort` → [model-selection.md](references/model-selection.md)
 - Explore or reviewer subagents → [subagent-guidelines.md](references/subagent-guidelines.md)
-- Eval criteria and Waza suites → [eval-guide.md](references/eval-guide.md)
+- Eval criteria → [eval-guide.md](references/eval-guide.md)
 - Choosing a guidance form, wording micro-tests, pressure scenarios → [guidance-testing.md](references/guidance-testing.md)
 - Editing an existing skill, sizing it, or teaching a tool → [skill-diet](../../../skill-diet/skills/skill-diet/SKILL.md), [tool skills](../../../skill-diet/skills/skill-diet/references/tool-skills.md)

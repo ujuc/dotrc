@@ -46,7 +46,7 @@ How:
 
 Refs #12
 
-Checks: waza 3회 1.000 (고정 입력 재생)
+Checks: validate-skill 통과
 ```
 
 ## Maintenance

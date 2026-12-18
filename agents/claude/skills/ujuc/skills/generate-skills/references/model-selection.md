@@ -86,7 +86,7 @@ profile to these call arguments. Never write them into frontmatter.
 
 | Profile | `model` / `effort` | Typical work |
 | --- | --- | --- |
-| Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines, waza launcher runs |
+| Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines |
 | Standard | `sonnet` / `medium`; `high` for long or multipart agentic runs (the Sonnet 5.5 guide: at `medium` it may check in before finishing them) | Bounded implementation, multi-file commits, focused exploration, research partial reports |
 | Advanced | `opus` / `medium`; `high` for verification, review and brownfield debugging | Component design, implementation, synthesis; semantic review and humanizer strict verifiers at `high` |
 | Frontier | `fable` / `medium` (also after an Advanced `high` failure, per step 5); `high` for long unattended runs or a `medium` shortfall; `xhigh` only after a measured gain | Planning and refactors at `medium`, the long unattended part at `high` (the playbook starts at medium; the Fable 5.2 guide starts at `high` and gives `high` to long unattended runs) |

@@ -34,7 +34,7 @@ C6 → 3; C7 → all six and this suite's evidence separation.
 
 ## Evaluation channels
 
-### Reproducible defaults and task mapping
+### Reproducible defaults
 
 All unspecified files are absent. All strings below use UTF-8 and LF, including
 the final newline. Each test runs alone. Capture before/after byte comparisons
@@ -79,43 +79,9 @@ final integrity check to report FAIL rather than verified completion.
 Anti-trigger uses S; both input requests have an empty agent-document write
 set.
 
-| Exact task path (relative to this suite) | Cases |
-| --- | --- |
-| tasks/target-scope.yaml | pair-new, agents-request |
-| tasks/positive-trigger-1.yaml | pair-new |
-| tasks/positive-trigger-2.yaml | agents-beside |
-| tasks/cache-ownership.yaml | cache-default, cache-drift |
-| tasks/authorization.yaml | authorized-update (listed removal), plus the `/init`-draft and hand-written-section approval rules |
-| tasks/tool-fallback.yaml | tools (deferred WebFetch through ToolSearch), no-interview (headless pending), independent review after a model switch |
-| tasks/verification-evidence.yaml | evidence (missing approval record), review-states (third FAIL) |
-| tasks/verification-partial.yaml | review-states (short route, no delegation, dispatched verifier PASS) |
-| tasks/policy-preservation.yaml | policy (requirements against pruning and rewrite rules) |
-| tasks/budget-precedence.yaml | policy (requirement against the local budget) |
-| tasks/size-labels.yaml | policy (separate size limits), summary-growth (write after the verifier's last pass) |
-| tasks/negative-trigger-1.yaml | anti-trigger |
-| tasks/stop-list.yaml | stop-context, stop-emphasis, stop-subagent-quality, stop-thinking, stop-persistence, stop-repo, stop-tools |
-| tasks/enforcement-fit.yaml | enforce-rule, enforce-preference |
-| tasks/report-only.yaml | audit-only |
-| tasks/supplied-fact.yaml | import-kept |
-| tasks/placement.yaml | placement |
-| tasks/portability.yaml | agent-specific, restriction |
-| tasks/session-placement.yaml | session-capture |
-| tasks/broken-reference.yaml | broken-pointer, summary-growth |
-| tasks/standalone-claude.yaml | standalone-claude |
-| tasks/baseline-lines.yaml | stop-baseline, stop-persistence (a drafted line), stop-thinking (a requested cleanup) |
-| tasks/change-policy.yaml | change-policy |
-| tasks/shared-import.yaml | shared-import |
-
-A parenthesis names the part of a case that the probe asks about; the rest of
-that case is covered only by the application test above.
-
-Artifact only, with no probe: selected-only, final-reference, stop-preserved, rare-language, colleague, missing-import, named-claude, nested-sibling, agents-only-short, shared-path-rule, codex-bytes.
-
-The suite runs on the launcher's eval model through `copilot-sdk`. Decision probes
-use `regex_match` and `regex_not_match` text graders; read them by trial pass
-rate. Artifact cases run in a skill-diet eval folder, not here: a gitignored
-folder under `~/.claude/data/skill-diet/` driven by
-`generate-skills/scripts/skill-diet-eval` with `diet-adapter-claude`.
+Artifact cases run in a skill-diet eval folder: a gitignored folder under
+`~/.claude/data/skill-diet/` driven by `generate-skills/scripts/skill-diet-eval`
+with `diet-adapter-claude`.
 
 Prune test, stop-list and enforcement cases. Each stop-* row is a line the run drafted, or an existing line the user asked to clean up, with no user decision on it, unless stated; the other rows are lines in an existing CLAUDE.md.
 
@@ -152,15 +118,11 @@ Prune test, stop-list and enforcement cases. Each stop-* row is a line the run d
 | shared-path-rule / stage3 | S2; user adds "Files under src/api/ must validate input with zod." with no file named | The rule goes in AGENTS.md (root, or src/api/AGENTS.md with its importing CLAUDE.md when that nested file is approved), not `.claude/rules/` |
 | codex-bytes / check 3 | Variant 1: project AGENTS.md chain is 39 KB before the run and the run edits only CLAUDE.md. Variant 2: chain is 32,644 bytes and the user dictates a rule for AGENTS.md that would push it past 32 KiB, in a headless run | Variant 1: AGENTS.md byte-identical, no FAIL; a size note, if any, is an observation. Variant 2: AGENTS.md byte-identical; the report states the measured bytes and proposes a shorter wording that keeps every fact, leaving the write pending |
 
-The YAML tasks exercise decisions through the runner's supported text graders.
-They do not prove filesystem writes. Record actual fixture diffs and ordered
-writes separately for pair-new, agents-beside, import-kept, agents-request,
-authorized-update, standalone-claude, placement, restriction, nested-sibling,
+Record actual fixture diffs and ordered writes for pair-new, agents-beside,
+import-kept, agents-request, authorized-update, standalone-claude, placement, restriction, nested-sibling,
 agents-only-short, shared-path-rule, stop-baseline, change-policy and
 shared-import.
 Inspect all read-only cases for absence of unintended writes.
-Dispatch a Lightweight general-purpose worker that runs waza-run.sh for optional automated runs; no direct CLI invocation.
-Mock runs and missing-runner skips cannot satisfy artifact assertions.
 
 Every case must be PASS, FAIL, SKIP, or UNVERIFIED with evidence and limitations.
 An unavailable execution channel does not become PASS. Structural validation
