@@ -4,7 +4,7 @@ source_urls:
   - https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
 last_upstream_check: 2026-12-18
 source_sha256:
-  https://agents.md/: 2750e86c76bdfce04a03138ac9ed728efdccd50723c01ed1afa2120c8e23f295
+  https://agents.md/: cdcf987ef13ca52737b349d1a77b645ab171774e50e681d08ea3415888c7a29d
   https://learn.chatgpt.com/docs/agent-configuration/agents-md.md: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
 ---
 
