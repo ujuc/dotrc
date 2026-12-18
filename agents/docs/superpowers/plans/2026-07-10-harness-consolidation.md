@@ -227,7 +227,6 @@ pointers — this rule covers the rest.)
 - `agents/<name>.md` — custom subagents dispatched by skills and the Agent tool
 - `hooks/*.sh` — executable hook scripts wired via `settings.json`
 - `output-styles/*.md` — custom output styles referenced by `settings.json`
-- `evals/<skill>/` — waza evaluation suites (run only via the `waza-runner` agent)
 - `settings.json` — permissions, hooks, env vars
 - `../rules/AGENTS.md` — shared cross-agent guidance (imported above; also symlinked
   into Codex/Amp) — keep self-contained and in sync with `../rules/SOUL.md`

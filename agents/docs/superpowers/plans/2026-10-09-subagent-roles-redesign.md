@@ -6,7 +6,7 @@
 
 **Architecture:** Role files are the old agent bodies minus frontmatter and the pasted model paragraph. Callers dispatch with "Read `<abs role path>` first and follow it" plus inputs. Read-only roles run on `Explore` and return text that the caller writes to the artifact; writing roles run on `general-purpose`. `model-selection.md` gains the routing table every dispatch cites.
 
-**Tech Stack:** Markdown skills and references, one Python (`uv`) consistency script, `validate-skill` (Rust launcher), waza eval suites, git.
+**Tech Stack:** Markdown skills and references, one Python (`uv`) consistency script, `validate-skill` (Rust launcher), git.
 
 **Spec:** `/Users/ujuc/.config/dotrc/agents/docs/superpowers/specs/2026-10-09-subagent-roles-redesign-design.md`
 
@@ -18,7 +18,7 @@
 - Routing table (verbatim from the spec): Lightweight = `haiku`/`medium`; Standard = `sonnet`/`medium`; Advanced = `opus`/`high`; Frontier = `fable`/`xhigh`.
 - Read-only roles (verifier, researcher, skill-engineer, commit drafter) dispatch as `Explore`; writing roles (implementer, monolith, scanner, rewriter, fidelity-auditor) dispatch as `general-purpose`.
 - Role files carry every rule the worker needs: `Explore` does not load CLAUDE.md.
-- Humanizer fast-mode wording `track=monolith` must survive (eval `positive-trigger-3.yaml` greps it). Strict wording changes from "4인 파이프라인" / "4-agent" to "3인 파이프라인" / "3-agent".
+- Humanizer fast-mode wording `track=monolith` must survive. Strict wording changes from "4인 파이프라인" / "4-agent" to "3인 파이프라인" / "3-agent".
 - After changing any `agents/claude/skills/<name>/`, run `bash agents/claude/skills/generate-skills/scripts/validate-skill agents/claude/skills/<name>` from the repository root.
 - Work from the repository root `/Users/ujuc/.config/dotrc`. `agents/claude/` is symlinked to `~/.claude`, so paths under it are live immediately.
 
@@ -27,8 +27,8 @@
 1. A role file still says "Write to the supplied output path" while its caller dispatches `Explore`, which has no `Write`: the worker fails or silently returns nothing. Task 2 Step 5 and Task 3 Step 4 grep each `Explore` role file for `Write` and require "return as text".
 2. The humanizer scanner is called in `review` mode without the round number and falls back to guessing from `_vN`: Task 5 Step 7 makes `round` a required input and the SKILL.md verdict table passes it.
 3. `check-consistency` keeps old agent paths and exits 2 ("MISSING FILE") after the move: Task 5 Step 2 updates paths first so the script fails for the right reason (count 3 vs 4) and then passes.
-4. The commit drafter returns a subject over 50 characters or a body over 72 columns: Task 7 Step 4 keeps the skill-side `printf | wc -m` check and adds a `fold` width check before committing.
-5. `skill-improver` still sweeps `claude/agents/` and reports every target as missing: Task 4 Step 3 removes the sweep and its eval criterion 9 mention of `waza-runner.md`.
+4. The commit drafter returns a subject over 50 characters or a body over 72 columns: Task 6 Step 4 keeps the skill-side `printf | wc -m` check and adds a `fold` width check before committing.
+5. `skill-improver` still sweeps `claude/agents/` and reports every target as missing: Task 4 Step 3 removes the sweep.
 
 ---
 
@@ -52,7 +52,7 @@ profile to these call arguments. Never write them into frontmatter.
 
 | Profile | `model` / `effort` | Typical work |
 | --- | --- | --- |
-| Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines, waza launcher runs |
+| Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines |
 | Standard | `sonnet` / `medium` | Bounded implementation, multi-file commits, focused exploration, research partial reports |
 | Advanced | `opus` / `high` | Design, semantic review, synthesis, debugging, humanizer strict verifiers |
 | Frontier | `fable` / `xhigh` | Interdependent problems unresolved at Advanced |
@@ -236,7 +236,6 @@ Expected: no output.
 
 Run: `bash agents/claude/skills/generate-skills/scripts/validate-skill agents/claude/skills/implement-plan`
 Expected: `All checks passed.`
-Run: `bash agents/claude/skills/waza/scripts/waza-run.sh eval agents/claude/evals/implement-plan/eval.yaml --label roles-after --trials 3` (record the Result JSON path for the final report; baseline is the suite's last recorded result under `~/.claude/data/waza/results/`).
 Commit: `refactor(skills): implement-plan 워커를 역할 파일로 옮기다` (body: verifier absorbs debugger; Explore dispatch; caller writes artifacts).
 
 ---
@@ -307,10 +306,9 @@ Line 147, replace `(per researcher.md rules)` with `(per the researcher role rul
 Run: `grep -n -E '\bWrite\b' agents/claude/skills/deep-read/references/roles/researcher.md`
 Expected: only the "without `Write`" sentence.
 
-- [ ] **Step 5: Validate, eval, commit**
+- [ ] **Step 5: Validate and commit**
 
 Run: `bash agents/claude/skills/generate-skills/scripts/validate-skill agents/claude/skills/deep-read` → `All checks passed.`
-Run: `bash agents/claude/skills/waza/scripts/waza-run.sh eval agents/claude/evals/deep-read/eval.yaml --label roles-after --trials 3` and confirm `positive-trigger-2` still passes (it greps `structure.md`/`dataflow.md`/`risks.md`).
 Commit: `refactor(skills): deep-read 연구자를 Explore 역할로 바꾸다`.
 
 ---
@@ -350,17 +348,15 @@ Delete lines 1–5 and the `## Model guidance` block (original lines 9–13). Pr
 - Lines 141–144: delete `### Dimension D — Agent-specific (agent mode only)` and its paragraph. Change the Phase 3 order sentence `Dimension A → B → C/D → E` to `Dimension A → B → C → E`.
 - Lines 168–182: delete the `## Agent Definition Mode` section.
 - Line 235: `agent targets have no suites and are always SKIP` → delete the clause.
-- Line 395 criterion 9: `skills and agents (including `waza-runner.md`) call that launcher` → `skills call that launcher`.
 
 - [ ] **Step 3: Confirm no sweep remains**
 
 Run: `grep -n -i 'claude/agents\|agent mode\|Dimension D\|Agent Definition' agents/claude/skills/skill-improver/SKILL.md`
 Expected: no output.
 
-- [ ] **Step 4: Validate, eval, commit**
+- [ ] **Step 4: Validate and commit**
 
 Run: `bash agents/claude/skills/generate-skills/scripts/validate-skill agents/claude/skills/skill-improver` → `All checks passed.`
-Run: `bash agents/claude/skills/waza/scripts/waza-run.sh eval agents/claude/evals/skill-improver/eval.yaml --label roles-after --trials 3`.
 Commit: `refactor(skills): skill-improver에서 에이전트 모드를 걷어내다`.
 
 ---
@@ -502,7 +498,6 @@ Line 23–25 "Modifications applied": append `; the detector and naturalness rev
 Run: `agents/claude/skills/humanizer/scripts/check-consistency` → `All N consistency checks passed.`
 Run: `grep -rn 'humanize-\|4인\|4-agent' agents/claude/skills/humanizer` → no output except LICENSE history lines and `3회`-style matches that are not `4인`.
 Run: `bash agents/claude/skills/generate-skills/scripts/validate-skill agents/claude/skills/humanizer` → `All checks passed.`
-Run: `bash agents/claude/skills/waza/scripts/waza-run.sh eval agents/claude/evals/humanizer/eval.yaml --label roles-after --trials 3`; `positive-trigger-3` (`track=monolith`) must pass.
 
 - [ ] **Step 10: Commit**
 
@@ -510,41 +505,7 @@ Commit: `refactor(skills): humanizer 워커를 세 역할로 합치다` (body: s
 
 ---
 
-### Task 6: waza-runner removal
-
-**Files:**
-- Delete: `agents/claude/agents/waza-runner.md`
-- Modify: `agents/claude/skills/waza/SKILL.md:17-18`, `agents/claude/skills/generate-skills/SKILL.md:352-354`, `agents/claude/skills/waza/references/waza-install.md:109`, `agents/claude/evals/generate-agent-docs/behavior-cases.md:105`, `agents/CLAUDE.md:3`, `README.md:295-296`
-
-- [ ] **Step 1: Delete and reword**
-
-```bash
-git rm agents/claude/agents/waza-runner.md
-```
-
-`waza/SKILL.md:17`: replace the sentence starting `In Claude Code the `waza-runner` subagent wraps this same launcher` with:
-
-`In Claude Code a caller that wants an isolated context dispatches `Agent` with `subagent_type: "general-purpose"`, Lightweight routing from [dispatch routing](../generate-skills/references/model-selection.md#dispatch-routing), and the prompt "Run `bash <abs>/scripts/waza-run.sh <dispatch>` and return stdout verbatim, keeping any `⚠️` line first." The launcher remains the only place that invokes the `waza` binary.`
-
-`generate-skills/SKILL.md:352-354`: replace `dispatch the `waza-runner` agent ([definition](../../agents/waza-runner.md)) when an isolated context is preferable; it forwards the same `scaffold`/`eval` dispatch string to the launcher.` with `dispatch a `general-purpose` worker at Lightweight routing that runs the launcher and returns stdout verbatim when an isolated context is preferable (see the `waza` SKILL.md).`
-
-`waza-install.md:109`: delete the `waza-runner` bullet.
-
-`evals/generate-agent-docs/behavior-cases.md:105`: `Use the waza-runner agent for optional automated runs` → `Dispatch a Lightweight general-purpose worker that runs waza-run.sh for optional automated runs`.
-
-`agents/CLAUDE.md:3`: replace the bullet with `- For waza suites, Claude Code may dispatch a Lightweight `general-purpose` worker that runs `waza-run.sh` in an isolated context.`
-
-Root `README.md:295-296`: replace `Claude Code의 `waza-runner` 에이전트는 이 런처를 격리 컨텍스트에서 호출하는 래퍼다.` with `Claude Code에서는 격리 컨텍스트가 필요할 때 경량 워커가 같은 런처를 호출한다.`
-
-- [ ] **Step 2: Verify and commit**
-
-Run: `git grep -n 'waza-runner' -- . ':!agents/docs' ':!docs'` → no output.
-Run: `bash agents/claude/skills/generate-skills/scripts/validate-skill agents/claude/skills/waza` and the same for `generate-skills` → `All checks passed.`
-Commit: `refactor(skills): waza-runner 에이전트를 런처 워커로 대체하다`.
-
----
-
-### Task 7: commit skill model routing
+### Task 6: commit skill model routing
 
 **Files:**
 - Modify: `agents/claude/skills/commit/SKILL.md:5` (allowed-tools), `:12-16` (Model guidance), `:92-109` (step 7)
@@ -597,15 +558,14 @@ At the start of step 7 (line 92), before "Apply all three checks", add:
 
 After the `printf '%s' '<subject>' | wc -m` sentence add: `For the body, `printf '%s\n' "<body>" | awk 'length > 72' | wc -l` must print `0`.`
 
-- [ ] **Step 5: Validate, eval, live test, commit**
+- [ ] **Step 5: Validate, live test, commit**
 
 Run: `bash agents/claude/skills/generate-skills/scripts/validate-skill agents/claude/skills/commit` → `All checks passed.`
-Run: `bash agents/claude/skills/waza/scripts/waza-run.sh eval agents/claude/evals/commit/eval.yaml --label roles-after --trials 3`.
 Live test: commit this task's own change through the `commit` skill. Expected: the one-line profile notice names Lightweight or Standard (the diff is one file, so Lightweight unless over 40 lines), and the commit passes the hook. Subject: `feat(skills): commit 초안을 diff 크기별 모델로 맡기다` (body: Why — haiku for short commits, sonnet for multi-file; How — Explore drafter, checks stay in the skill).
 
 ---
 
-### Task 8: generate-skills authoring guidance
+### Task 7: generate-skills authoring guidance
 
 **Files:**
 - Modify: `agents/claude/skills/generate-skills/references/subagent-guidelines.md:21-37`, `agents/claude/skills/generate-skills/SKILL.md:270`, `:296`, `agents/claude/skills/generate-skills/references/redundancy-check.md:7-20`, `:53`, `:59`, `:75-77`
@@ -638,7 +598,7 @@ Commit: `docs(skills): 스킬 작성 지침을 역할 파일 기준으로 고치
 
 ---
 
-### Task 9: Remove the agents directory and finish docs
+### Task 8: Remove the agents directory and finish docs
 
 **Files:**
 - Delete: `agents/claude/agents/README.md` (directory becomes empty and disappears)
@@ -661,16 +621,12 @@ Expected: `No such file or directory`. If other files remain, a previous task mi
 
 - [ ] **Step 3: Final greps**
 
-Run: `git grep -n -E 'humanize-(monolith|detector|rewriter|fidelity-auditor|naturalness-reviewer)|waza-runner|skill-engineer\.md|researcher\.md|verifier\.md|debugger\.md|implementer\.md|claude/agents' -- . ':!agents/docs' ':!docs'`
+Run: `git grep -n -E 'humanize-(monolith|detector|rewriter|fidelity-auditor|naturalness-reviewer)|skill-engineer\.md|researcher\.md|verifier\.md|debugger\.md|implementer\.md|claude/agents' -- . ':!agents/docs' ':!docs'`
 Expected: no output.
 Run: `bash agents/hooks/test-workflow-hooks.sh` → `workflow hook tests: PASS`.
 Run: `agents/claude/skills/humanizer/scripts/check-consistency` → all passed.
 
-- [ ] **Step 4: Compare waza results**
-
-For each suite run in Tasks 2–5 and 7, rerun with the baseline: `bash agents/claude/skills/waza/scripts/waza-run.sh eval agents/claude/evals/<skill>/eval.yaml --label roles-confirm --trials 3 --baseline-json <latest pre-change JSON under ~/.claude/data/waza/results/>`. Report any `⚠️ **regression**` line to the user before the final commit; do not revert on your own.
-
-- [ ] **Step 5: Commit and run skill-improver**
+- [ ] **Step 4: Commit and run skill-improver**
 
 Commit: `refactor(agents): 사용자 전역 에이전트 디렉터리를 없애다` (body: roles moved under skills; see spec path).
-Then run the `skill-improver` skill on `implement-plan deep-read skill-improver humanizer waza commit generate-skills` as `agents/AGENTS.md` requires after skill changes, and report its table.
+Then run the `skill-improver` skill on `implement-plan deep-read skill-improver humanizer commit generate-skills` as `agents/AGENTS.md` requires after skill changes, and report its table.

@@ -6,7 +6,7 @@ Date: 2026-09-05
 
 Read-only analysis of the unchanged `generate-skills` and `skill-improver`
 instructions. The only write is this requested baseline record. No target skill,
-maintenance sweep, validator, Waza runner, session collector, or cache update was
+maintenance sweep, validator, session collector, or cache update was
 executed. This is a fresh reader's scenario response and source inspection, not
 an observed end-to-end tool execution. Existing unrelated working-tree changes
 were preserved.

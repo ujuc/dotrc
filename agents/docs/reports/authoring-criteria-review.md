@@ -3,7 +3,7 @@
 Scope: generate-skills and skill-improver, their changed references, and the
 exact A–D and self-maintenance inputs in both behavior-cases.md files.
 Evidence: fresh-reader decision replay and source inspection; no live maintenance,
-target-pipeline invocation, SDK/Waza run, project fixture write, or timestamp write.
+target-pipeline invocation, SDK run, project fixture write, or timestamp write.
 
 ## Decisions recorded before baseline inspection
 

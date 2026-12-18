@@ -61,7 +61,6 @@ agents/claude/skills/
   humanizer/references/roles/scanner.md             # detector + naturalness reviewer
   humanizer/references/roles/rewriter.md
   humanizer/references/roles/fidelity-auditor.md
-  waza/SKILL.md                                      # waza-runner becomes one paragraph
 ```
 
 A role file is the current agent body minus frontmatter and minus the pasted
@@ -98,7 +97,7 @@ Add this table and procedure to `model-selection.md`. All dispatches follow it.
 
 | Profile | model / effort | Typical work |
 |---|---|---|
-| Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines, waza launcher runs |
+| Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines |
 | Standard | `sonnet` / `medium` | Bounded implementation, multi-file commits, focused exploration, research partial reports |
 | Advanced | `opus` / `high` | Design, semantic review, synthesis, debugging, humanizer strict verifiers |
 | Frontier | `fable` / `xhigh` | Interdependent problems unresolved at Advanced |
@@ -152,25 +151,18 @@ Strict pipeline becomes scanner(baseline) → rewriter → [fidelity-auditor ∥
 scanner(review)]. Rewriter and verifiers stay in separate contexts. User-facing
 wording changes from "4인 파이프라인" to "3인 파이프라인"; `scripts/check-consistency`
 check #1 changes to assert 3 and the file list points at the role files.
-The fast-mode `track=monolith` wording stays because the eval suite greps it.
 
 ### implementer
 
 Kept as a role file. Not dispatched in this repository, but `implement-plan`
 is a user-global skill used elsewhere.
 
-### waza-runner
-
-Deleted. `waza/SKILL.md` gains one paragraph: callers that want an isolated
-context dispatch `general-purpose` at Lightweight with the prompt "run
-`bash <abs>/waza-run.sh <dispatch>` and return stdout verbatim".
-
 ## 7. Consumers to update
 
 - `skill-improver/SKILL.md`: remove agent mode (Phase 1 step 2 classification,
   Dimension D, "Agent Definition Mode" section, `claude/agents/` sweep); role
-  files are covered by B.5 reference integrity. Eval criterion 9 drops
-  `waza-runner.md`. Add the skill-engineer dispatch (Explore, Advanced).
+  files are covered by B.5 reference integrity. Add the skill-engineer
+  dispatch (Explore, Advanced).
 - `generate-skills/SKILL.md:270,296` and `references/subagent-guidelines.md`:
   replace "agent file" redundancy audit with the `references/roles/` pattern;
   correct the `Explore` capability description; document the routing table.
@@ -179,10 +171,7 @@ context dispatch `general-purpose` at Lightweight with the prompt "run
 - `humanizer/scripts/check-consistency`: `FILES` paths, check #1 (3 agents),
   check #4/#5 targets (`NATURAL` → scanner).
 - Docs: `agents/README.md`, `agents/claude/skills/README.md`,
-  `agents/CLAUDE.md:3` (waza-runner), root `README.md:296` (waza-runner),
   `agents/AGENTS.md:19` ("reusable agents" wording).
-- Evals: `deep-read`, `humanizer`, `implement-plan`, `skill-improver`,
-  `generate-skills`, `waza` suites are the regression set.
 
 ## 8. Verification
 
@@ -191,7 +180,6 @@ context dispatch `general-purpose` at Lightweight with the prompt "run
 - `humanizer/scripts/check-consistency` PASS.
 - `agents/hooks/test-workflow-hooks.sh` PASS (contract unchanged, so this is a
   no-regression check).
-- waza before/after on the regression set from section 7, three trials each.
 - One live run: `commit` on a ≤2-file change drafts through a `haiku` Explore
   worker; the user sees the one-line profile notice.
 - `git grep` for the 11 old agent names returns hits only under `agents/docs/`

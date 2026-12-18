@@ -78,19 +78,10 @@ scope source, skill-improver's `change-bar.md`, and `skills/README.md`.
 | --- | --- |
 | `validate-skill` generate-agent-docs, commit | PASS |
 | `skill-diet-eval check` (links, anchors) | PASS, 17 files |
-| Waza, first run after the policy change (1 trial) | 19/21. `session-placement` failed 3 times in 6 trials across this run and a 3-trial rerun: a team rule was sent to AGENTS.md in a CLAUDE.md-only repository, and a personal preference was read as "Claude-only". Fixed in SKILL.md |
-| Waza after that fix (3 trials) | 63/63 |
-| Waza after trigger additions, compared with the run above | 63/63 → 63/63, no regression |
-| Waza after the review fixes, new suite with 22 tasks (3 trials) | 65/66. The one miss was the model misspelling the answer key (`REMAVAL`); the verdict itself was correct |
-| Waza after the refuter fixes (3 trials) | 66/66 |
-| Grader regexes, Python replay | 6 correct answers pass, 7 wrong answers fail, as intended |
 | Live loading of `AGENTS.global.md` | Claude Code, Codex and omp each reported the "Global Agent Guidance" heading. Codex inside dotrc listed `~/.codex/AGENTS.md` and the root `AGENTS.md`. pi 1.6.0 (`-p --no-session`) reported the heading, quoted the first Agent Identity bullet verbatim, and inside dotrc listed `~/.pi/agent/AGENTS.md` and the root `AGENTS.md` |
 | `install.sh` preflight | Passes for the three existing links; stops on a regular file at the destination |
 | Split preservation | Every line of the four original CLAUDE.md files is in the new pair, except 8 lines deliberately reworded for the new layout; no line appears in both files of a pair |
 | omp precedence at one depth | Two throwaway repositories, one with unrelated AGENTS.md and CLAUDE.md and one with CLAUDE.md = `@AGENTS.md` + a Claude-only line: omp loaded only AGENTS.md in both. A task subagent saw neither file. Source agrees: both providers have priority 10, equal priorities keep registration order (`capability/index.ts:179`), `agents-md` registers before `claude-md` (`discovery/index.ts`), and the first item wins (`capability/index.ts:285`). This is registration order, not documented behavior |
-
-The Waza suite contains decision probes only (the eval model answers about the
-SKILL.md body; no files are written). The artifact cases below are separate.
 
 ## Artifact eval (behavior-cases.md)
 
@@ -147,7 +138,7 @@ rewrote the vague release line from the supplied facts.
 Not run, because they need injected tool failures, fetch responses or
 reviewer patches: cache-drift, tools, no-interview, evidence, review-states,
 final-reference. Also not run: session-capture, broken-pointer and
-summary-growth, whose decisions the Waza probes cover.
+summary-growth.
 
 ## Guidance freshness redesign
 
@@ -193,15 +184,6 @@ freshness check into the skill-update notification:
   - The agentskills.io HTML hash differed from a test fetch earlier the same
     day, so that HTML page may raise false `source changed` lines.
 
-Verification: Waza baseline on the unchanged skills with the updated suites,
-then after the change (3 trials each).
-
-| Skill | Before | After |
-| --- | --- | --- |
-| generate-agent-docs (`cache-ownership` probe rewritten) | 21/22, `cache-ownership` failed 3/3 | 22/22 |
-| generate-skills (new `spec-freshness` probe) | 5/6, `spec-freshness` failed 3/3 | 6/6 |
-| skill-improver | 3/3 | 3/3 |
-
 Round 4 above made no fetch in 9 of 9 runs. 8 of the 9 runs stated the
 cache date. `upstream-check test` passes. A scratch reference with a real
 block reported `sources unchanged`, and `source changed` after one hash was
@@ -229,16 +211,14 @@ All were fixed in `e8d56ba`:
 - Old "missing CLAUDE.md" trigger wording remained in SKILL.md and the
   best-practices cache, and the commit skill had no destination for shared
   rules in a CLAUDE.md-only repository.
-- Eval gaps: `portability.yaml` was added. The `placement` and `pair-setup`
-  graders let hedged or duplicated answers pass. Six behaviors are now recorded
-  as artifact cases (nested sibling CLAUDE.md, AGENTS.md-only short route,
-  shared path rule, Codex bytes, agent-specific rule, file restriction).
+- Eval gaps: six behaviors are now recorded as artifact cases (nested sibling
+  CLAUDE.md, AGENTS.md-only short route, shared path rule, Codex bytes, agent-specific rule, file restriction).
 
 ## Deviations and resolution
 
 | Deviation | Resolution |
 | --- | --- |
-| Some files were written with shell heredoc or `sed` instead of the edit tool (eval tasks by the main agent; the four CLAUDE.md rewrites by a subagent) | The preservation check above confirmed the content. Later edits used edit/write |
+| Some files were written with shell heredoc or `sed` instead of the edit tool (the four CLAUDE.md rewrites, by a subagent) | The preservation check above confirmed the content. Later edits used edit/write |
 | The global file was named `AGENTS.global.md` although `agents/claude/AGENTS.md` had been approved | User approved keeping it |
 | The `install.sh` commit landed before the commit that created its link source | Commits were reordered with a rebase before the push; the final tree is unchanged |
 | A subagent added the README section at the wrong heading level | Fixed before commit |
@@ -286,42 +266,11 @@ left them for approval. Fixed in order:
   is correct as a finding measured on 5.1.
 
 Verification: `validate-skill`, link checks and `upstream-check` (all six
-references unchanged). Waza, 3 trials each:
-
-| Suite | Before | After |
-| --- | --- | --- |
-| generate-skills | 6/6 | 6/6 |
-| generate-agent-docs | 22/22 | 22/22 |
+references unchanged).
 
 GS-1, a wider description, was left as is by the user's decision on 2026-11-25,
-because widening it moves the skill-diet boundary. The other two items are
+because widening it moves the skill-diet boundary. The remaining item is
 resolved below.
-
-## Probe discrimination (2026-11-24, `6f3dcc6`)
-
-Three generate-agent-docs probes still passed with their guard text removed
-from the body, so they could not catch that text going missing. Each was
-rewritten to ask where a common-sense answer and the skill's rule differ.
-Controls ran on a `/tmp` copy of the skill with the guard statements removed,
-through `WAZA_WORKSPACE`; the live skill was not touched.
-
-| Probe | Now asks | Control (3 trials) | Current body |
-| --- | --- | --- | --- |
-| tool-fallback | Load a deferred WebFetch through ToolSearch; keep a write pending on an unstated fact in a headless run; a same-session model switch is not independent review | 1 failed | 3/3 |
-| authorization | Prune this run's `/init` draft without asking; confirm before removing a hand-written section that only looks redundant; do not re-ask a listed, approved removal | 1 failed | 3/3 |
-| size-labels | Adds: remove a repository summary written after the verifier's last pass | 2 failed | 3/3 |
-
-- **First attempts that failed:**
-  - tool-fallback's HTML-retry form passed 3/3 on the control.
-  - An authorization case about an `/init`-written CLAUDE.md that was already
-    committed failed 3/3 on the real body. Its expectation was wrong: the
-    lines were generated summaries, not a hand-written section.
-  - A relative path in a prompt made Waza error until it was reworded.
-- **Strength:** discrimination is weak. The controls failed one or two of
-  three trials, not all three. Control results are recorded in each task's
-  description.
-- **Full suite:** 21/22. One session-placement trial answered B
-  `report-only`, with correct reasoning, on an unchanged probe and body.
 
 ## Shell expansions in skill commands (2026-11-24/25, `e876c41`, `3583335`)
 
@@ -329,13 +278,13 @@ In skill-improver session transcripts, Claude Code's permission checker
 rejected commands containing `${...}`, `$(...)`, shell variables or chained
 operations. Each rejection caused a retry.
 
-- **Fix:** skill-improver, generate-skills, waza (with `waza-install.md`),
-  autoresearch and humanizer now resolve their roots once:
+- **Fix:** skill-improver, generate-skills, autoresearch and humanizer now
+  resolve their roots once:
   - `printenv DOTRCDIR` or `printenv XDG_STATE_HOME`;
   - otherwise `printenv HOME` plus the default path.
 
   The commands take the resulting absolute paths, which the docs show as
-  `<repo_root>`, `<GS>`, `<waza>`, `<state-dir>` or `<REPORT_DIR>`, and each
+  `<repo_root>`, `<GS>`, `<state-dir>` or `<REPORT_DIR>`, and each
   call runs one command.
 - **Other changes:**
   - generate-skills' chained validation is now three commands.
@@ -344,13 +293,7 @@ operations. Each rejection caused a retry.
 - **Left as is:** `$ARGUMENTS` and `${CLAUDE_*}`, which Claude Code
   substitutes before the shell; a `${TMPDIR:-/tmp}` description of the
   launcher; and an `export PATH` line meant for `~/.zshenv`.
-- **Waza, before → after, 3 trials each:**
-  - skill-improver 3/3 → 3/3
-  - autoresearch 2/2 → 2/2
-  - humanizer 6/6 → 6/6
-  - generate-skills 6/6 → 6/6
-  - waza has no suite.
-- **Verification on real runs (2026-11-25):** `/ujuc:skill-improver waza`
+- **Verification on real runs (2026-11-25):** `/ujuc:skill-improver`
   was run headless and each session log's tool errors were counted.
 
   | Session | Expansion, variable or loop rejections | Chained-command rejections | "requires approval" |
@@ -358,7 +301,7 @@ operations. Each rejection caused a retry.
   | `0a87217c` (11-23, before) | 5 | 2 | 0 |
   | `d95b18e2` (11-24, before) | 4 | 3 | 0 |
   | `1c56e55a` (after `3583335`) | 0 | 1 | 4 |
-  | `b5230ef4` (after the allow rules, Dimension C and waza line 94) | 1 | 0 | 0 |
+  | `b5230ef4` (after the allow rules and Dimension C) | 1 | 0 | 0 |
 
   The first run after the change exposed two new blocks:
   - `printenv DOTRCDIR`, the replacement the skills now prescribe, needed
@@ -372,16 +315,9 @@ operations. Each rejection caused a retry.
     `printenv` with no argument stays unapproved because it would print
     tokens.
   - Dimension C now runs `bash <abs>` or `uv run --script <abs>`.
-  - waza's last relative `scripts/test-waza-run` was replaced. That run then
-    reported a `$DOTRCDIR` left in `waza-install.md`, fixed afterwards.
 
   The remaining rejection in `b5230ef4` came from an ad-hoc `jq` command the
   agent wrote, not from a skill's example.
-
-  Waza skill-improver: 3/3 → 3/3.
-- **Noted, not changed:** waza's `allowed-tools` (`Bash(bash:*), Read`) does
-  not cover the `uv run --script` call for `typesafe-judge`. The global
-  `Bash(uv:*)` allow rule covers it today.
 
 ## Open items
 

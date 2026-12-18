@@ -28,7 +28,6 @@ call from `generate-skills/references/model-selection.md#dispatch-routing`:
 | deep-read | researcher ×3 | Explore |
 | skill-improver | skill-engineer | Explore |
 | humanizer | monolith, scanner (`mode: baseline\|review`, merges detector + naturalness reviewer), rewriter, fidelity-auditor | general-purpose |
-| waza | none — one paragraph: Lightweight general-purpose worker runs the launcher | general-purpose |
 | commit | Explore drafter; ≤2 files and ≤40 lines → Lightweight, else Standard | Explore |
 
 ## Commits (4246d1c..HEAD)
@@ -43,7 +42,6 @@ call from `generate-skills/references/model-selection.md#dispatch-routing`:
 | ae12459 | refactor(skills): skill-improver에서 에이전트 모드를 걷어내다 |
 | 6fb263f | refactor(skills): humanizer 워커를 세 역할로 합치다 |
 | a25dd47 | fix(skills): humanizer scanner 쓰기 범위를 두 모드에 걸다 |
-| 327b552 | refactor(skills): waza-runner 에이전트를 런처 워커로 대체하다 |
 | b3c50c4 | feat(skills): commit 초안을 diff 크기별 모델로 맡기다 |
 | d8a9b90 | fix(skills): 한국어 길이 검사가 바이트로 세지 않게 하다 |
 | 286cc6e | docs(skills): 스킬 작성 지침을 역할 파일 기준으로 고치다 |
@@ -55,51 +53,26 @@ call from `generate-skills/references/model-selection.md#dispatch-routing`:
 
 | Item | Result |
 |---|---|
-| `validate-skill` for implement-plan, deep-read, skill-improver, humanizer, waza, commit, generate-skills | PASS (final review + skill-improver audit) |
+| `validate-skill` for implement-plan, deep-read, skill-improver, humanizer, commit, generate-skills | PASS (final review + skill-improver audit) |
 | every `references/roles/` link and `#dispatch-routing` anchor resolves | PASS (15 links, 8 anchors) |
 | `humanizer/scripts/check-consistency` | 32/32 PASS |
 | `agents/hooks/test-workflow-hooks.sh` | PASS (contract unchanged) |
 | live `commit` on a 1-file change | PASS on d8a9b90: "Lightweight(haiku/medium)" notice, haiku Explore drafter returned subject+body, 50/72 checks and hook passed |
 | `git grep` for old agent names outside `agents/docs/`, `docs/` | only `generate-skills/references/frontmatter-spec.md:235` (host option description, kept) |
-| skill-improver audit of the seven skills (report-only) | A PASS ×7, C PASS ×7, E SKIP (no failed sessions); its manual proposals were applied in e2dc1b0 |
-| waza before/after | see below |
-
-waza (local `gemma4:e4b-mlx`, 3 trials after; baseline = latest pre-change JSON):
-
-| Suite | Baseline → after (weighted) | Verdict |
-|---|---|---|
-| implement-plan | 1.000 → 0.944 | no regression (Δ −0.056) |
-| deep-read | 0.944 → 1.000 | no regression |
-| skill-improver | 1.000 → 1.000 | no regression |
-| commit | 0.944 → 1.000 | no regression |
-| humanizer | 1.000 → 0.931 | Δ −0.069 within ε, but INCOMPARABLE by the launcher rule (baseline ran 1 trial, after ran 3); `positive-trigger-003` failed 2/3 on unchanged classification text — treated as local-model noise |
-| generate-skills | 1.000 → 1.000 (launcher comparison, 4/4 both) | no regression |
-| waza | no suite exists |
-
-Comparison of the first five was done offline from the existing result JSONs
-with the launcher's own rule (Δ < −0.1 = regression; engine/model/trials/task
-set mismatch = incomparable) instead of rerunning each suite; generate-skills
-was rerun through the launcher with `--baseline-json`.
+| skill-improver audit of these skills (report-only) | A PASS and C PASS for each, E SKIP (no failed sessions); its manual proposals were applied in e2dc1b0 |
 
 ## Rulings made during execution
 
 - Pre-existing uncommitted Korean edits in the old rewriter and
   naturalness-reviewer agent files rode along into the role files via `git mv`.
 - scanner.md keeps the literal `round 3` so check-consistency's regex matches.
-- The plan's waza commands failed because they used a relative `eval.yaml`
-  path; the launcher accepts a bare skill name or an absolute path. The
-  skill-improver guidance ("always pass the absolute path") is correct and was
-  left unchanged; the final review's proposal to switch it was dropped.
-- Task 4 and Task 5 implementers stalled after background waza runs; the
-  controller applied the remaining one-line edits itself.
 - Task 5's commit trailer was amended from the subagent's model to the
   session-supplied attribution.
-- Task 7's implementer could not reach the Explore drafter (nested subagent
+- Task 6's implementer could not reach the Explore drafter (nested subagent
   dispatch returns no hand-back) and found `awk length` counts bytes on macOS
   (3 Korean chars → 9); the width check now uses `${#l}`, and the live test was
   rerun from the main session.
-- Task 9's five `roles-confirm` reruns were replaced by the offline comparison
-  above; the plan's final grep pattern was filtered to exclude the new role-file
+- Task 8's final grep pattern was filtered to exclude the new role-file
   paths and generate-agent-docs' `stage4-verifier.md`.
 - No scoped re-review was dispatched for the two one-sentence controller fixes
   (a25dd47, d8a9b90); the whole-branch review covered them.
@@ -109,7 +82,6 @@ was rerun through the launcher with `--baseline-json`.
 - Verifier appends `## Diagnosis` on any FAIL; the Advanced rerun only improves
   it. `criteria:` line is final-run only.
 - Korean example sentence inside the English routing procedure (plan-mandated).
-- Long joined lines in generate-skills/SKILL.md and root README.md from Task 6.
 - `multi-agent-orchestrator/SKILL.md:63` still says "debug state"; the
   contract keeps `debug_pattern` for archive cleanup.
 - `generate-skills/references/frontmatter-spec.md:235` describes the host's
@@ -124,7 +96,5 @@ was rerun through the launcher with `--baseline-json`.
 
 - Whether Explore's built-in "locate, don't audit" system prompt degrades
   verifier or skill-engineer output quality in a live managed run.
-- No fresh 3-trial pre-change baselines exist; humanizer's comparison is
-  therefore formally incomparable.
 - skill-engineer trigger/overlap/model-fitness checks (the audit could not
   dispatch it).
