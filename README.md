@@ -220,7 +220,6 @@ brew install yq jq
 
 ```sh
 ln -sf ${DOTRC_AGENTS_DIR}/claude/AGENTS.global.md ${HOME}/.codex/AGENTS.md
-ln -sf ${DOTRC_AGENTS_DIR}/claude/AGENTS.global.md ${HOME}/.omp/agent/AGENTS.md
 ln -sf ${DOTRC_AGENTS_DIR}/claude/AGENTS.global.md ${HOME}/.pi/agent/AGENTS.md
 ln -sf ${DOTRC_AGENTS_DIR}/claude/AGENTS.global.md ${XDG_CONFIG_HOME}/amp/AGENTS.md
 ```
@@ -385,16 +384,6 @@ ln -sf ${DOTRC_AGENTS_DIR}/claude/AGENTS.global.md ${XDG_CONFIG_HOME}/amp/AGENTS
 
 - 스킬은 `~/.claude/skills`를 그대로 읽는다.
 
-### [omp](https://github.com/can1357/oh-my-pi)
-
-```sh
-mise use -g github:can1357/oh-my-pi
-omp config set enabledProviders '["claude","claude-plugins"]'
-omp config set skills.customDirectories '["~/.claude/skills/ujuc/skills","~/.claude/skills/egm/skills","~/.claude/skills/skill-diet/skills"]'
-```
-
-- `~/.claude`의 스킬을 그대로 쓴다. `install.sh --agents`가 mise로 omp·pi를 설치하고 위 설정을 넣으므로, mise가 없으면 `--cli`를 먼저 실행한다.
-
 ### [pi](https://github.com/earendil-works/pi)
 
 ```sh
@@ -403,8 +392,8 @@ mkdir -p ${HOME}/.pi/agent/extensions
 ln -sf ${DOTRC_AGENTS_DIR}/pi-extensions/claude-skills.ts ${HOME}/.pi/agent/extensions/claude-skills.ts
 ```
 
-- 위 확장으로 `~/.claude`의 스킬을 쓴다. `install.sh --agents`가 링크를 만든다.
-- omp·pi 모두 스킬만 공유된다. 플러그인의 hooks·에이전트·MCP 서버는 빠진다.
+- 위 확장으로 `~/.claude`의 스킬을 쓴다. `install.sh --agents`가 mise로 pi를 설치하고 링크를 만들므로, mise가 없으면 `--cli`를 먼저 실행한다.
+- 스킬만 공유된다. 플러그인의 hooks·에이전트·MCP 서버는 빠진다.
 
 ### [waza](https://github.com/microsoft/waza)
 

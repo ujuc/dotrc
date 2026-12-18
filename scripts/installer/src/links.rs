@@ -55,10 +55,6 @@ impl Layout {
             (self.shared_agents_md(), self.home.join(".codex/AGENTS.md")),
             (
                 self.shared_agents_md(),
-                self.home.join(".omp/agent/AGENTS.md"),
-            ),
-            (
-                self.shared_agents_md(),
                 self.home.join(".pi/agent/AGENTS.md"),
             ),
             (
@@ -282,14 +278,14 @@ mod tests {
     fn selected_links_follow_groups() {
         let f = fixture();
         assert!(f.layout.selected_links(Groups::default()).is_empty());
-        assert_eq!(f.layout.selected_links(AGENTS).len(), 6);
+        assert_eq!(f.layout.selected_links(AGENTS).len(), 5);
         let all = Groups {
             cli: true,
             apps: true,
             fonts: true,
             agents: true,
         };
-        assert_eq!(f.layout.selected_links(all).len(), 11);
+        assert_eq!(f.layout.selected_links(all).len(), 10);
     }
 
     #[test]
