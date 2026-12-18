@@ -2,12 +2,10 @@
 source_url: https://agents.md/
 source_urls:
   - https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
-  - https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/context-files.md
 last_upstream_check: 2026-12-18
 source_sha256:
   https://agents.md/: 2750e86c76bdfce04a03138ac9ed728efdccd50723c01ed1afa2120c8e23f295
   https://learn.chatgpt.com/docs/agent-configuration/agents-md.md: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
-  https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/context-files.md: 65f96fd7ebc8d40a950168545470df8bc141de4067c060269dd886aa5bacbdf3
 ---
 
 # AGENTS.md — Shared Instructions for Every Coding Agent
@@ -44,7 +42,6 @@ load guidance.
 | --- | --- | --- | --- | --- |
 | Claude Code | `~/.claude/CLAUDE.md` only | AGENTS.md only when no CLAUDE.md, `.claude/CLAUDE.md` or `CLAUDE.local.md` sits at or above cwd (default `claude-md-or-agents-md`) | `@path` expanded | `@AGENTS.md` in CLAUDE.md works in every read mode and never loads twice |
 | Codex | `~/.codex/AGENTS.override.md`, else `~/.codex/AGENTS.md` | Git root down to cwd, one file per directory (`AGENTS.override.md` › `AGENTS.md` › fallback names), concatenated root first | Not expanded: `@path` stays literal text | Stops adding project files at `project_doc_max_bytes` (32 KiB default, configurable; the user-global file is loaded separately and does not count); never reads CLAUDE.md |
-| omp | `~/.omp/agent/AGENTS.md`, shadows every other user file | One file per directory depth, cwd up to the repo root (then enclosing workspace directories up to, not including, home); at the same depth AGENTS.md wins and CLAUDE.md is not loaded (both priority 10, registration order; the docs list agents-md > claude-md) | `@path` expanded, 5 hops | Task subagents drop files named AGENTS.md and get no user-global file, so they see no instructions in an AGENTS.md + CLAUDE.md pair |
 | pi | `~/.pi/agent/AGENTS.md` | AGENTS.md or CLAUDE.md in cwd and its parents | — | — |
 
 Claude Code reads neither `AGENTS.local.md`, `AGENTS.override.md` nor anything
@@ -61,9 +58,6 @@ under `.agents/`.
 - Keep the `@AGENTS.md` line in CLAUDE.md even where Claude Code would read
   AGENTS.md directly: some sessions cannot, and a `CLAUDE.local.md` silently
   turns direct reading off.
-- omp task subagents receive no AGENTS.md: rules a subagent needs travel in
-  its task prompt. Do not duplicate AGENTS.md rules into `.omp/RULES.md` to
-  work around this.
 - A nested AGENTS.md below a directory that has a CLAUDE.md at or above it is
   invisible to Claude Code in the default mode, so a selected nested AGENTS.md
   gets a sibling CLAUDE.md that imports it.
