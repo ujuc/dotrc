@@ -17,7 +17,7 @@ Audit skills and their role files: fix safe mechanical defects, and propose beha
 - **Review, don't run:** read definitions, scripts and existing evidence. Never execute a target's workflow to fill an evidence gap; report the gap and route an authorized isolated run to `ujuc:generate-skills`. This skill never runs evals: its evidence is static checks and recorded sessions.
 - **Independent review:** an advisor or a separate reviewer context, handed the inputs, instructions and evidence explicitly; a different model alone is not independent, and neither is your own reasoning. Use it for an ambiguous mechanical-vs-manual call or a contested E.1 finding (Phase 4), and at most once after three iterations (Phase 5). When none is available, say so and leave unresolved behavioral proposals unapplied.
 - **Questions:** without a question tool, ask in ordinary text; never assume an answer. An unanswered material choice blocks only the writes that depend on it.
-- **Write scope:** target files, `<REPORT_DIR>`, and a commit the user asked for. Never scaffold or edit `claude/evals/`.
+- **Write scope:** target files, `<REPORT_DIR>`, and a commit the user asked for. Never scaffold or edit `claude/evals/`; `ujuc:generate-skills` owns its behavior cases, so report a case a fix makes stale and route it there.
 
 ## Phase 0 — Pre-flight
 

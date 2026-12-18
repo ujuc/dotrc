@@ -152,6 +152,9 @@ without the new guidance: three pressure scenarios for a discipline skill,
 otherwise one application or retrieval scenario. For an update the unchanged
 skill is the baseline, and the scenarios include the cases in
 `<dotrc>/agents/claude/evals/<skill>/behavior-cases.md` that cover the rule being changed, when that file exists.
+This skill owns those files: when the requested change alters what a case
+expects, rewrite that case before the baseline runs, so Step 5 reruns the
+same case; never edit a case to make a failing candidate pass.
 Keep the prompts and observed result for Step 5, and pick the guidance
 form from that failure ([guidance testing](references/guidance-testing.md)).
 If the baseline passes, do not invent a failure; a reproduced contradiction
