@@ -3,8 +3,8 @@ source_url: https://code.claude.com/docs/en/skills.md
 spec_url: https://agentskills.io/specification
 last_upstream_check: 2026-12-18
 source_sha256:
-  https://code.claude.com/docs/en/skills.md: 8ca034d7d3dcebb506643433eb4eaaafaa716bceb0d577a9da32ba22eedde942
-  https://agentskills.io/specification: 18754241efd36cbab8d26fdc99b94996fce8473e5e46d55fd88fac3bb3ec712f
+  https://code.claude.com/docs/en/skills.md: 7af61d2cbe42bc42b314426ddf04cb15d352b84cf4274bcb536673d3173e642c
+  https://agentskills.io/specification: a6ed5ce14a98ff48e84c1073ad2301fea45c31f4f563173fd887640487f01bd9
 ---
 
 # YAML Frontmatter Field Specification
@@ -74,8 +74,13 @@ Two truncations apply:
   window), Claude Code drops **whole** descriptions, least-invoked skills first.
   Front-loading does not help; raise `skillListingBudgetFraction` (e.g. `0.02`)
   or `SLASH_COMMAND_TOOL_CHAR_BUDGET`, or mark low-priority skills `name-only`
-  via `skillOverrides` (states: `on`, `name-only`, `user-invocable-only`, `off`). `skillOverrides` does not affect plugin skills, which
-  includes this repository's `ujuc:*` skills; manage those through `/plugin`.
+  via `skillOverrides` (states: `on`, `name-only`, `user-invocable-only`, `off`). `skillOverrides` does not affect skills from
+  plugins installed from a marketplace; manage those through `/plugin`.
+  **[LOCAL]** Upstream does not say whether it reaches `<name>@skills-dir`
+  plugins (`ujuc:*`, `skill-diet:*`, `egm:*`). Bare-name entries did not
+  reach `ujuc:*` skills (2026-11-23 agents-md adoption report) and a
+  namespaced key is untested, so treat it as unverified and use a
+  `Skill(<plugin>:<name>)` deny rule to block one.
 
 ### `when_to_use`
 
@@ -146,10 +151,12 @@ allowed-tools: Read Grep Glob            # or "Read, Grep, Bash(git status:*)", 
 
 ### `disallowed-tools`
 
-Tools removed while the skill is active (e.g. `AskUserQuestion` for an
-autonomous skill); same formats as `allowed-tools`. The restriction clears on
-the user's next message and cannot remove `EndConversation` while any other
-tool remains. Use permission deny rules for a permanent block.
+Tools whose calls Claude Code denies while the skill is active (e.g.
+`AskUserQuestion` for an autonomous skill); same formats as `allowed-tools`.
+Without `context: fork` it applies to calls Claude makes after the skill is
+invoked, for the rest of that turn; with `context: fork` it applies to the
+forked subagent's calls. Like deny rules, it cannot block `EndConversation`
+while any other tool remains. Use permission deny rules for a permanent block.
 
 ### `model`
 
@@ -300,8 +307,8 @@ placeholder; in a terminal or VS Code session `!` lines, `@` references and
 both placeholders can also reach Claude as literal text. Six-field
 frontmatter still loads unchanged in Claude Code.
 
-A skill an MCP server provides (v2.1.331+) loads in Claude Code, but Claude
-Code ignores its `allowed-tools`, `disallowed-tools`, `hooks`, `model`,
+A skill an MCP server provides (v2.1.331+; from a claude.ai connector,
+v2.1.347+) loads in Claude Code, but Claude Code ignores its `allowed-tools`, `disallowed-tools`, `hooks`, `model`,
 `effort`, `context`, `agent`, `background`, `shell`, `paths` and `metadata`,
 and runs none of the Claude Code-only body features listed above.
 
