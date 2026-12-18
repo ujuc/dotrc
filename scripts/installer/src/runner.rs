@@ -14,7 +14,7 @@ pub struct Failure {
 }
 
 /// Step runner with its own `PATH`, so installers that add a bin directory
-/// (Homebrew, mise, Claude Code, waza) are visible to later steps without
+/// (Homebrew, mise, Claude Code) are visible to later steps without
 /// touching this process's environment.
 pub struct Runner {
     path: Vec<PathBuf>,

@@ -395,12 +395,6 @@ ln -sf ${DOTRC_AGENTS_DIR}/pi-extensions/claude-skills.ts ${HOME}/.pi/agent/exte
 - 위 확장으로 `~/.claude`의 스킬을 쓴다. `install.sh --agents`가 mise로 pi를 설치하고 링크를 만들므로, mise가 없으면 `--cli`를 먼저 실행한다.
 - 스킬만 공유된다. 플러그인의 hooks·에이전트·MCP 서버는 빠진다.
 
-### [waza](https://github.com/microsoft/waza)
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/microsoft/waza/main/install.sh | bash
-```
-
 ## Apps
 
 ### [raycast](https://www.raycast.com/)

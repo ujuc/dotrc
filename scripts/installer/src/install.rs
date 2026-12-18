@@ -269,14 +269,6 @@ pub fn install_agents(runner: &mut Runner, layout: &Layout) {
         "agents",
         &["npm:@earendil-works/pi-coding-agent"],
     );
-    if !runner.has("waza") {
-        runner.run_shell(
-            "agents",
-            "Install waza",
-            "curl -fsSL https://raw.githubusercontent.com/microsoft/waza/main/install.sh | bash",
-        );
-        runner.prepend_path(layout.home.join("bin"));
-    }
     if runner.has("claude") {
         match claude_json(runner, &["plugin", "marketplace", "list", "--json"]) {
             Ok(json) => {
