@@ -111,6 +111,9 @@ claude/skills/rex
 claude/skills/archify
 claude/skills/archify-pr
 
+### Aside-managed (skills written by the Aside browser app)
+claude/skills/aside-*
+
 ### Manual backups taken before editing config (e.g. settings.json.bak)
 *.bak
 *.doctor-bak
