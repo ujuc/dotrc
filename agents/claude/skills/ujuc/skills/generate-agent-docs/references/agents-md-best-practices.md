@@ -3,9 +3,9 @@ source_url: https://agents.md/
 source_urls:
   - https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
   - https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/configuration.md
-last_upstream_check: 2026-12-18
+last_upstream_check: 2026-12-22
 source_sha256:
-  https://agents.md/: cdcf987ef13ca52737b349d1a77b645ab171774e50e681d08ea3415888c7a29d
+  https://agents.md/: bc79f78615cdc2068e5c7c8a9a5da8854e62ad84846c58561f6d63a1c8e99f77
   https://learn.chatgpt.com/docs/agent-configuration/agents-md.md: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
   https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/configuration.md: fc48d1ce7d885c5253222415fb7a4b46d75f80e6431eb924174657ff775099eb
 ---
@@ -18,7 +18,7 @@ Claude Code's side (the `@AGENTS.md` import, read modes, size warnings) lives in
 claude-code-best-practices.md. Freshness and fetch failure follow SKILL.md's
 load guidance.
 
-## Cached snapshot (last verified 2026-12-18)
+## Cached snapshot (last verified 2026-12-22)
 
 ### The standard (source: agents.md)
 

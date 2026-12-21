@@ -3,29 +3,31 @@ source_urls:
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md  # own guide; does not inherit 5.1
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md  # legacy; source of measured 5.1 findings
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md   # base guide inherited by 5.1
-  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md  # base guide inherited by 5.6
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md    # base guide inherited by 5.5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md  # legacy; still listed in the upstream model-guide table
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md  # own guide; names no base guide
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md  # base guide inherited by 5.5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md
-  - https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md  # source of the S1 quote
-  - https://code.claude.com/docs/en/model-config.md  # Claude Code defaults: Fable tips, per-model effort
+  - https://code.claude.com/docs/en/model-config.md  # Claude Code defaults: per-model effort, thinking guidance
 secondary_source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
-last_upstream_check: 2026-12-18
+last_upstream_check: 2026-12-22
 source_sha256:
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: 650dc28064434148ae1ed24702a24697333ebffd4dd3035d56ca3e6bfe0e90d0
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: e4f780c044284a323962cfd6c006ef5c1bb035b5dc9818af234f6af943310f2a
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: 6900274f910f739319eb2796819a2f3b0cb93324117f2d13da04d1f55046dbfe
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md: d809aae83b41969254007894c700664d8e5ecc107e3377b01d142924616e33c8
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md: 1d3b3d3af2710ee51e12e4b39363643226d68ca41b08f5aae340ca074749d9df
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md: b34cb10619cc7b2ba2b6a195210673055c6fb84e1c5d1141ffd26a863f6514a0
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md: e0b9e6d9eb54b13798ed8ca5b37b7b6763655032cbf11a04fa1a399aac6ec9a7
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: c3197181ae54c77e0333cb6965b916cdb27a23efcf2469d25fae93f0ff3d65e0
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: fade75604cd3361dee5de88c6bc052fbe39c1edfe124bd518004da04005a5f6b
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: a97a5b3a806705fac3333113896f7b3dde010559592e3f6f6918984f599c7efa
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: ed0bc816c65ebfc63f548c4187b9ea9c7f8d544ae1a405809f4d1832158479cf
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md: bf6f1f064f93174a772cb51b2b3a8e5531481b8cb3fb60ed889bb27a4019a9a7
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md: e349f6122f531ecf8caa9e2c028fd4c0cb2c532014037e3fc132ce91697f72b5
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md: 2bd50e24b24c17b09398bafdcbc70ab598ebd2141c455bf3a5ae93c004d0773b
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md: f3ddf555839b3947b4466c7ff3dd01f3098b23dabd614801e1c6b9654b2b1f97
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md: 1ab85b3e05a7402176d084d7b7aceca5932603b10a085e1450773b5f87d6dc13
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md: 927764803afd64ad4540a62b501922bba58f4a2981a85944075294e13a91439c
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: b639c2aa671dd47e9ed95f1d71c6efc4c50aeb3e4e2a9707fdff1bb990fd2929
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md: a4ea39b6f0a7fc3b23a8883434d2a55f7f6bafeeddb0f669566ebc0fe289e644
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: 19ef5baedd6303ce1383213cbcd8a26be74aa5b3097ae466cb0b0aa7b6766d5c
-  https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md: c26ae6dcd1859144adfce3c58e3b6ad57f4326f568769524af0e5b1cfbe93cbf
-  https://code.claude.com/docs/en/model-config.md: 972dd658afef61bb5f58321f6ebf5d95b7587d80613e60f50f435842eb2dedc6
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: e2289d1d7fd6e21259148c1173f1e8468d5cd1b174b4bc147ad3f1c2a4492f50
+  https://code.claude.com/docs/en/model-config.md: 714004a59622b5cd9af07f7d655f50db11b48012ba774d679c99df647e87865c
 ---
 
 # Model Prompting Guides — Instruction-Authoring Constraints
@@ -40,10 +42,12 @@ interview is required. Missing evidence never licenses
 removing a team policy. Project-doc runs do not modify this cache or its date;
 use native fetch equivalents under SKILL.md's Session capabilities.
 
-CLAUDE.md, its imports and unconditional `.claude/rules/` load in full every session, so they
-are system-prompt content: the parts of Anthropic's per-model guides on how
-instructions are written are authoritative for Stage 3 (writing) and Stage 4
-(verifying). The rest is out of scope (see the end of this file).
+CLAUDE.md, its imports and unconditional `.claude/rules/` load in full every
+session. They arrive after the system prompt rather than in it, but they are
+standing instructions all the same, so this skill treats the parts of Anthropic's
+per-model guides on how instructions are written as authoritative for Stage 3
+(writing) and Stage 4 (verifying). The rest is out of scope (see the end of this
+file).
 
 **Inheritance**: Opus 5.5, Fable 5.1 and Sonnet 5.5 say their predecessor's
 prompts should perform well without changes, so they inherit their base guides
@@ -51,7 +55,11 @@ prompts should perform well without changes, so they inherit their base guides
 unless a rule says otherwise. Haiku 5.5 inherits Haiku 4.5, which is not cached,
 so only rules naming Haiku 5.5 apply to it. Fable 5.2 inherits nothing: its
 guide lists instructions written for Fable 5.1 or Opus 5.5 to review, so only
-rules naming Fable 5.2 apply to it. Mythos 5.2, 5.1 and 5 map onto the Fable
+rules naming Fable 5.2 apply to it. Opus 5.6 says *"Keep the prompts you run on
+Claude Opus 5.5"* and points older prompts to the Opus 5.5 guide, so it inherits
+Opus 5.5 and, through it, Opus 5. Sonnet 5.6 says only *"Run your existing
+prompts first"* and names no base guide, so only rules naming Sonnet 5.6 apply to
+it. Mythos 5.2, 5.1 and 5 map onto the Fable
 5.2, 5.1 and 5 guides; they are not separate sources. Never attribute a
 finding to a newer model whose guide does not restate it (upstream: *"Treat a
 technique that names a model as measured on that model. Before you apply it to
@@ -91,7 +99,8 @@ without deleting the requirement before an authorized replacement. See D1.
 
 Fable 5.1: *"Prompts, skills, and tool descriptions that ask the model to write
 its thinking or reasoning might be declined with the `reasoning_extraction`
-category."* Fable 5, Fable 5.2, Opus 5, Opus 5.5 and Sonnet 5.5 have the same category.
+category."* Fable 5 and 5.2, Opus 5, 5.5 and 5.6, Sonnet 5.5 and 5.6 and Haiku 5.5 have
+the same category.
 Opus 5: *"If your system prompt contains a rule instructing the model not to
 think or not to reason, remove it; that kind of instruction increases tag
 leakage."* Opus 5.5 and Sonnet 5.5 (with `between_tools`) also say remove it.
@@ -105,12 +114,12 @@ answering, consider removing them"*.
 Reasoning visibility is an application concern (structured thinking blocks) and
 thinking amount, including think-harder/less lines, is effort configuration (D2):
 neither is a repository doc line. Claude Code's model-config page does allow
-such guidance *"directly in your prompt or in `CLAUDE.md`; the model responds to
-that guidance within its effort setting"*, so a user's own line of that kind is
+such guidance (*"To ask for more or less thinking in your prompt or `CLAUDE.md`
+file"*), so a user's own line of that kind is
 theirs to keep; the guides above find effort more reliable, so this skill
-writes none. The think-first or answer-directly lines some
-guides offer (Sonnet 5.5 structured outputs, Opus 5.5 at `low`) are API prompt
-tuning. Asking for the **rationale behind a
+writes none. The think-first, think-less or answer-directly lines some
+guides offer (Sonnet 5.5 structured outputs, Opus 5.5 and Sonnet 5.6 at `low`,
+Opus 5.6 calculations) are API prompt tuning. Asking for the **rationale behind a
 decision** ("propose alternatives with reasoning") is output content, not
 internal-reasoning transcription, and stays allowed.
 
@@ -192,8 +201,9 @@ Fable 5: *"Skills developed for prior models are often too prescriptive for
 Claude Fable 5 and can degrade output quality. Review and consider removing
 older instructions if default performance is better."* On every update pass, ask
 of each instruction: **does the current model already do this by default?**
-Opus 5.5 migration: *"Instructions tuned for Claude Opus 5's behavior might no
-longer be needed"*. Fable 5.1, on narration suppressors: *"Remove lines like that
+Fable 5.2: *"some instructions and interventions designed for earlier models
+raised cost, caused side effects, or no longer had an effect."* Opus 5.6, when
+writing is hard to follow: *"remove outdated style rules"*. Fable 5.1, on narration suppressors: *"Remove lines like that
 before adding anything."* Sonnet 5.5 names one more to drop: *"hold all findings
 for the final response"*.
 
@@ -208,24 +218,24 @@ across models** — never as `if <model> then <behavior>`.
 
 ### D1 — Verification scaffolding: Opus says remove; Fable 5 added it for long runs
 
-- Opus 5 (inherited by Opus 5.5): remove explicit verification instructions;
+- Opus 5 (inherited by Opus 5.5 and 5.6): remove explicit verification instructions;
   *"do not use subagents to verify or double-check your own work."*
 - Fable 5: *"Make self-verification explicit in long-run prompts. Separate,
   fresh-context verifier subagents tend to outperform self-critique."*
-- Claude Code on Fable (code.claude.com/docs/en/model-config): *"Skip the
-  verification reminders"*.
 - Sonnet 5.5: at `low` it *"sometimes reports a change as done without running a
   check that exercises it"* (the guide offers a run-a-real-check paragraph); at
   `xhigh`/`max` it *"can start its own rounds of review and verification,
   sometimes with subagents"* (the guide offers a stop-and-report paragraph).
+- Sonnet 5.6: lower levels use fewer tokens, *"but the model also checks its work
+  less"*.
 - Haiku 5.5: at `low` and `medium` it *"sometimes reports a code change as done
   without running a check"* (the guide offers a run-a-real-check paragraph).
 - Fable 5.2: *"At higher effort levels such as `xhigh` and `max`, Anthropic saw
   Claude Fable 5.2 use subagents in an agentic coding product to review its own
   work, which Claude Fable 5.1 didn’t do on the same tasks."*
 
-Generic verification lines in project docs are expendable on all four families
-(W1). Independent verifier roles remain a skill/harness design choice. The
+Only Opus 5 says to remove generic verification lines; omitting them from
+project docs on every model is this skill's local default (W1). Independent verifier roles remain a skill/harness design choice. The
 reconciliation turns on **whose work is verified**:
 
 | Shape | Verdict |
@@ -236,18 +246,20 @@ reconciliation turns on **whose work is verified**:
 
 ### D2 — Effort and thinking defaults differ per model
 
-Fable 5.2, Fable 5.1 and Opus 5.5: adaptive thinking always on (cannot be
-disabled); default effort `high` on Fable 5.2 and 5.1, `medium` on Opus 5.5.
-Fable 5.2 runs at `medium` by default in Claude Code (code.claude.com/docs/en/model-config); its guide: *"rerun your
+Fable 5.2, Fable 5.1, Opus 5.6, Opus 5.5 and Sonnet 5.6: adaptive thinking always
+on (cannot be disabled); default effort `high` on Fable 5.2 and 5.1, `medium` on
+the other three. Claude Code defaults to `medium` on Fable 5.2, Opus 5.5 and
+later, Sonnet 5.5 and later, and Haiku 5.5 (code.claude.com/docs/en/model-config).
+Fable 5.2's guide: *"rerun your
 effort sweep rather than carrying over a setting you tuned on Claude Fable 5.1
 or Claude Opus 5.5."* Sonnet 5: adaptive,
-default `high`. Sonnet 5.5: adaptive, default `high` on the Claude API but
-`medium` in Claude Code (code.claude.com/docs/en/best-practices); levels are *"recalibrated"* against Sonnet 5, and
+default `high`. Sonnet 5.5: adaptive, default `high` on the Claude API; levels are *"recalibrated"* against Sonnet 5, and
 `between_tools` (accepted at `high` or below) is its lowest thinking setting.
 Haiku 5.5: adaptive, on by default, default `medium`; the first Haiku with effort
 levels, and `disabled` is accepted only at `high` or below. Legacy Opus 5:
 default `high`. *"Effort level names don't correspond to the same amount of
-thinking across models"* (Opus 5.5; Fable 5.1 says the same).
+thinking across models"* (Opus 5.5; Fable 5.1
+says the same, and Opus 5.6 says it of Opus 5.5's levels).
 
 These are API/harness configuration, not project knowledge: never write effort
 or thinking settings into a project doc; they go stale per model.
