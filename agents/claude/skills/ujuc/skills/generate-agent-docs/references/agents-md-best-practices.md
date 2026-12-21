@@ -3,11 +3,15 @@ source_url: https://agents.md/
 source_urls:
   - https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
   - https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/configuration.md
+  - https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra.md
+  - https://developers.openai.com/api/docs/guides/latest-model.md  # unversioned: changes when OpenAI ships its next flagship model
 last_upstream_check: 2026-12-22
 source_sha256:
   https://agents.md/: bc79f78615cdc2068e5c7c8a9a5da8854e62ad84846c58561f6d63a1c8e99f77
   https://learn.chatgpt.com/docs/agent-configuration/agents-md.md: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
   https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/configuration.md: fc48d1ce7d885c5253222415fb7a4b46d75f80e6431eb924174657ff775099eb
+  https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra.md: a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468
+  https://developers.openai.com/api/docs/guides/latest-model.md: a48c75fc37493033c36fad902bbbaf249e618638607bf10e95785b25bd9df709
 ---
 
 # AGENTS.md — Shared Instructions for Every Coding Agent
@@ -90,12 +94,18 @@ applies where no explicit project requirement takes precedence:
 - What survives is what code cannot reveal: operational gotchas, non-obvious
   conventions, build and test gotchas, boundaries.
 
-## Cross-vendor finding — GPT-6 Astra guidance (2026)
+## Cross-vendor finding — GPT Astra guidance (last verified 2026-12-22)
 
 Source: [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)
 (OpenAI). Model-specific finding, applied as a local writing default for
 AGENTS.md because the same instruction shapes recur across current frontier
 models. Explicit repository and user requirements still win.
+
+[Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model.md)
+(GPT-6.3 Astra) does not mention AGENTS.md and contradicts none of A1–A4. That
+URL always serves the newest flagship's guide, so when `upstream-check` reports
+it changed, read `latestModelInfo.model` there, compare that model's prompting
+section with A1–A4, and update the model named in this paragraph.
 
 ### A1 — Route documents by situation, never as a blanket preload
 
