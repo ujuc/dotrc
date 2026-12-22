@@ -227,8 +227,9 @@ ln -sf ${DOTRC_AGENTS_DIR}/claude/AGENTS.global.md ${XDG_CONFIG_HOME}/amp/AGENTS
 ### [Claude](https://claude.ai/)
 
 ```sh
-curl -fsSL https://claude.ai/install.sh | bash
+# 설치 스크립트가 ~/.claude 디렉터리를 만들므로 링크를 먼저 건다
 ln -sf ${DOTRC_AGENTS_DIR}/claude ${HOME}/.claude
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 #### Plugins

@@ -76,6 +76,7 @@ claude/teams
 claude/session-data
 claude/settings.local.json
 claude/settings.json
+claude/.credentials.json
 claude/daemon.log
 claude/feedback
 claude/skills/ego-browser

@@ -248,6 +248,15 @@ const PLUGINS: [&str; 6] = [
 ];
 
 pub fn install_agents(runner: &mut Runner, layout: &Layout) {
+    // settings.json is untracked on purpose; the README keeps the copy to paste.
+    // Plugin commands create the file, so look before they run.
+    let settings = layout.agents().join("claude/settings.json");
+    let settings_missing = !settings.is_file();
+    // Link first: the Claude installer creates ~/.claude, which would block its link.
+    layout.migrate_legacy_agent_dirs(runner);
+    for (source, destination) in layout.agent_links() {
+        safe_link(runner, &source, &destination);
+    }
     if !runner.has("claude") {
         runner.run_shell(
             "agents",
@@ -318,13 +327,7 @@ pub fn install_agents(runner: &mut Runner, layout: &Layout) {
             "command -v claude",
         );
     }
-    layout.migrate_legacy_agent_dirs(runner);
-    for (source, destination) in layout.agent_links() {
-        safe_link(runner, &source, &destination);
-    }
-    // settings.json is untracked on purpose; the README keeps the copy to paste.
-    let settings = layout.agents().join("claude/settings.json");
-    if !settings.is_file() {
+    if settings_missing {
         runner.record(
             "agents",
             "Write ~/.claude/settings.json from README (Claude > settings.json)",
@@ -375,5 +378,65 @@ mod tests {
         assert!(!json_has_string_field(json, "name", "pony"));
         assert!(!json_has_string_field(json, "id", "ponytail"));
         assert!(!json_has_string_field("", "id", "x"));
+    }
+
+    /// A fresh machine: the Claude installer creates `~/.claude`, and plugin
+    /// commands write `settings.json` into it.
+    #[test]
+    fn agent_links_exist_before_the_claude_installer_runs() {
+        use std::fs;
+        use std::os::unix::fs::PermissionsExt;
+        let root = std::env::temp_dir().join(format!("dotrc-install-order-{}", std::process::id()));
+        let layout = Layout {
+            dotrc: root.join("dotrc"),
+            home: root.join("home"),
+            xdg_config: root.join("home/.config"),
+        };
+        let bin = root.join("bin");
+        for dir in [
+            &bin,
+            &layout.home,
+            &layout.agents().join("claude"),
+            &layout.agents().join("pi-extensions"),
+        ] {
+            fs::create_dir_all(dir).unwrap();
+        }
+        fs::write(layout.agents().join("claude/AGENTS.global.md"), "").unwrap();
+        fs::write(layout.agents().join("pi-extensions/claude-skills.ts"), "").unwrap();
+        let script = |path: &Path, body: &str| {
+            fs::write(path, format!("#!/bin/sh\n{body}\n")).unwrap();
+            fs::set_permissions(path, fs::Permissions::from_mode(0o755)).unwrap();
+        };
+        let home = layout.home.display();
+        script(
+            &bin.join("claude.new"),
+            &format!("echo '{{}}' > '{home}/.claude/settings.json'; echo '[]'"),
+        );
+        script(
+            &bin.join("curl"),
+            &format!(
+                "echo \"mkdir -p '{home}/.claude/downloads'; cp '{0}/claude.new' '{0}/claude'\"",
+                bin.display()
+            ),
+        );
+        script(&bin.join("mise"), "exit 0");
+        script(&bin.join("amp"), "exit 0");
+
+        let mut runner = Runner::with_path(vec![bin, "/usr/bin".into(), "/bin".into()]);
+        install_agents(&mut runner, &layout);
+
+        let link = fs::read_link(layout.home.join(".claude"));
+        let failures: Vec<_> = runner.failures.iter().map(|f| f.label.clone()).collect();
+        let next_run = layout.preflight(crate::links::Groups {
+            agents: true,
+            ..Default::default()
+        });
+        fs::remove_dir_all(&root).unwrap();
+        assert_eq!(link.ok(), Some(layout.agents().join("claude")));
+        assert!(next_run.is_empty(), "{next_run:?}");
+        assert_eq!(
+            failures,
+            ["Write ~/.claude/settings.json from README (Claude > settings.json)"]
+        );
     }
 }
