@@ -9,7 +9,7 @@
 
 ## Skills
 
-- Personal skills are namespaced `ujuc:<name>`; the upstream plugins use `skill-diet:<name>` and `egm:<name>`, and every other skill directly under `~/.claude/skills/` is bare. When a project skill under `.claude/skills/` covers the same request, use the project skill.
+- Personal skills are namespaced `ujuc:<name>`; the upstream plugin uses `skill-diet:<name>`, and every other skill directly under `~/.claude/skills/` is bare. When a project skill under `.claude/skills/` covers the same request, use the project skill.
 - When a request matches an available skill, invoke it with the `Skill` tool before acting.
 - When a skill names a tool this session lacks, use a local equivalent; if none exists, skip that step and report it.
 

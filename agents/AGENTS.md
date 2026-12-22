@@ -1,7 +1,7 @@
 ## Work Rules
 
 - Commit scopes: `skills` for `claude/skills/` and `claude/evals/`, otherwise `agents`.
-- Personal skills live under `claude/skills/ujuc/skills/<name>/` and load as the `ujuc@skills-dir` plugin, so each is invoked as `/ujuc:<name>`; `dual-brain` (git subtree) and every untracked skill installed directly under `claude/skills/` (such as `ego-browser`) are bare; the upstream plugins `skill-diet` (git subtree) and `egm` (release asset) load as `<name>@skills-dir` and are invoked as `/skill-diet:skill-diet` or `/egm:<skill>`.
+- Personal skills live under `claude/skills/ujuc/skills/<name>/` and load as the `ujuc@skills-dir` plugin, so each is invoked as `/ujuc:<name>`; `dual-brain` (git subtree) and every untracked skill installed directly under `claude/skills/` (such as `ego-browser`) are bare; the upstream plugin `skill-diet` (git subtree) loads as `skill-diet@skills-dir` and is invoked as `/skill-diet:skill-diet`.
 - After changing `agents/claude/skills/ujuc/skills/<name>/`, run `bash agents/claude/skills/ujuc/skills/generate-skills/scripts/validate-skill agents/claude/skills/ujuc/skills/<name>` from the repository root, then run `skill-improver`.
 ## Configuration Boundaries
 

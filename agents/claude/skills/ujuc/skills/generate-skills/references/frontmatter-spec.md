@@ -83,7 +83,7 @@ Two truncations apply:
   via `skillOverrides` (states: `on`, `name-only`, `user-invocable-only`, `off`). `skillOverrides` does not affect skills from
   plugins installed from a marketplace; manage those through `/plugin`.
   **[LOCAL]** Upstream does not say whether it reaches `<name>@skills-dir`
-  plugins (`ujuc:*`, `skill-diet:*`, `egm:*`). Bare-name entries did not
+  plugins (`ujuc:*`, `skill-diet:*`). Bare-name entries did not
   reach `ujuc:*` skills (2026-11-23 agents-md adoption report) and a
   namespaced key is untested, so treat it as unverified and use a
   `Skill(<plugin>:<name>)` deny rule to block one.

@@ -5,7 +5,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const claude = join(homedir(), ".claude");
-const personal = ["ujuc/skills", "egm/skills", "skill-diet/skills", "dual-brain"];
+const personal = ["ujuc/skills", "skill-diet/skills", "dual-brain"];
 
 function pluginSkillDirs(): string[] {
 	try {
