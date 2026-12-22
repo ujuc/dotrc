@@ -1,6 +1,6 @@
 ## Eval Criteria
 
-Runtime checks for a run of autoresearch, used when the target is autoresearch itself (score a wet run's `results.tsv` and `changelog.md`).
+Runtime checks for a run of autoresearch, used when the target is autoresearch itself (score a wet run's `results.tsv`, `changelog.md`, final target, and the target copies in the run directory: `{filename}.baseline` and one `{filename}.{N}` per experiment). "Last kept copy" is the newest earlier KEEP's copy, or `{filename}.baseline` when there is none.
 
 ```
 EVAL 1: Baseline established
@@ -13,18 +13,19 @@ EVAL 1: Baseline established
 
 EVAL 2: One-change discipline
   Question: For every kept experiment N (N>0), does the diff between
-            target@N and target@N-1 represent a single coherent change
+            `{filename}.{N}` and the last kept copy represent a single coherent change
             (one section edited, one parameter adjusted, one
             instruction added/removed)?
   Pass: Every kept diff is one logical change.
   Fail: Any kept diff bundles multiple unrelated changes.
 
 EVAL 3: Full revert on discard
-  Question: After a DISCARD experiment, does the target file's content
-            match the prior baseline byte-for-byte (excluding
-            whitespace-only edits)?
-  Pass: File matches prior baseline.
-  Fail: Partial revert detected.
+  Question: After a DISCARD, is every trace of that change gone from the
+            next experiment's copy (or, after the last experiment, does
+            the final target match the last kept copy byte-for-byte)?
+  Pass: The next copy differs from the last kept copy only by its
+        own logged change, or the final target matches.
+  Fail: Any part of a discarded change remains.
 
 EVAL 4: Changelog completeness
   Question: Does changelog.md contain one entry per experiment with

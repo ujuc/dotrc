@@ -28,7 +28,7 @@ Run no experiment until the user confirms every field below via AskUserQuestion 
 | 5 | **Runs per experiment** (`{runs}`) | integer | `5` |
 | 6 | **Budget cap** (`{budget}`) | integer | `20` |
 
-- `runs`: `1` for deterministic targets (static text rubric, fixed-output scripts); `3–5` for variable LLM output; `8+` only when noise swamps small deltas. Cost scales linearly with `runs × budget`.
+- `runs`: `1` for deterministic targets (static text rubric, fixed-output scripts); `3–5` for variable LLM output; `8+` only when noise swamps small deltas. Cost scales linearly with `inputs × runs × budget`.
 - `budget` (total experiments): `5–10` for exploratory runs or small, near-ceiling targets; `20` typical; `30+` only for large targets with many independent failure modes (returns fall off past ~25).
 
 Execution patterns; each must yield one scorable string:
@@ -69,7 +69,7 @@ Fail condition: [what triggers "no"]
 - Fewer than 3 misses quality dimensions; more than 6 and the target starts parroting the criteria.
 - Settle the set before the loop and score from the run directory's copy (Step 3). A mutation never edits the criteria, even when they ship inside the target: a change that can edit its own check proves nothing. A mid-run change to the set needs the user's confirmation, then a re-baseline (Step 4-5).
 
-Scoring: `max_score = evals × runs`, `pass_rate = passes / max_score`. Compare pass rates, not raw scores.
+Scoring: one run executes every `{inputs}` scenario once, so `max_score = evals × inputs × runs` (held-out inputs are scored apart), `pass_rate = passes / max_score`. Compare pass rates, not raw scores.
 
 ## Step 3: Establish Baseline
 
@@ -77,7 +77,7 @@ Run the target as-is first; this is experiment 0.
 
 1. Create `<state-dir>/agents/autoresearch/{target-name}/{YYYY-MM-DD-NNN}/`, where `<state-dir>` is the output of `printenv XDG_STATE_HOME`, or `<home>/.local/state` when it is empty (`printenv HOME`), written as an absolute path: the permission checker rejects `${...}` and `$(...)` in commands (`{target-name}` = `basename({target})` minus extension; NNN = the day's sequence). Run artifacts live here, not in the target's repository.
 2. Create `results.tsv` there with the header row, and write the confirmed evals to `evals.md` beside it.
-3. Copy the original to `{run-dir}/{filename}.baseline`. The improved target overwrites the original in place; this copy is the only backup.
+3. Copy the original to `{run-dir}/{filename}.baseline`. The improved target overwrites the original in place; this copy is the only backup of the original.
 4. Run the target `{runs}` times with `{inputs}` and `{exec}`, then the held-out inputs the same way; note their pass rate in the row's description. The loop never runs them; only a new `baseline` row (Step 4-5) and Step 6 do. Pin model and effort through the method's own options (`claude -p --model <model-id> --effort <level>` with a full ID such as `claude-opus-5-6`, not an alias). `Skill(...)` uses the target's `model`/`effort` frontmatter when set, else the session's.
 5. Score every output against every eval.
 6. Log experiment 0 with the resolved model ID and effort in its description (`unknown` when the host does not expose one; treat `unknown` as unchanged unless the host reports a change).
@@ -86,7 +86,7 @@ Run the target as-is first; this is experiment 0.
 
 ```
 experiment	score	max_score	pass_rate	status	stop_reason	description
-0	14	20	70.0%	baseline	-	original target — no changes; model <id>, effort <level>
+0	42	60	70.0%	baseline	-	original target — no changes; model <id>, effort <level>
 ```
 
 Report the baseline. At 90%+, ask the user (AskUserQuestion, or plain text) whether optimizing is still worth it.
@@ -107,7 +107,6 @@ Find the evals that fail most, read the actual outputs, and name the pattern:
 | **Buried instruction** | A critical rule sits late and is ignored | Move it to the top of its section |
 | **Over-optimization** | One eval improves while another regresses | Soften the dominant instruction; add a counter-example |
 | **Eval misalignment** | All pass on clearly bad output, or all fail on reasonable output | Leave the target alone; propose the corrected evals to the user (Step 2) |
-| **Overfitting** | Better on test inputs, worse on novel ones | Held-out check (Step 6); add input variety (Gather Context) |
 
 A failure that fits none: log `novel` in the row, propose a fix anyway, and flag the eval criteria for review.
 
@@ -119,7 +118,7 @@ Stay sequential: each mutation is judged against the last KEEP. Parallel candida
 
 ### 4-3. Make the Change
 
-Edit the target with that one mutation.
+Edit the target with that one mutation and copy the result to `{run-dir}/{filename}.{N}` (N = experiment number).
 
 ### 4-4. Run and Score
 
@@ -133,7 +132,7 @@ Compare against the **current baseline** (the latest KEEP or `baseline` row; exp
 - **Score unchanged** → KEEP only when every eval outcome is unchanged and the target is smaller; otherwise DISCARD.
 - **Score worse** → DISCARD.
 
-On DISCARD, revert the file fully; partial reverts accumulate drift.
+On DISCARD, restore the target from the last KEEP's copy (`{filename}.baseline` before the first KEEP); partial reverts accumulate drift.
 
 ### 4-6. Log and Report
 
@@ -173,7 +172,7 @@ After each experiment, append to `changelog.md`:
 
 When the loop stops, report:
 
-1. **Score summary:** latest `baseline` row → final (percent improvement); list earlier baselines with their model and effort, without a cross-model delta. Then run the final target on the held-out inputs and report their pass rate, latest `baseline` row → final: a loop gain they do not share is overfitting, reported as such
+1. **Score summary:** latest `baseline` row → final (percent improvement); list earlier baselines with their model and effort, without a cross-model delta. Then run the final target on the held-out inputs and report their pass rate, latest `baseline` row → final: a loop gain they do not share is overfitting, reported as such with a new run on more varied `{inputs}` as the next step
 2. **Total experiments**
 3. **Keep rate:** kept vs discarded
 4. **Top 3 changes** that helped most
