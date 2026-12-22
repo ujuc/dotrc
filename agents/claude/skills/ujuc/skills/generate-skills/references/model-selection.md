@@ -1,3 +1,17 @@
+---
+source_urls:
+  - https://platform.claude.com/docs/en/models/overview.md  # current lineup: changes when a model ships
+  - https://platform.claude.com/docs/en/build-with-claude/effort.md
+  - https://claude.dev/blog/which-claude-model-should-you-build-with.md
+  - https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md
+last_upstream_check: 2026-12-22
+source_sha256:
+  https://platform.claude.com/docs/en/models/overview.md: 1eb4d520c2aee253ca3a435bf01e12d55302697659980238385c2e110e6e439b
+  https://platform.claude.com/docs/en/build-with-claude/effort.md: e26fd27126cd8d93f82949d991bc7ff6ae5a84983332cc127affe37e43a9dc09
+  https://claude.dev/blog/which-claude-model-should-you-build-with.md: e054c95cddc54fa97b3acd4655e64f60df1a723a892d1c9b73c17fbb8b35d022
+  https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md: 538980935d4382f182b1c16862829f52d40d1a447a285df73bca690b26d35f50
+---
+
 # Workload-Based Model Selection
 
 Local recommendation policy. Profiles describe work, not API model IDs. Check
@@ -87,7 +101,7 @@ profile to these call arguments. Never write them into frontmatter.
 | Profile | `model` / `effort` | Typical work |
 | --- | --- | --- |
 | Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines |
-| Standard | `sonnet` / `medium`; `high` for long or multipart agentic runs (the Sonnet 5.5 guide: at `medium` it may check in before finishing them) | Bounded implementation, multi-file commits, focused exploration, research partial reports |
+| Standard | `sonnet` / `medium`; `high` when `medium` falls short | Bounded implementation, multi-file commits, focused exploration, research partial reports |
 | Advanced | `opus` / `medium`; `high` for verification, review and brownfield debugging | Component design, implementation, synthesis; semantic review and humanizer strict verifiers at `high` |
 | Frontier | `fable` / `medium` (also after an Advanced `high` failure, per step 5); `high` for long unattended runs or a `medium` shortfall; `xhigh` only after a measured gain | Planning and refactors at `medium`, the long unattended part at `high` (the playbook starts at medium; the Fable 5.2 guide starts at `high` and gives `high` to long unattended runs) |
 
@@ -111,7 +125,8 @@ calling skill's `references/roles/` and the dispatch prompt begins with
 ## Agent teams
 
 For a lead coordinating several workers ([multi-agent scaling post](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/),
-[model-choice playbook](https://claude.dev/blog/which-claude-model-should-you-build-with/); last checked 2026-11-10):
+[model-choice playbook](https://claude.dev/blog/which-claude-model-should-you-build-with/); last checked 2026-11-10,
+playbook 2026-12-22):
 
 - Playbook: use an Advanced or Frontier lead with Standard workers only for
   work bigger than one context window; skip it for one chain of dependent steps.
@@ -159,22 +174,45 @@ requiring it or dropping it:
 | `generate-agent-docs` writer: worker against inline, n=2, scored by the verifier | Inline cost 28% less and drew a verifier FAIL in both runs; the worker drew none. Inline read 2 and 4 of the role's 6 rulebooks; the worker's reads were not counted, so the cause is unconfirmed | Required |
 | `generate-agent-docs` second reviewer: documents-only reviewer after the verifier, 12 seeded defects in 2 document sets, 5 runs per role | The reviewer found no defect the verifier missed. Untested: a verifier given wrong inputs | Removed |
 
+Effort measurement (2026-12-22, Opus 5.6 at `medium` against `high`, isolated
+`claude -p` runs, scored by script against seeded defects; the rule set before
+the runs was to lower only if `medium` equalled `high`):
+
+| Task | `medium` | `high` | Reading |
+| --- | --- | --- | --- |
+| Review of a 180-line Python file (10 defects), `generate-agent-docs` verifier role (9 defects), debugging a small Python package (5 hidden checks); n=3 each | 72/72 | 72/72 | Every run was perfect, so these tasks cannot separate the levels |
+| Read-only review of a 900-line Rust installer, 14 subtle defects, n=4 | 33/56, 61 s | 34/56, 79 s | One extra hit is within noise. All eight runs missed the same five defects, so more effort did not reach them |
+
+`high` stays for verification and review because `medium` did not equal it, but
+the gain is unproven at about 30% more time: an explicit `medium` choice is
+reasonable. Hard brownfield debugging was not measured.
+
 ## Source basis
 
-Repository policy inferred from vendor descriptions. Last checked: 2026-11-10.
+Repository policy inferred from vendor descriptions. Last checked: 2026-12-22.
+`upstream-check` compares the pages in this file's frontmatter; a new model
+changes the overview, so re-check the tables above against it, look for that
+model's own guide or post, and replace the older URL in `source_urls`.
 
 - [Claude model overview](https://platform.claude.com/docs/en/models/overview)
   and [cost and intelligence guidance](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence):
   compare cost per completed task; a stronger model may avoid retries. Claude
   Mythos 5.2 is Fable 5.2 for verified organizations, not a separate candidate.
   The overview: *"Use Claude Fable 5.2 for demanding reasoning and long-horizon
-  agentic work, or when your evals on Claude Opus 5.5 at higher effort still
+  agentic work, or when your evals on Claude Opus 5.6 at higher effort still
   fall short."*
+- [Effort](https://platform.claude.com/docs/en/build-with-claude/effort): start
+  Sonnet 5.6 at `medium`, and go higher when that is not enough.
 - [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2):
   effort, early stopping, subagents and earlier-model instructions for Fable
-  5.2. Fetch it live; read the [2026-12-18 backup](prompting-claude-fable-5-2.md)
+  5.2. Fetch it live; read the [2026-12-22 backup](prompting-claude-fable-5-2.md)
   only when the fetch fails, and say so in one line.
 - [Which Claude model should you build with](https://claude.dev/blog/which-claude-model-should-you-build-with/):
   start on Opus 5.5 at medium; move down for well-scoped or side tasks; move up
   to Fable 5.2 *"when Opus 5.5 at high still falls short, or for long unattended
-  runs"*; adjust effort before switching models.
+  runs"*; adjust effort before switching models. The post still names the
+  5.5 models.
+- [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/):
+  the 5.6 update: start Opus 5.6 at `medium` and re-test levels carried over from
+  5.5; *"Try low on tasks that you can quickly check"*; Fable 5.2 for leading a
+  large team of agents or days of unattended work.
