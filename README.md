@@ -288,12 +288,6 @@ ln -sf ${DOTRC_AGENTS_DIR}/claude ${HOME}/.claude
   "feedbackDrafts": "notify",
   "spinnerTipsEnabled": false,
   "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "low"
-    },
     "claude-fable-5-2": {
       "effortLevel": "high"
     }
