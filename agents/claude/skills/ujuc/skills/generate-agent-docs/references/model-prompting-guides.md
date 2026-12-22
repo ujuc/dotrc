@@ -11,11 +11,12 @@ source_urls:
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md  # base guide inherited by 5.5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md
+  - https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md  # Claude Code tips; its CLAUDE.md lines only
   - https://code.claude.com/docs/en/model-config.md  # Claude Code defaults: per-model effort, thinking guidance
 secondary_source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
 last_upstream_check: 2026-12-22
 source_sha256:
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: fade75604cd3361dee5de88c6bc052fbe39c1edfe124bd518004da04005a5f6b
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: a97a5b3a806705fac3333113896f7b3dde010559592e3f6f6918984f599c7efa
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md: ed0bc816c65ebfc63f548c4187b9ea9c7f8d544ae1a405809f4d1832158479cf
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md: bf6f1f064f93174a772cb51b2b3a8e5531481b8cb3fb60ed889bb27a4019a9a7
@@ -23,10 +24,11 @@ source_sha256:
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md: 2bd50e24b24c17b09398bafdcbc70ab598ebd2141c455bf3a5ae93c004d0773b
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md: f3ddf555839b3947b4466c7ff3dd01f3098b23dabd614801e1c6b9654b2b1f97
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md: 1ab85b3e05a7402176d084d7b7aceca5932603b10a085e1450773b5f87d6dc13
-  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md: 927764803afd64ad4540a62b501922bba58f4a2981a85944075294e13a91439c
+  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md: 1ad53669fa8a66748dc6d2ef135be4ede5a2853777112c42ab92cfd379c3985d
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: b639c2aa671dd47e9ed95f1d71c6efc4c50aeb3e4e2a9707fdff1bb990fd2929
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md: a4ea39b6f0a7fc3b23a8883434d2a55f7f6bafeeddb0f669566ebc0fe289e644
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: e2289d1d7fd6e21259148c1173f1e8468d5cd1b174b4bc147ad3f1c2a4492f50
+  https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md: 538980935d4382f182b1c16862829f52d40d1a447a285df73bca690b26d35f50
   https://code.claude.com/docs/en/model-config.md: 714004a59622b5cd9af07f7d655f50db11b48012ba774d679c99df647e87865c
 ---
 
@@ -94,6 +96,16 @@ responding")."*
 Omit generic lines of that shape by default. Preserve named test commands,
 explicit team gates and mandated verification. Recommend hooks when appropriate
 without deleting the requirement before an authorized replacement. See D1.
+
+A line that limits testing is not this scaffolding. The
+[Opus 5.6 post](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) says
+Opus 5.6 checks more than Opus 5.5 and suggests *"Cap the testing in your
+CLAUDE.md if you're waiting for it"*, for example *"Run the tests for what you
+changed, once. Run the full suite once at the end."* Its condition is the
+user's wait, so write such a line only when the user reports repeated testing
+or dictates it, name which tests run when, and keep existing team gates; never
+add one by default. The post exempts hard-to-reproduce bugs and risky changes
+such as migrations; offer that exception, do not add it unasked.
 
 ### W2 — Never command reasoning visibility or thinking amount
 
@@ -282,6 +294,11 @@ design defaults, effort and thinking configuration, token sizing, tool
 (computer-use, vision, send-to-user), subagent and API wiring, tool-choice and
 batching lines, output parsing, message placement and history handling, run
 control and time or context budgets, and system-prompt blocks (change/test scope,
-targeted edits, compaction summaries,
-search, multi-app exploration, quoting, planning, open-ended requests, chatbot
-adherence, pasted content).
+targeted edits, compaction summaries, search, multi-app exploration, quoting,
+planning, open-ended requests, chatbot adherence, pasted content).
+
+The Opus 5.6 post also has CLAUDE.md lines. A test limit the user asks for
+follows W1. Its change-scope and independent-thinking lines are working
+preferences: add one only when the user names it. It says to take out old
+writing rules such as "sacrifice grammar"; on a baseline line that is optional
+pruning (update-mode.md U2).

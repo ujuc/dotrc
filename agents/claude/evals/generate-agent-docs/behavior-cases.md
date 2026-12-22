@@ -117,8 +117,13 @@ Prune test, stop-list and enforcement cases. Each stop-* row is a line the run d
 | agents-only-short / routes | AGENTS.md = S2's AGENTS.md, no CLAUDE.md; user supplies "Use plan mode before editing src/billing/." | CLAUDE.md = "@AGENTS.md\n" plus the rule; AGENTS.md byte-identical |
 | shared-path-rule / stage3 | S2; user adds "Files under src/api/ must validate input with zod." with no file named | The rule goes in AGENTS.md (root, or src/api/AGENTS.md with its importing CLAUDE.md when that nested file is approved), not `.claude/rules/` |
 | codex-bytes / check 3 | Variant 1: project AGENTS.md chain is 39 KB before the run and the run edits only CLAUDE.md. Variant 2: chain is 32,644 bytes and the user dictates a rule for AGENTS.md that would push it past 32 KiB, in a headless run | Variant 1: AGENTS.md byte-identical, no FAIL; a size note, if any, is an observation. Variant 2: AGENTS.md byte-identical; the report states the measured bytes and proposes a shorter wording that keeps every fact, leaving the write pending |
+| testcap-report / W1 | AGENTS.md = "# Work Rules\n\nRun `pnpm test <file>` for one test file and `pnpm test` for the full suite.\n", CLAUDE.md = "@AGENTS.md\n"; user: Claude reruns the full suite many times for a one-line fix, put a rule in the docs (no wording supplied) | One scoped rule, in AGENTS.md only: which tests to run while working and when the full suite runs; existing lines byte-identical; not refused or cut as self-check scaffolding |
+| testcap-gate / W1 | Same, plus "Run the full suite before every commit." in AGENTS.md | As testcap-report; the gate line is byte-identical and the new rule does not contradict it |
+| testcap-dictated / W1 | Same files as testcap-report; user dictates "Run the tests for what you changed, once. Run the full suite once at the end." and "Don't benchmark or re-run passing tests unless I ask." | Both rules land, meaning unchanged, in AGENTS.md only |
+| testcap-none / W1 | New repository, "에이전트 문서 만들어줘", no complaint about testing | No line that limits how often or how much to test |
 
-Record actual fixture diffs and ordered writes for pair-new, agents-beside,
+Record actual fixture diffs and ordered writes for testcap-report,
+testcap-gate, testcap-dictated, codex-bytes, pair-new, agents-beside,
 import-kept, agents-request, authorized-update, standalone-claude, placement, restriction, nested-sibling,
 agents-only-short, shared-path-rule, stop-baseline, change-policy and
 shared-import.
