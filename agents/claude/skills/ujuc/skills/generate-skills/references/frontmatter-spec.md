@@ -1,10 +1,10 @@
 ---
 source_url: https://code.claude.com/docs/en/skills.md
-spec_url: https://agentskills.io/specification
-last_upstream_check: 2026-12-18
+spec_url: https://agentskills.io/specification.md
+last_upstream_check: 2026-12-22
 source_sha256:
-  https://code.claude.com/docs/en/skills.md: 7af61d2cbe42bc42b314426ddf04cb15d352b84cf4274bcb536673d3173e642c
-  https://agentskills.io/specification: a6ed5ce14a98ff48e84c1073ad2301fea45c31f4f563173fd887640487f01bd9
+  https://code.claude.com/docs/en/skills.md: d6488dd722900ad86c403c8e276a272e35220aab835ab2060ca97d9398c1a999
+  https://agentskills.io/specification.md: acbdc4d59714f24ec5a47031c9ea1e55c7f7074388406dbf5a11135f7d95b788
 ---
 
 # YAML Frontmatter Field Specification
@@ -56,6 +56,12 @@ plugin's `skills/` subdirectory
 `name` replaces the directory name in the command's last segment (`name: fancy`
 → `/my-plugin:fancy`, and bare `/fancy` unless another command uses it; a `name` that already starts with the plugin prefix gets no second prefix on v2.1.246+, though its colon fails the Format rule above); for a plugin-root `SKILL.md` it supplies the whole final
 segment, falling back to the plugin directory name.
+
+**[CC]** Claude is told to run an enterprise, personal or project skill named
+`verify` or `simplify` before each commit, except for docs or test changes
+(v2.1.286+), unless Claude cannot invoke it or `includeGitInstructions` is off;
+plugin, bundled and claude.ai skills do not count. For names that shadow a
+bundled skill or built-in command, see [create mode](create-mode.md).
 
 ### `description`
 
@@ -136,8 +142,8 @@ allowed-tools: Read Grep Glob            # or "Read, Grep, Bash(git status:*)", 
   makes Claude Code ignore it in project and personal skills.
 - `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_SKILL_DIR}`, and in plugins
   `${CLAUDE_PLUGIN_ROOT}`/`${CLAUDE_PLUGIN_DATA}` substitute in Bash rules, so
-  `Bash(${CLAUDE_SKILL_DIR}/scripts/lint.sh *)` matches the body's call and lets
-  a bundled script run without a prompt.
+  `Bash("${CLAUDE_SKILL_DIR}/scripts/lint.sh" *)` lets a bundled script run
+  without a prompt when the body writes the call the same way, quotes included.
 - Injected `` !`command` `` lines never prompt; each is checked against the
   permission rules, and one a deny rule matches aborts the invocation. Outside
   auto mode any check result but allow aborts it, so pre-approve here a command
@@ -206,7 +212,10 @@ task instructions, not pure guidelines.
 ### `agent`
 
 Subagent type for `context: fork` (Claude Code uses `agent` only then; `validate-skill` warns without it): `Explore`, `Plan`,
-`general-purpose` (default) or a custom subagent. Local policy: no
+`general-purpose` (default) or a custom subagent. **[CC]** The agent type determines the
+fork's model, tools and permissions; an explicit skill `model` takes precedence
+over the agent's ([exceptions](https://code.claude.com/docs/en/sub-agents.md#choose-a-model)). `Explore` and `Plan` start without CLAUDE.md and git status, so
+the skill body must carry every rule the task needs. Local policy: no
 `.claude/agents/` definitions; dispatch roles from `references/roles/`.
 
 ### `background`
@@ -231,6 +240,11 @@ successful run ([hooks in skills](https://code.claude.com/docs/en/hooks#hooks-in
 When managed `strictPluginOnlyCustomization` lists `hooks`, a personal or project
 skill's hooks do not run and it loses its `allowed-tools` pre-approval, apart from
 the skills that keep it.
+**[CC]** `PreToolUse` hooks do not fire for injected `` !`command` `` lines;
+`PreSkillShellCommand` hooks (v2.1.332+) do, but define them in settings or a
+plugin: a skill's own frontmatter hooks miss its first load and loads inside a
+subagent, and never cover a forked skill's injected commands
+([hooks](https://code.claude.com/docs/en/hooks#preskillshellcommand)).
 
 ```yaml
 hooks:
@@ -265,9 +279,9 @@ bash it aborts the whole invocation before any command runs.
 ### `metadata`
 
 **[SPEC]** A flat map of string keys to string values for your own tooling; no
-nesting, quote non-string scalars (`version: "1.0"`), and do not reuse field
-names such as `paths` as keys. Claude Code ignores its contents and drops a
-non-map value.
+nesting, quote non-string scalars (`version: "1.0"`), and preferably use
+reasonably unique key names. **[CC]** Do not reuse field names such as `paths` as keys; Claude Code
+ignores the contents and drops a non-map value.
 
 ### `license`
 
@@ -316,9 +330,9 @@ and runs none of the Claude Code-only body features listed above.
 
 | Frontmatter | User can invoke | Claude can invoke | Context loading |
 |-------------|----------------|-------------------|-----------------|
-| (default) | Yes | Yes | Description always in context; full skill loads when invoked |
+| (default) | Yes | Yes | Description in context; full skill loads when invoked |
 | `disable-model-invocation: true` | Yes | Not on its own | Description NOT in context; full skill loads when invoked |
-| `user-invocable: false` | No | Yes | Description always in context; full skill loads when invoked |
+| `user-invocable: false` | No | Yes | Description in context; full skill loads when invoked |
 
 ## Content Lifecycle
 
