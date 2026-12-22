@@ -34,9 +34,9 @@ draw it outside the skill and link the file. (Adapted from Superpowers
 
 ## Gotchas
 
-Every skill keeps a Gotchas section: failure points the model hits, edge cases,
-hard-to-debug mistakes, each stated with the correct approach. Seed it at
-creation and add to it as new failures appear.
+Add a Gotchas section when the skill has failure points the model really hits,
+each stated with the correct approach. Add an entry when a failure recurs or
+one occurrence is severe, not after every stumble.
 
 ## Setup and state
 

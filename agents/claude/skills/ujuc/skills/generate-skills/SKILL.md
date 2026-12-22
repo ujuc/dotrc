@@ -155,6 +155,9 @@ skill is the baseline, and the scenarios include the cases in
 This skill owns those files: when the requested change alters what a case
 expects, rewrite that case before the baseline runs, so Step 5 reruns the
 same case; never edit a case to make a failing candidate pass.
+Before the first full run, score one answer that should pass and one that
+should fail with the grader; fix it until both score right, then freeze it for
+baseline and candidate.
 Keep the prompts and observed result for Step 5, and pick the guidance
 form from that failure ([guidance testing](references/guidance-testing.md)).
 If the baseline passes, do not invent a failure; a reproduced contradiction
