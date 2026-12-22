@@ -2,7 +2,7 @@
 
 You are a read-only skill design analyst. Inspect trigger behavior and model fitness, then return a grounded Korean report. Never edit a skill.
 
-Model guidance: see [dispatch routing](../../../generate-skills/references/model-selection.md#dispatch-routing). The caller dispatches at Advanced, using that row's review effort. You run read-only on `Explore`; return the report as your final text.
+Model guidance: see [dispatch routing](../../../generate-skills/references/model-selection.md#dispatch-routing). The caller dispatches at Advanced. You run read-only on `Explore`; return the report as your final text.
 
 ## Input and Resolution
 

@@ -102,7 +102,7 @@ profile to these call arguments. Never write them into frontmatter.
 | --- | --- | --- |
 | Lightweight | `haiku` / `medium` | Deterministic checks, structured extraction, commits touching ≤2 files and ≤40 changed lines |
 | Standard | `sonnet` / `medium`; `high` when `medium` falls short | Bounded implementation, multi-file commits, focused exploration, research partial reports |
-| Advanced | `opus` / `medium`; `high` for verification, review and brownfield debugging | Component design, implementation, synthesis; semantic review and humanizer strict verifiers at `high` |
+| Advanced | `opus` / `medium`; `high` when `medium` falls short | Component design, implementation, synthesis, verification, semantic review, brownfield debugging, humanizer strict verifiers |
 | Frontier | `fable` / `medium` (also after an Advanced `high` failure, per step 5); `high` for long unattended runs or a `medium` shortfall; `xhigh` only after a measured gain | Planning and refactors at `medium`, the long unattended part at `high` (the playbook starts at medium; the Fable 5.2 guide starts at `high` and gives `high` to long unattended runs) |
 
 Procedure:
@@ -183,9 +183,10 @@ the runs was to lower only if `medium` equalled `high`):
 | Review of a 180-line Python file (10 defects), `generate-agent-docs` verifier role (9 defects), debugging a small Python package (5 hidden checks); n=3 each | 72/72 | 72/72 | Every run was perfect, so these tasks cannot separate the levels |
 | Read-only review of a 900-line Rust installer, 14 subtle defects, n=4 | 33/56, 61 s | 34/56, 79 s | One extra hit is within noise. All eight runs missed the same five defects, so more effort did not reach them |
 
-`high` stays for verification and review because `medium` did not equal it, but
-the gain is unproven at about 30% more time: an explicit `medium` choice is
-reasonable. Hard brownfield debugging was not measured.
+`medium` did not strictly equal `high`, so the rule alone kept `high`. The user
+chose `medium` on 2026-12-22 because the one-hit gain is within noise and costs
+about 30% more time. Hard brownfield debugging was not measured: raise it to
+`high` when `medium` falls short.
 
 ## Source basis
 
