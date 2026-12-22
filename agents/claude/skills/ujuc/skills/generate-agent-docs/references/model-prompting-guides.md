@@ -149,8 +149,9 @@ actions you want double-checked"*. A validation line such as *"“stop and revie
 at the first error” can block autonomous work, so remove or narrow the stopping
 conditions that you don’t need."*
 
-Name the paths, directories or file types a rule covers. Path-bound rules prefer
-`.claude/rules/` with `paths`. Where an action stays allowed with approval, write
+Name the paths, directories or file types a rule covers. A path-bound rule goes
+where [Section D](stage3-generator.md#section-d--path-rules) places it: only a
+Claude-only one in `.claude/rules/` with `paths`. Where an action stays allowed with approval, write
 that condition ("ask before deleting files"), not "never delete files". An
 approval rule names its exact actions; list the routine steps that need no
 approval instead of a general act-freely line. A stop condition names the

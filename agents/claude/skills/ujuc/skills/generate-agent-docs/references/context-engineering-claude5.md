@@ -88,7 +88,7 @@ Use all four when deciding where a Stage 1/2 finding goes:
 | Layer | Holds | This skill's stance |
 | --- | --- | --- |
 | System prompt / harness | What product the agent operates inside | **Out of scope** — never emitted into a project file |
-| CLAUDE.md | Brief repo purpose, then mostly gotchas; nothing obvious from the file system or repo | The skill's primary output; keep lightweight |
+| CLAUDE.md | Brief repo purpose, then mostly gotchas; nothing obvious from the file system or repo | Split by [ownership](stage3-generator.md#ownership-agentsmd-shared-claudemd-claude-only): shared lines in AGENTS.md, Claude-only lines in CLAUDE.md; keep both lightweight |
 | Skills | Sometimes-relevant procedures, team opinions — *"lightweight guides to let Claude find information when needed. Avoid making them overconstrained, except in highly important areas."* | Recommend one instead of a section (C2) |
 | Linked references | In-depth material read on demand | contributing-docs/; CLAUDE.md @imports load in full, not on demand. |
 
