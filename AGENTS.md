@@ -1,6 +1,6 @@
 Dotfiles (zsh, Ghostty, Starship, bat, tig, Zed) plus the Claude Code configuration under `agents/`, deployed as symlinks by `scripts/install.sh`.
 
-`agents/claude/AGENTS.global.md` is the shared user-global instruction layer, linked to `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md` and imported by `agents/claude/CLAUDE.md` (`~/.claude/CLAUDE.md`), which keeps only Claude-only rules. Project rules live in this file and the nested `AGENTS.md` files under `agents/`; each has a sibling `CLAUDE.md` that imports it.
+`agents/claude/AGENTS.global.md` is the shared user-global instruction layer, linked to `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md` and `$XDG_CONFIG_HOME/amp/AGENTS.md` and imported by `agents/claude/CLAUDE.md` (`~/.claude/CLAUDE.md`), which keeps only Claude-only rules. Project rules live in this file and the nested `AGENTS.md` files under `agents/`; each has a sibling `CLAUDE.md` that imports it.
 
 ## Work Rules
 
