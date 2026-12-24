@@ -69,8 +69,9 @@ lower effort level than you used on the smaller one" and lists Fable 5.2 at
 
 1. A reader asks "which model when unsure?" — the policy must answer Advanced (Opus 5.5, medium), not Standard. Checked in Task 2 Step 4.
 2. A skill dispatches Frontier for a long unattended run — the routing row must give an effort that `Agent` accepts and the escalation order must not jump to `xhigh`. Checked in Task 2 Step 4.
-3. `generate-agent-docs` writes a CLAUDE.md for a Fable 5.2 project — a Fable 5.1 finding must not be attributed to 5.2 unless the 5.2 guide restates it. Checked in Task 1 Step 4.
-4. A stale `fable-5-1` / `Mythos 5.1` mention survives in a candidate or routing context. Checked in Task 5 Step 1.
+3. Main model is Fable 5.2 with `advisorModel: fable` — still a valid pairing; an `opus` advisor would be silently dropped. Checked in Task 4 Step 3.
+4. `generate-agent-docs` writes a CLAUDE.md for a Fable 5.2 project — a Fable 5.1 finding must not be attributed to 5.2 unless the 5.2 guide restates it. Checked in Task 1 Step 4.
+5. A stale `fable-5-1` / `Mythos 5.1` mention survives in a candidate or routing context. Checked in Task 5 Step 1.
 
 ---
 
@@ -130,6 +131,7 @@ dispatching skill links the former; the latter is scoped to skill generation.
 
 - [x] **Step 1:** Apply D3 to the README block. The `claude-fable-5-2` key is inferred from the documented canonical-name rule, not shown in a doc example; note this nowhere in the README, only in the report.
 - [x] **Step 2:** If approved, apply the same keys to the live file with `jq … >| tmp && [ -s tmp ] && mv` (noclobber guard).
+- [x] **Step 3:** Confirm `advisorModel: "fable"` stays valid for Opus 5.5 and Fable 5.2 main models (advisor pairing table).
 
 ### Task 5: Verification
 
@@ -145,4 +147,5 @@ dispatching skill links the former; the latter is scoped to skill generation.
 | README says `claude-opus-5-5` medium, live is `high` + `autoCompactWindow` | one bootstrap truth | settle in D3 | diff README block vs live |
 | `teammateMode` `auto` (settings) vs `tmux` (`~/.claude.json`) | predictable teams | pick one | `/config` |
 | Explore runs on the session model (Opus under Fable) | cheaper discovery | D4: user `Explore` agent with `model: haiku` + install link | sub-agent list |
+| Advisor shows little measured gain (playbook) | cost | measure consult rate before keeping `advisorModel` | session cost per task |
 | Fable 5.2 guide: cautious instructions build up in memory/CLAUDE.md | fewer needless approvals | audit `agents/claude/CLAUDE.md` and memory with `generate-agent-docs` | run on Fable 5.2 |
