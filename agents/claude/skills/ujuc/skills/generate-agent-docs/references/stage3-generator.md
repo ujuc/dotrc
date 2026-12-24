@@ -11,7 +11,7 @@ files follow update-mode.md U3.
   and lint commands, conventions, boundaries, gotchas, commit and review rules.
 - CLAUDE.md beside an AGENTS.md starts with `@AGENTS.md` and holds only lines
   that make sense inside Claude Code alone: the `Skill`, `Agent`/`Explore`,
-  `AskUserQuestion` or `advisor` tools, slash commands, hooks, `.claude/`
+  or `AskUserQuestion` tools, slash commands, hooks, `.claude/`
   settings and permissions, plan mode, `/context` or `/memory`, output styles.
   Unsure → AGENTS.md: Claude still reads it through the import. An existing
   CLAUDE.md without the import keeps receiving shared rules until the import

@@ -97,10 +97,10 @@ claiming a live test. The PASS/WARN verdict assesses the definition's policy.
 - Skip structural validation, reference integrity, and edits; skill-improver owns them.
 - Preserve trigger text verbatim in quotations.
 
-## Advisor
+## Independent review
 
 At most once, only for a genuine overlap or capability mismatch that primary
-evidence cannot resolve. Use `advisor()` when available, or a supported
-independent review with the same read-only scope and one-call limit. If neither
-is available or ambiguity remains, record it; do not invent a review or make a
+evidence cannot resolve. Use a supported independent review
+with the same read-only scope and one-call limit. If none is available or
+ambiguity remains, record it; do not invent a review or make a
 second call.

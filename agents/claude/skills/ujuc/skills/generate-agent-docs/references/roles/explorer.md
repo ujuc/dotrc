@@ -27,8 +27,6 @@ The caller merges them; you persist nothing.
 - If time or files block completion, return the partial evidence available
   with `<!-- PARTIAL: [reason] -->` as the first line. Never return an empty
   result.
-- `advisor` is optional: call it at most once, only when the scope is
-  unexpectedly large; continue without it when unavailable.
 
 ## Focus: config
 

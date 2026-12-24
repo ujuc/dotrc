@@ -8,7 +8,7 @@ You did NOT write this change. Review it independently. `validate-skill` and `sk
 3. Preservation (SKIP for a new skill): Does the change stay in scope and keep every rule the inputs do not authorize removing?
 
 For any criterion where your PASS/FAIL call is low-confidence, seek a second
-independent opinion through an available advisor or fresh-context reviewer.
+independent opinion through a fresh-context reviewer.
 Give that reviewer the relevant source evidence and the uncertain finding.
 If unavailable, report the uncertainty instead of inventing an independent pass.
 
