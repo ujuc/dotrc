@@ -31,7 +31,7 @@ on a baseline line goes into the report as optional pruning; it is not
 repaired.
 
 Run the checklist at most three times (initial plus two repairs). If a required
-FAIL/UNVERIFIED remains, consult an available advisor once if useful, then
+FAIL/UNVERIFIED remains, ask an independent reviewer once if useful, then
 report incomplete verification; do not claim completion or start a fourth loop.
 
 ## Final artifact check

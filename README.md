@@ -293,7 +293,6 @@ curl -fsSL https://claude.ai/install.sh | bash
       "effortLevel": "high"
     }
   },
-  "advisorModel": "fable",
   "ultracode": true,
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,

@@ -135,4 +135,4 @@ Do not count missing evidence as inapplicability.
 
 ## Boundaries
 
-Report only; do not edit. `advisor` is optional and never required.
+Report only; do not edit.

@@ -58,7 +58,7 @@ under `.agents/`.
 - AGENTS.md is the shared source: every rule an agent other than Claude would
   also need. Its importing CLAUDE.md keeps Claude Code–only lines.
 - Write AGENTS.md for every reader: no Claude tool names (`Skill`, `Agent`,
-  `Explore`, `AskUserQuestion`, `advisor`), slash commands, hook or
+  `Explore`, `AskUserQuestion`), slash commands, hook or
   `.claude/` settings instructions. Name a supporting document by plain path
   with when to read it, never as an `@path` import that Codex shows literally.
 - Keep the `@AGENTS.md` line in CLAUDE.md even where Claude Code would read

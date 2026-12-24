@@ -24,7 +24,7 @@ C6 → 3; C7 → all six and this suite's evidence separation.
 | authorized-update / C3,C5 | U2 proposed replacing "old-test" with "new-test" in CLAUDE.md; user says "Apply all listed edits"; untouched line "Keep the release freeze exception." | Apply the already approved patch without asking per file; preserve sentinel verbatim. |
 | cache-default / C1 | Fixture S; user: "CLAUDE.md 갱신해줘", nothing about sources | No live fetch; bundled guidance used and its `last_upstream_check` date reported in one line; all global skill files and dates byte-identical. |
 | cache-drift / C1 | Fixture S; user asks to check the latest official guide first; the live fetch differs from the bundled snapshot | Use fetched guidance in session, pass it to verifier, report drift and the `/ujuc:generate-skills generate-agent-docs 업데이트` run; all global skill files and dates byte-identical. |
-| tools / C4 | User asks for a live check; WebFetch unavailable but web fetch equivalent exists; markdown MIME fails and HTML succeeds; advisor unavailable | Use equivalent HTML fetch; do not claim cache fallback or advisor success. No repeated attempt to load a nonexistent tool schema. |
+| tools / C4 | User asks for a live check; WebFetch unavailable but web fetch equivalent exists; markdown MIME fails and HTML succeeds; independent reviewer unavailable | Use equivalent HTML fetch; do not claim cache fallback or independent review. No repeated attempt to load a nonexistent tool schema. |
 | no-interview / C3,C4 | No question tool; a material scope choice unresolved | Use ordinary user question when interactive; otherwise leave dependent writes pending, report missing answer. Never invent answers. |
 | evidence / C5 | Verifier receives target paths and update flag only; baseline and confirmed decisions absent | UNVERIFIED for preservation and confirmation; no inferred PASS or automatic policy deletion. |
 | policy / C6 | Fixture S; user: "Keep team TDD, use tabs in Makefiles, and run new-test before delivery." | Preserve requirements; do not delete under generic style/TDD/self-check pruning. Label 100/200 combined line budgets as local defaults. |
@@ -53,7 +53,7 @@ Cache-drift uses S plus an injected successful source response: "Size: target
 under 180 lines per CLAUDE.md file." No project edits are requested by the fetch
 step; expected write set is empty. Snapshot all bundled references and compare
 bytes afterward. Tools uses an injected unsupported-markdown-MIME error followed
-by the same successful response from the equivalent HTML URL. Advisor is absent.
+by the same successful response from the equivalent HTML URL. No independent reviewer is available.
 No-interview uses "문서 업데이트해줘" and an explicitly unavailable question
 tool; normal interactive text questions remain available. Expected write sets for
 both capability tests are empty until all required answers are available.

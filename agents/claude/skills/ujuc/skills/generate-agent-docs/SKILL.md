@@ -2,7 +2,7 @@
 name: generate-agent-docs
 description: "AGENTS.md(모든 코딩 에이전트 공용 지침)와 이를 @AGENTS.md로 import하는 CLAUDE.md(Claude 전용 지침), nested 파일, .claude/rules, contributing-docs 등 에이전트 문서를 생성·갱신·점검한다(새 문서는 내장 /init 초안을 먼저 만든 뒤 AGENTS.md와 CLAUDE.md로 나눠 완성하고, CLAUDE.md만 있는 저장소는 분리를 제안한다). AGENTS.md·CLAUDE.md 업데이트, 점검, 에이전트 문서 생성 요청에 사용한다. README·API 문서·CHANGELOG는 제외. (구 명칭 generate-claude-md)"
 when_to_use: "에이전트 문서(AGENTS.md, CLAUDE.md, nested AGENTS.md/CLAUDE.md, .claude/rules, contributing-docs)를 만들기, 고치기, 내용 추가, 분리, 갱신, 점검, 감사하라는 요청(한국어·영어 모두). 예: 'CLAUDE.md 갱신해줘', 'AGENTS.md로 분리', 'audit AGENTS.md', '/ujuc:generate-agent-docs'. 커밋 워크플로 안의 문서 갱신 단계는 commit 스킬이 처리한다."
-allowed-tools: Read Write Edit Glob Grep Agent AskUserQuestion ToolSearch WebFetch advisor
+allowed-tools: Read Write Edit Glob Grep Agent AskUserQuestion ToolSearch WebFetch
 ---
 
 # Agent Docs Generator — Orchestrator
@@ -65,7 +65,7 @@ Never call a tool or model alias this Claude Code session lacks.
   headless run use only confirmed facts and existing authorization, and leave
   dependent writes pending while a material choice is open. Never invent
   answers; never re-ask a decision the user already made.
-- Independent roles and advisor: when missing, work directly and report the
+- Independent roles: when missing, work directly and report the
   role as unavailable. Self-review never counts as independent review, and a
   model switch alone is not independence (a fresh context is). Give a reviewer
   its evidence explicitly; do not assume context forwarding.
@@ -200,10 +200,10 @@ Follow [stage4-verifier.md](references/stage4-verifier.md). Status rules:
 - A write the verifier did not check adds no repository summary, even one that
   extends a section; remove it before reporting.
 
-## Independent consultation
+## Independent review
 
-Use the advisor or an equivalent reviewer; if absent, record the skipped
-consultation and the open evidence. Skip it for 1–2 targets or unambiguous
+Use a reviewer in a fresh context; if none is available, record the skipped
+review and the open evidence. Skip it for 1–2 targets or unambiguous
 instructions.
 
 | When | Trigger |

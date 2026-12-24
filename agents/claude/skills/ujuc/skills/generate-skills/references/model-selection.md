@@ -111,9 +111,7 @@ Procedure:
    line which profile was chosen and why (예: "파일 1개, 12줄이라 Lightweight(haiku)로 초안을 뽑습니다").
 2. If the step sits between two rows, ask with `AskUserQuestion`; the options
    are the two rows.
-3. Call `advisor` at most once, only when the choice materially changes cost
-   or outcome and the evidence does not settle it.
-4. Pass `model` and `effort` as `Agent` arguments. An explicit user model
+3. Pass `model` and `effort` as `Agent` arguments. An explicit user model
    choice for the session or task wins over the table.
 
 Read-only roles dispatch as `Explore` (no `Edit`/`Write`; `Bash` available) and
