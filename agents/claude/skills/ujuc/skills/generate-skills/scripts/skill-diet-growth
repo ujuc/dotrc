@@ -17,7 +17,9 @@ max_pct=10
 if [ "${2:-}" = "--max-pct" ]; then
   max_pct="${3-}"
   [[ "${max_pct}" =~ ^[0-9]+$ ]] || { echo "error: --max-pct needs a number" >&2; exit 2; }
+  shift 2
 fi
+[ "$#" -le 1 ] || { echo "error: unexpected argument: $2" >&2; exit 2; }
 [ -f "${dir}/SKILL.md" ] || { echo "error: ${dir}/SKILL.md not found" >&2; exit 2; }
 
 name="$(basename "$(cd "${dir}" && pwd -P)")"
