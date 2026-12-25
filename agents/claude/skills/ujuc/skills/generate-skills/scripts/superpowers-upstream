@@ -16,10 +16,14 @@ pinned() {
   sed -n 's/^source_commit: \([0-9a-f]*\).*/\1/p' "${REFERENCE}" | head -1
 }
 
+# Bare `mktemp -d` ignores TMPDIR on macOS, so a sandbox blocks it.
+scratch() { mktemp -d "${TMPDIR:-/tmp}/superpowers-upstream.XXXXXX"; }
+
 # A blobless clone answers a path history without touching the REST API quota.
+# Fails only without a scratch directory; an unreachable upstream prints nothing.
 latest() {
   local dir sha=""
-  dir="$(mktemp -d)" || return 0
+  dir="$(scratch)" || return 1
   if GIT_TERMINAL_PROMPT=0 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=15 \
     clone -q --filter=blob:none --no-checkout --single-branch "${URL}" "${dir}/repo" 2>/dev/null; then
     sha="$(git -C "${dir}/repo" log -1 --format=%H HEAD -- "${TRACKED_PATH}" 2>/dev/null)"
@@ -42,7 +46,11 @@ report() {
 
 case "${1:-}" in
   check)
-    report "$(pinned)" "$(latest)"
+    if head="$(latest)"; then
+      report "$(pinned)" "${head}"
+    else
+      echo "- writing-skills: not checked; no temp directory under ${TMPDIR:-/tmp}"
+    fi
     ;;
   test)
     fail=0
@@ -58,7 +66,7 @@ case "${1:-}" in
       *) echo "FAIL missing pin"; fail=1 ;;
     esac
     [ -n "$(pinned)" ] || { echo "FAIL source_commit missing from guidance-testing.md"; fail=1; }
-    fixture="$(mktemp -d)"
+    fixture="$(scratch)" || exit 1
     in_fixture() { git -C "${fixture}" -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false "$@"; }
     in_fixture init -q
     mkdir -p "${fixture}/${TRACKED_PATH}"
@@ -72,6 +80,8 @@ case "${1:-}" in
     expect "path commit, not HEAD" "${want}" "$(latest)"
     URL="file://${fixture}/missing"
     expect "clone failure" "" "$(latest)"
+    expect "no temp directory" "- writing-skills: not checked; no temp directory under ${fixture}/missing" \
+      "$(TMPDIR="${fixture}/missing" bash "${BASH_SOURCE[0]}" check 2>/dev/null)"
     rm -rf "${fixture:?}"
     [ "${fail}" -eq 0 ] && echo "superpowers-upstream: self-check ok"
     exit "${fail}"
