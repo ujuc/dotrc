@@ -5,9 +5,9 @@ source_urls:
   - https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/configuration.md
   - https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra.md
   - https://developers.openai.com/api/docs/guides/latest-model.md  # unversioned: changes when OpenAI ships its next flagship model
-last_upstream_check: 2026-12-22
+last_upstream_check: 2026-12-25
 source_sha256:
-  https://agents.md/: bc79f78615cdc2068e5c7c8a9a5da8854e62ad84846c58561f6d63a1c8e99f77
+  https://agents.md/: b5574ca3112790b391bf177a925562cf9c92afa5961302b940aa957b38a5060f
   https://learn.chatgpt.com/docs/agent-configuration/agents-md.md: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
   https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/configuration.md: fc48d1ce7d885c5253222415fb7a4b46d75f80e6431eb924174657ff775099eb
   https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra.md: a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468
@@ -22,7 +22,7 @@ Claude Code's side (the `@AGENTS.md` import, read modes, size warnings) lives in
 claude-code-best-practices.md. Freshness and fetch failure follow SKILL.md's
 load guidance.
 
-## Cached snapshot (last verified 2026-12-22)
+## Cached snapshot (last verified 2026-12-25)
 
 ### The standard (source: agents.md)
 
@@ -94,7 +94,7 @@ applies where no explicit project requirement takes precedence:
 - What survives is what code cannot reveal: operational gotchas, non-obvious
   conventions, build and test gotchas, boundaries.
 
-## Cross-vendor finding — GPT Astra guidance (last verified 2026-12-22)
+## Cross-vendor finding — GPT Astra guidance (last verified 2026-12-25)
 
 Source: [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)
 (OpenAI). Model-specific finding, applied as a local writing default for

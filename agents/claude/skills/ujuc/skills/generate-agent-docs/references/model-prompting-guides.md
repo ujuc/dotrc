@@ -14,7 +14,7 @@ source_urls:
   - https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md  # Claude Code tips; its CLAUDE.md lines only
   - https://code.claude.com/docs/en/model-config.md  # Claude Code defaults: per-model effort, thinking guidance
 secondary_source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
-last_upstream_check: 2026-12-22
+last_upstream_check: 2026-12-25
 source_sha256:
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md: fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md: a97a5b3a806705fac3333113896f7b3dde010559592e3f6f6918984f599c7efa
@@ -28,8 +28,8 @@ source_sha256:
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md: b639c2aa671dd47e9ed95f1d71c6efc4c50aeb3e4e2a9707fdff1bb990fd2929
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md: a4ea39b6f0a7fc3b23a8883434d2a55f7f6bafeeddb0f669566ebc0fe289e644
   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md: e2289d1d7fd6e21259148c1173f1e8468d5cd1b174b4bc147ad3f1c2a4492f50
-  https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md: 538980935d4382f182b1c16862829f52d40d1a447a285df73bca690b26d35f50
-  https://code.claude.com/docs/en/model-config.md: 714004a59622b5cd9af07f7d655f50db11b48012ba774d679c99df647e87865c
+  https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md: 38c61d83cecb75c4909968501f73004f4fdc1066a1f301ab165527420d8cd3da
+  https://code.claude.com/docs/en/model-config.md: 98edd75bbee36199df565ef3368bd9ff7a6fff6c1e658252e2d61026a74ee6c3
 ---
 
 # Model Prompting Guides — Instruction-Authoring Constraints

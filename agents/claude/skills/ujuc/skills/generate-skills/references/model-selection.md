@@ -4,12 +4,12 @@ source_urls:
   - https://platform.claude.com/docs/en/build-with-claude/effort.md
   - https://claude.dev/blog/which-claude-model-should-you-build-with.md
   - https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md
-last_upstream_check: 2026-12-22
+last_upstream_check: 2026-12-25
 source_sha256:
   https://platform.claude.com/docs/en/models/overview.md: 1eb4d520c2aee253ca3a435bf01e12d55302697659980238385c2e110e6e439b
   https://platform.claude.com/docs/en/build-with-claude/effort.md: e26fd27126cd8d93f82949d991bc7ff6ae5a84983332cc127affe37e43a9dc09
   https://claude.dev/blog/which-claude-model-should-you-build-with.md: e054c95cddc54fa97b3acd4655e64f60df1a723a892d1c9b73c17fbb8b35d022
-  https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md: 538980935d4382f182b1c16862829f52d40d1a447a285df73bca690b26d35f50
+  https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md: 38c61d83cecb75c4909968501f73004f4fdc1066a1f301ab165527420d8cd3da
 ---
 
 # Workload-Based Model Selection
@@ -188,7 +188,7 @@ about 30% more time. Hard brownfield debugging was not measured: raise it to
 
 ## Source basis
 
-Repository policy inferred from vendor descriptions. Last checked: 2026-12-22.
+Repository policy inferred from vendor descriptions. Last checked: 2026-12-25.
 `upstream-check` compares the pages in this file's frontmatter; a new model
 changes the overview, so re-check the tables above against it, look for that
 model's own guide or post, and replace the older URL in `source_urls`.
