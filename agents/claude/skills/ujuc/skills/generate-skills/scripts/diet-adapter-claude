@@ -44,7 +44,8 @@ project_state="${HOME}/.claude/projects/$(printf '%s' "${work_real}" | sed 's/[^
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/diet-adapter.XXXXXX")" || exit 1
 export TMPDIR="${tmp}"
 trap 'rm -rf "${project_state}" "${tmp}"' EXIT
-trap 'kill 0; exit 143' TERM
+# `kill 0` signals this shell too; without ignoring TERM first it dies before the EXIT cleanup.
+trap 'trap "" TERM; kill 0; exit 143' TERM
 
 # zsh profiles can alias ls to a git-aware tool that stalls the Bash tool; keep eval shells plain.
 SHELL=/bin/bash claude -p "${prompt}" \
