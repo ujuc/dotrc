@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# commit-checked — Commit the staged files with the message on stdin, only if its format passes.
+# Usage: commit-checked [-C <repo>] [--subject-max 50] [--body-max 72] [git commit options] <<'EOF'
+# Refuses (exit 1, no commit): a long subject, no blank line after it, a long body line, or a
+# `Checks:` line git reads no trailer from. Trailers and lines with nowhere to wrap may be long.
+
+set -uo pipefail
+
+case "${1-}" in -h | --help) sed -n "2,5p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//"; exit 0 ;; esac
+
+repo=. subject_max=50 body_max=72
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -C) repo="${2:?-C needs a directory}"; shift 2 ;;
+    --subject-max | --body-max)
+      [[ "${2-}" =~ ^[1-9][0-9]*$ ]] || { echo "error: $1 needs a number" >&2; exit 2; }
+      if [ "$1" = --subject-max ]; then subject_max="$2"; else body_max="$2"; fi
+      shift 2 ;;
+    *) break ;;
+  esac
+done
+[ ! -t 0 ] || { echo "error: pass the commit message on stdin" >&2; exit 2; }
+
+message="$(cat)"
+[ -n "${message}" ] || { echo "error: empty commit message" >&2; exit 2; }
+trailers="$(printf '%s\n' "${message}" | git interpret-trailers --parse --no-divider)" || exit 1
+
+# Prints one line per problem. A function, because bash 3.2 misreads `case` inside $( ).
+problems() {
+  local LC_ALL=C.UTF-8 n=0 line # count characters, not bytes, whatever the caller's locale is
+  local nl=$'\n' one_word='^[[:space:]]*([-*][[:space:]]+)?[^[:space:]]+$'
+  while IFS= read -r line; do
+    n=$((n + 1))
+    if [ "${n}" -eq 1 ]; then
+      [ "${#line}" -le "${subject_max}" ] || echo "subject is ${#line} characters, limit ${subject_max}: ${line}"
+      continue
+    fi
+    [ "${n}" -ne 2 ] || [ -z "${line}" ] || echo "line 2 must be blank: ${line}"
+    [ "${#line}" -gt "${body_max}" ] || continue
+    case "${nl}${trailers}${nl}" in *"${nl}${line}${nl}"*) continue ;; esac
+    # A single long word, such as a URL behind a bullet, cannot wrap.
+    [[ "${line}" =~ ${one_word} ]] && continue
+    echo "line ${n} is ${#line} characters, limit ${body_max}: ${line}"
+  done
+  case "${nl}${message}" in *"${nl}Checks: "*) ;; *) return ;; esac
+  case "${nl}${trailers}" in *"${nl}Checks: "*) return ;; esac
+  echo "git reads no Checks trailer: the last paragraph must hold only 'Key: value' lines"
+}
+
+found="$(printf '%s\n' "${message}" | problems)"
+if [ -n "${found}" ]; then
+  printf 'not committed; fix the message and run again:\n%s\n' "${found}" >&2
+  exit 1
+fi
+
+printf '%s\n' "${message}" | git -C "${repo}" commit "$@" -F -

@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# test-commit-checked — Self-check of commit-checked in a throwaway repository.
+# Usage: test-commit-checked
+
+set -uo pipefail
+case "${1-}" in -h | --help) sed -n "2,3p" "${BASH_SOURCE[0]}" | sed "s/^# //"; exit 0 ;; esac
+
+script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/commit-checked"
+root="$(mktemp -d "${TMPDIR:-/tmp}/commit-checked.XXXXXX")" || exit 1
+trap 'rm -rf "${root}"' EXIT
+git init -q "${root}/r" && cd "${root}/r" || exit 1
+git config user.name t
+git config user.email t@example.invalid
+git config commit.gpgsign false
+git config core.hooksPath "${root}/hooks"
+git commit -q --allow-empty -m init
+
+fail=0 count=0 nl=$'\n'
+commits() { git rev-list --count HEAD; }
+# expect <exit code> <name> <message> [arguments...]: only exit 0 may add a commit.
+expect() {
+  local want="$1" name="$2" message="$3" before got added
+  shift 3
+  before="$(commits)"
+  printf '%s' "${message}" | bash "${script}" "$@" --allow-empty >"${root}/out" 2>&1
+  got=$?
+  added=$(($(commits) - before))
+  count=$((count + 1))
+  if [ "${got}" -ne "${want}" ] || [ "${added}" -ne "$((want == 0))" ]; then
+    echo "FAIL ${name}: exit ${got}, ${added} commits: $(cat "${root}/out")"
+    fail=1
+  fi
+}
+repeat() { local i s=""; for ((i = 0; i < $2; i++)); do s="${s}$1"; done; printf '%s' "${s}"; }
+
+ok="fix: 고치다"
+subject50="fix: $(repeat 가 43)하다"
+body72="$(repeat '가 ' 35)가나"
+none="${nl}${nl}Checks: none"
+
+expect 0 "50 and 72 characters" "${subject50}${nl}${nl}${body72}${none}"
+expect 1 "51-character subject" "${subject50%다}가다${none}"
+expect 1 "73-character body line" "${ok}${nl}${nl}${body72}다${none}"
+export LC_ALL=C
+expect 0 "characters, not bytes, under LC_ALL=C" "${subject50}${nl}${nl}${body72}${none}"
+unset LC_ALL
+expect 1 "no blank line after the subject" "${ok}${nl}본문${none}"
+expect 0 "subject only" "${ok}"
+expect 0 "long trailers" "${ok}${nl}${nl}Checks: ${body72} ${body72}${nl}Co-Authored-By: A <a@example.invalid>"
+expect 1 "issue line hides the trailer" "${ok}${nl}${nl}Refs #3${nl}Checks: none"
+expect 0 "long URL" "${ok}${nl}${nl}- https://example.invalid/$(repeat a 90)"
+expect 0 "other limit" "${subject50}가다" --subject-max 60
+expect 2 "bad limit" "${ok}" --subject-max abc
+expect 2 "empty message" ""
+literal="${ok}${nl}${nl}- \`touch P\` \$(touch P) a\\nb${nl}# 유지"
+expect 0 "shell text" "${literal}"
+[ "$(git log -1 --format=%B)" = "${literal}" ] && [ ! -e P ] || { echo "FAIL message changed or ran"; fail=1; }
+cd "${root}" || exit 1
+commits() { git -C "${root}/r" rev-list --count HEAD; }
+expect 0 "-C from another directory" "${ok}" -C "${root}/r"
+mkdir "${root}/hooks"
+printf '#!/bin/sh\nexit 1\n' >"${root}/hooks/commit-msg"
+chmod +x "${root}/hooks/commit-msg"
+expect 1 "repository hook refuses" "${ok}" -C "${root}/r"
+
+[ "${fail}" -eq 0 ] && echo "commit-checked: ${count} cases ok"
+exit "${fail}"

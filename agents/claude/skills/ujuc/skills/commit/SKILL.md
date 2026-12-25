@@ -1,7 +1,7 @@
 ---
 name: commit
 description: "한국어 Conventional Commits 규칙에 따라 git 커밋을 생성하고, 요청 시 push까지 수행한다. /ujuc:commit, 커밋해줘, 변경사항 커밋, 커밋하고 푸시해줘, commit, commit and push 요청 시 사용한다."
-allowed-tools: Bash(git rev-parse:*), Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git -C:*), Bash(git submodule:*), Bash(printf:*), Bash(wc:*), Read, Edit, Glob, Agent
+allowed-tools: Bash(git rev-parse:*), Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git -C:*), Bash(git submodule:*), Bash("${CLAUDE_SKILL_DIR}/scripts/commit-checked" *), Read, Edit, Glob, Agent
 ---
 
 # Git Commit
@@ -63,40 +63,32 @@ If `git status` shows a modified submodule, commit inside it first (`git -C <sub
    <lines or empty>
    ```
 
-   A worker's draft gets the same checks as your own. Rewrite until all three pass:
+   A worker's draft gets the same checks as your own. Rewrite until both pass (step 8 checks lengths):
 
-   1. **Length**: `printf '%s' '<subject>' | wc -m` ≤ 50 (characters, not bytes; not `echo -n`). Body: this prints nothing (`awk length` counts bytes on macOS); keep the heredoc quoted, or the shell runs backticks in the body:
-
-      ```bash
-      grep -E '.{73,}' <<'EOF'
-      <body>
-      EOF
-      ```
-
-   2. **Body policy**:
+   1. **Body policy**:
       - `feat`, `fix`: always, at least one Why line.
       - `refactor`, `perf`: when the motivation is not obvious from the diff.
       - Submodule pointer: one line on what changed in the submodule and why; never `서브모듈을 업데이트하다` alone.
       - Others: optional; consider dropping a body on a trivial change.
 
       Non-trivial bodies use `Why:` / `How:` blocks of `-` bullets; How names only the key approach.
-   3. **Completion test**: `이 커밋이 적용되면 [제목]` must read naturally.
+   2. **Completion test**: `이 커밋이 적용되면 [제목]` must read naturally.
 
    If the user said `humanize` / `휴머나이저` / `AI 흔적` / `다듬어서`, run the [Humanizer pass](#humanizer-pass-optional) now.
-8. Commit with a quoted heredoc so the text is kept as written:
+8. Commit through the script, not `git commit`: it refuses a message whose lengths or `Checks` trailer are wrong and names the line to fix. Keep the heredoc quoted, or the shell runs backticks in the body:
 
    ```bash
-   git commit -m "$(cat <<'EOF'
+   "${CLAUDE_SKILL_DIR}/scripts/commit-checked" <<'EOF'
    <subject>
 
    <body>
 
    Checks: <checks>
+   <other trailers, with no blank line above>
    EOF
-   )"
    ```
 
-   When the message carries the line, `git log -1 --format='%(trailers:key=Checks,valueonly)'` prints its value; if it prints nothing, rewrite the message with `git commit --amend -m` and check again.
+   In a submodule add `-C <submodule>`. When the repository's own rules set other limits, pass them as `--subject-max N` and `--body-max N`.
 
 ## Doc updates
 
