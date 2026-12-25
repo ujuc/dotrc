@@ -4,29 +4,5 @@
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TOOLS_DIR="${SCRIPT_DIR}/../tools"
-
-if ! command -v cargo >/dev/null 2>&1; then
-  echo "error: cargo not found. Install Rust via rustup: https://rustup.rs" >&2
-  exit 127
-fi
-
-# A sandbox can make the skill tree read-only; build in the temp directory then.
-build_dir="${TOOLS_DIR}/target"
-[ -e "${build_dir}" ] || build_dir="${TOOLS_DIR}"
-if [ -z "${CARGO_TARGET_DIR:-}" ] && [ ! -w "${build_dir}" ]; then
-  export CARGO_TARGET_DIR="${TMPDIR:-/tmp}/validate-skill-target-$(id -u)"
-  # cargo runs what it finds here, so refuse a directory another user planted in a shared /tmp.
-  mkdir -m 700 "${CARGO_TARGET_DIR}" 2>/dev/null || true
-  if [ -L "${CARGO_TARGET_DIR}" ] || [ ! -d "${CARGO_TARGET_DIR}" ] || [ ! -O "${CARGO_TARGET_DIR}" ]; then
-    echo "error: unsafe or missing build directory: ${CARGO_TARGET_DIR}" >&2
-    exit 1
-  fi
-fi
-
-exec cargo run \
-  --manifest-path "${TOOLS_DIR}/Cargo.toml" \
-  --bin validate-skill \
-  --quiet \
-  -- "$@"
+source "$(dirname "${BASH_SOURCE[0]}")/../tools/launch.sh"
+launch validate-skill "$@"

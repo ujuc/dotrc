@@ -40,8 +40,9 @@ fi
 
 # Claude Code keeps per-project state under ~/.claude/projects/<cwd, non-alphanumerics as ->; remove ours on exit.
 project_state="${HOME}/.claude/projects/$(printf '%s' "${work_real}" | sed 's/[^A-Za-z0-9]/-/g')"
-# Parallel runs must not share temp files.
-tmp="$(mktemp -d)" && export TMPDIR="${tmp}"
+# Parallel runs must not share temp files. Bare `mktemp -d` ignores TMPDIR on macOS, so a sandbox blocks it.
+tmp="$(mktemp -d "${TMPDIR:-/tmp}/diet-adapter.XXXXXX")" || exit 1
+export TMPDIR="${tmp}"
 trap 'rm -rf "${project_state}" "${tmp}"' EXIT
 trap 'kill 0; exit 143' TERM
 
