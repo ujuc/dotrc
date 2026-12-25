@@ -335,6 +335,13 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 #### claude-hud
 
+`/hud`로 설치하면 `~/.claude/settings.json`의 `statusLine`에 `node/26.15.1`처럼 버전이 들어간 mise 경로가 적힌다. `mise up`이 그 버전을 지우면 상태줄이 오류 없이 사라지므로, 설치하거나 재설치한 뒤에는 경로를 `node/lts`로 바꾼다.
+
+```sh
+perl -pi -e 's#(mise/installs/node/)[\d.]+/#$1lts/# if /statusline\.mjs/' ~/.claude/settings.json
+```
+
+표시 설정은 `~/.claude/plugins/claude-hud/config.json`에 둔다.
 
 ```json
 {
