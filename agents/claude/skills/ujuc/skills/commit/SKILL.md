@@ -65,7 +65,14 @@ If `git status` shows a modified submodule, commit inside it first (`git -C <sub
 
    A worker's draft gets the same checks as your own. Rewrite until all three pass:
 
-   1. **Length**: `printf '%s' '<subject>' | wc -m` ≤ 50 (characters, not bytes; not `echo -n`). Body: `printf '%s\n' "<body>" | while IFS= read -r l; do [ "${#l}" -gt 72 ] && echo "$l"; done` prints nothing (`awk length` counts bytes on macOS).
+   1. **Length**: `printf '%s' '<subject>' | wc -m` ≤ 50 (characters, not bytes; not `echo -n`). Body: this prints nothing (`awk length` counts bytes on macOS); keep the heredoc quoted, or the shell runs backticks in the body:
+
+      ```bash
+      grep -E '.{73,}' <<'EOF'
+      <body>
+      EOF
+      ```
+
    2. **Body policy**:
       - `feat`, `fix`: always, at least one Why line.
       - `refactor`, `perf`: when the motivation is not obvious from the diff.
