@@ -11,7 +11,7 @@
 
 ## 입력
 
-(공통) `mode`, `input_path`(baseline: 01_input.txt 또는 Korean fast redo의 final.md / review: 현재 rewrite 파일), `taxonomy_path`, `output_path`, `min_severity`, `include_document_level`
+(공통) `mode`, `input_path`(baseline: 01_input.txt 또는 Korean redo의 final.md / review: 현재 rewrite 파일), `taxonomy_path`, `output_path`, `min_severity`, `include_document_level`
 (baseline 전용) `run_id`, `genre_hint`
 (review 전용) `original_path`, `original_detection_path`, `round` (1–3, 필수); 장르는 `original_detection_path`의 `estimated_genre`를 쓴다
 review에서 호출자가 `rewrite_path`로 넘기면 그 값을 `input_path`로 쓴다.

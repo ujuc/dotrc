@@ -44,6 +44,6 @@ Use the most recent run directory (also when the user says "이전 거 다시");
 Parse the instruction with the [redo table](../SKILL.md#strict-and-redo) first. An undo ("이 변경 되돌려줘") is handled there in full and skips the rest of this section: it only restores source text, so no phase, worker or inline rewrite runs. After an undo, `final.md` is the prior candidate for any later redo.
 
 - English or mixed run: redo the current `final.md` through the inline fast track and rerun its checks.
-- Korean fast run without strict files: run Phase A on `final.md`, then Phase B with `final.md` as the prior candidate. Fidelity still compares against `01_input.txt`.
+- Korean fast run without strict files, or any Korean redo that changes `min_severity`: run Phase A on `final.md` at the current level, then Phase B with `final.md` as the prior candidate and no `review_path` from before this scan. Fidelity still compares against `01_input.txt`.
 
 For Korean, then run Phase C on the new version.
