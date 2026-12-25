@@ -149,6 +149,12 @@ collect --out "$root/limited" --since 2020-01-01 --max 1 >/dev/null
 check "sample limit respected" json_matches '.sessions_sampled == 1' "$root/limited/inventory.json"
 collect --out "$root/scanned" --since 2020-01-01 --scan 1 >/dev/null
 check "scan limit respected" json_matches '.sessions_scanned == 1' "$root/scanned/inventory.json"
+# At most one of these projects owns the newest file, so the other fails if skipped files count.
+for project in /test/proj /other/proj; do
+  collect --out "$root/scan$project" --since 2020-01-01 --scan 1 --project "$project" >/dev/null
+  check "scan limit ignores files outside $project" json_matches \
+    '.sessions_scanned == 1 and .sessions_sampled == 1' "$root/scan$project/inventory.json"
+done
 
 # Subagent transcripts outnumber sessions and must not spend the scan budget.
 mkdir -p "$root/home/projects/-test-proj/$sid/subagents"

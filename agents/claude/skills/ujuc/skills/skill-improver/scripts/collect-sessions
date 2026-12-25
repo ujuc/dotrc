@@ -10,7 +10,7 @@ Usage: collect-sessions --out DIR [--since YYYY-MM-DD] [--max N] [--scan N]
                         [--project PATH]... [--include-sidechains]
 
 Defaults: 45-day window, 12 sampled sessions, 60 scanned files; sidechains excluded.
---max and --scan must be positive integers.
+--max and --scan must be positive integers; --scan counts only files --project keeps.
 Writes DIR/transcripts/<session-id>.txt and DIR/inventory.json.
 Use a local mktemp directory; never upload, commit, or quote session digests.
 EOF
@@ -103,17 +103,18 @@ sampled=0
 while IFS= read -r file; do
   [ -n "$file" ] || continue
   [ "$scanned" -lt "$scan" ] || break
-  scanned=$((scanned + 1))
 
   meta=$(jq -nR -f "$here/inventory.jq" "$file") || continue
   id=$(jq -r '.session_id' <<<"$meta")
   cwd=$(jq -r '.cwd' <<<"$meta")
+
+  # Other projects' files must not spend the scan budget.
+  matches_project "$cwd" || continue
+  scanned=$((scanned + 1))
   [ -n "$id" ] || continue
 
   # A session with no human turn or almost no tool work has nothing to score.
   jq -e '.user_turns >= 1 and .tool_calls >= 3' <<<"$meta" >/dev/null || continue
-
-  matches_project "$cwd" || continue
 
   digest="$out/transcripts/$id.txt"
   jq -rR --arg sidechains "$sidechains" -f "$here/condense.jq" "$file" >"$digest"
