@@ -83,6 +83,7 @@ Namespaces are one honking great idea -- let's do more of those!
 ## Delegation
 
 - Delegate only independent, context-heavy work; keep synthesis, decisions, and edits on the active model.
+- When a subagent stalls on a task with a checkable result, replace it instead of continuing it: start a new one with an empty context (not a fork) and pass only the best result so far, the goal, and the check, not failed attempts or guesses about limits. Keep the history when ruled-out causes matter, as in debugging or incident work.
 
 ## Git
 
